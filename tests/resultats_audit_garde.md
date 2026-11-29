@@ -1,0 +1,52 @@
+# Audit de garde — autocritique de fin de garde (29/11/2026)
+
+- OK — ordinateur : données fictives : 7 patients au journal, 7 dossiers validés
+- OK — ordinateur : Fin de garde : carte « Autocritique de la garde » en tête (7 dossiers, écarts, propositions, IA, sans fiche)
+- OK — ordinateur : « Voir l'audit » ouvre l'écran Audit de garde
+- OK — ordinateur : rythme : 7 patients (4 visites, 3 consultations), temps moyen 16 min
+- OK — ordinateur : fiche Otite : 3 dossiers, écarts + SPASFON ×2, − AERIUS ×2, durée CLAMOXYL 5 j (fiche 10 j), durée prévue 15 min
+- OK — ordinateur : liste de vérification du mémo retrouvée dans l'observation (indicatif) : 3 dossiers évalués, « aspect des deux tympans » non retrouvé 1 fois (racine « tympan »), mastoïdite et allergie 3 fois
+- OK — ordinateur : liste de vérification : une parenthèse n'est pas coupée (« traitements en cours (diurétiques, IEC, metformine) » reste un seul élément)
+- OK — ordinateur : écarts comptés : 5 (2 ajouts, 2 retraits, 1 durée)
+- OK — ordinateur : propositions : ajouter SPASFON par défaut (2 cette garde, 3 au total) et retirer AERIUS par défaut (2 fois)
+- OK — ordinateur : documents : 11 feuilles, 6 envois, compte rendu copié 5/7, 1 courrier avec texte libre, 1 certificat, 1 arrêt, 1 validé sans impression
+- OK — ordinateur : arrêt de travail hors référentiel : Gastro-entérite 5 j (référentiel 3 j, convention du médecin)
+- OK — ordinateur : IA et dictées : 1 dossier avec IA sur 7, 1 dictée, 1 dossier sans fiche avec le motif dicté (« vertiges rotatoires… »)
+- OK — ordinateur : écran : sections Rythme, Fiches et écarts, Propositions, Documents, IA et dictées, D'une garde à l'autre, Relecture IA
+- OK — ordinateur : « Appliquer » ×2 : retrait AERIUS et ajout SPASFON inscrits par défaut dans la fiche, propositions épuisées
+- OK — ordinateur : fiche Otite ouverte ensuite : AERIUS décoché par défaut (retrait), SPASFON LYOC 80 mg ajouté par défaut et coché
+- OK — ordinateur : « Copier l'audit » : texte complet (rythme, fiches, propositions, documents, arrêts, IA, motif sans fiche)
+- OK — ordinateur : texte pour l'IA : mêmes chiffres, sans le motif dicté ni le code de dossier (aucune identité, aucun texte de patient)
+- OK — ordinateur : suivi enregistré pour cette garde (sos_audit) : 7 patients, 5 écarts, IA 1, sans fiche 1
+- OK — ordinateur : « D'une garde à l'autre » : tableau avec la garde précédente (10 patients, 12 écarts, IA 4/10) et la garde du jour
+- OK — ordinateur : « Relecture IA du bilan » sans clé API : message « IA coupée », rien n'est envoyé
+- OK — ordinateur : réponse IA (simulée) affichée : leçons, fiches, organisation, priorité
+- OK — ordinateur : en-tête du journal : bouton « Audit »
+- OK — ordinateur : l'entrée ouvre l'écran Audit de garde
+- OK — ordinateur : « ← Fin de garde » revient à l'écran Fin de garde
+- OK — ordinateur : aucune erreur JS
+- OK — iPhone : données fictives : 7 patients au journal, 7 dossiers validés
+- OK — iPhone : Fin de garde : carte « Autocritique de la garde » en tête (7 dossiers, écarts, propositions, IA, sans fiche)
+- OK — iPhone : « Voir l'audit » ouvre l'écran Audit de garde
+- OK — iPhone : rythme : 7 patients (4 visites, 3 consultations), temps moyen 16 min
+- OK — iPhone : fiche Otite : 3 dossiers, écarts + SPASFON ×2, − AERIUS ×2, durée CLAMOXYL 5 j (fiche 10 j), durée prévue 15 min
+- OK — iPhone : liste de vérification du mémo retrouvée dans l'observation (indicatif) : 3 dossiers évalués, « aspect des deux tympans » non retrouvé 1 fois (racine « tympan »), mastoïdite et allergie 3 fois
+- OK — iPhone : liste de vérification : une parenthèse n'est pas coupée (« traitements en cours (diurétiques, IEC, metformine) » reste un seul élément)
+- OK — iPhone : écarts comptés : 5 (2 ajouts, 2 retraits, 1 durée)
+- OK — iPhone : propositions : ajouter SPASFON par défaut (2 cette garde, 3 au total) et retirer AERIUS par défaut (2 fois)
+- OK — iPhone : documents : 11 feuilles, 6 envois, compte rendu copié 5/7, 1 courrier avec texte libre, 1 certificat, 1 arrêt, 1 validé sans impression
+- OK — iPhone : arrêt de travail hors référentiel : Gastro-entérite 5 j (référentiel 3 j, convention du médecin)
+- OK — iPhone : IA et dictées : 1 dossier avec IA sur 7, 1 dictée, 1 dossier sans fiche avec le motif dicté (« vertiges rotatoires… »)
+- OK — iPhone : écran : sections Rythme, Fiches et écarts, Propositions, Documents, IA et dictées, D'une garde à l'autre, Relecture IA
+- OK — iPhone : « Appliquer » ×2 : retrait AERIUS et ajout SPASFON inscrits par défaut dans la fiche, propositions épuisées
+- OK — iPhone : fiche Otite ouverte ensuite : AERIUS décoché par défaut (retrait), SPASFON LYOC 80 mg ajouté par défaut et coché
+- OK — iPhone : « Copier l'audit » : texte complet (rythme, fiches, propositions, documents, arrêts, IA, motif sans fiche)
+- OK — iPhone : texte pour l'IA : mêmes chiffres, sans le motif dicté ni le code de dossier (aucune identité, aucun texte de patient)
+- OK — iPhone : suivi enregistré pour cette garde (sos_audit) : 7 patients, 5 écarts, IA 1, sans fiche 1
+- OK — iPhone : « D'une garde à l'autre » : tableau avec la garde précédente (10 patients, 12 écarts, IA 4/10) et la garde du jour
+- OK — iPhone : « Relecture IA du bilan » sans clé API : message « IA coupée », rien n'est envoyé
+- OK — iPhone : réponse IA (simulée) affichée : leçons, fiches, organisation, priorité
+- OK — iPhone : menu ⋯ : « Audit de garde (autocritique) »
+- OK — iPhone : l'entrée ouvre l'écran Audit de garde
+- OK — iPhone : « ← Fin de garde » revient à l'écran Fin de garde
+- OK — iPhone : aucune erreur JS
