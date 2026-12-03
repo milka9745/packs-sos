@@ -1,0 +1,102 @@
+# Tests antibiotiques — alternatives visibles et bascule (03/12/2026)
+
+- OK — iPhone Express : Angine adulte : CLAMOXYL coché d'office, au moins 3 autres propositions dessous
+- OK — iPhone Express : Express : alternatives du groupe antibiotique visibles sous l'ordonnance (pas sous « Options du pack »)
+- OK — iPhone Express : Angine adulte, allergie sans gravité : ORELOX sélectionné à la place de CLAMOXYL, note « écarté → sélectionné »
+- OK — iPhone Express : Express : la note « CLAMOXYL écarté … → ORELOX sélectionné » est affichée sous l'ordonnance
+- OK — iPhone Express : Angine adulte, allergie grave : céphalosporines écartées, ZECLAR sélectionné
+- OK — iPhone Express : Angine adulte, allergie notée « Pénicillines » (sans case) : bascule vers ORELOX
+- OK — iPhone Express : Angine adulte, allergie pénicilline + céphalosporines notée : ZECLAR sélectionné
+- OK — iPhone Express : Scarlatine 6 ans 20 kg : CLAMOXYL coché, ORELOX / ZECLAR visibles, ZITHROMAX en option (plus de ZINNAT : retiré par la HAS en 2025)
+- OK — iPhone Express : Scarlatine : amoxicilline 20 kg = 5 ml matin et soir pendant 6 jours
+- OK — iPhone Express : Scarlatine, allergie sans gravité : ORELOX sélectionné, 5 jours
+- OK — iPhone Express : Scarlatine, allergie grave : ZECLAR sélectionné, 5 jours
+- OK — iPhone Express : Plaie infectée adulte : AUGMENTIN coché, PYOSTACINE / DALACINE / BACTRIM visibles
+- OK — iPhone Express : Plaie infectée, allergie grave : PYOSTACINE sélectionnée
+- OK — iPhone Express : Plaie infectée enfant 8 ans allergique : PYOSTACINE 250 mg (à partir de 6 ans) sélectionnée, pas une ligne adulte
+- OK — iPhone Express : Abcès dentaire allergique : aucun antibiotique coché d'office (groupe en option)
+- OK — iPhone Express : toucher CLAMOXYL (contre-indiqué) : ZECLAR sélectionné à sa place, message affiché
+- OK — iPhone Express : second toucher : CLAMOXYL imposé par le médecin
+- OK — iPhone Express : Érythème migrant, grossesse : DOXYCYCLINE écartée, CLAMOXYL 1 g 3 fois par jour 14 jours sélectionné
+- OK — iPhone Express : Érythème migrant sans poids : CLAMOXYL 1 g 3 fois par jour rempli (plus de ligne brute), azithromycine 3e intention visible (4 comprimés le 1er jour), non cochée
+- OK — iPhone Express : Érythème migrant 6 ans 20 kg allergique : doxycycline et amoxicilline écartées, ZITHROMAX enfant 5 jours sélectionné
+- OK — iPhone Express : Pneumopathie enfant 16 kg : CLAMOXYL coché, ROCÉPHINE / ZECLAR / ZITHROMAX visibles
+- OK — iPhone Express : Pneumopathie enfant allergique sans gravité : ceftriaxone IM 800 mg (50 mg/kg) sélectionnée, dose en mg seule
+- OK — iPhone Express : Pneumopathie enfant allergie grave : céphalosporine écartée, ZECLAR sélectionné
+- OK — iPhone Express : Dermohypodermite 3 ans allergique : DALACINE gélules (dès 6 ans) écartée pour l'âge, BACTRIM sélectionné
+- OK — iPhone Express : Dermohypodermite 8 ans 25 kg allergique : DALACINE 150 mg (2 gélules) 3 fois par jour sélectionnée
+- OK — iPhone Express : Méningocoque adulte : CIFLOX coché, ceftriaxone 250 mg (1 ml) IM en dose unique visible et non cochée
+- OK — iPhone Express : Méningocoque enfant 5 ans : ceftriaxone 125 mg (0,5 ml)
+- OK — iPhone Express : Cystite simple : MONURIL coché, SELEXID 200 mg (2 comprimés matin et soir, 3 jours) visible, aucun SELEXID 400 mg
+- OK — iPhone Express : Morsure, femme enceinte allergique : AUGMENTIN et doxycycline écartés, PYOSTACINE 500 sélectionnée
+- OK — iPhone Express : grossesse : doxycycline, cotrimoxazole et nitrofurantoïne écartés (libellés CRAT), métronidazole possible
+- OK — iPhone Express : Abcès cutané incisé : DALACINE et PYOSTACINE 5 jours visibles en option, rien coché d'office
+- OK — iPhone Express : Mastite : KEFORAL 1 g (céfalexine) visible en option, non coché
+- OK — iPhone Express : Plaie simple enfant (à risque) : DALACINE 75 mg gélule au poids (2 gélules), plus de suspension 75 mg/5 ml
+- OK — iPhone Express : aucune erreur JS
+- OK — iPhone mode complet : Angine adulte : CLAMOXYL coché d'office, au moins 3 autres propositions dessous
+- OK — iPhone mode complet : Angine adulte, allergie sans gravité : ORELOX sélectionné à la place de CLAMOXYL, note « écarté → sélectionné »
+- OK — iPhone mode complet : Angine adulte, allergie grave : céphalosporines écartées, ZECLAR sélectionné
+- OK — iPhone mode complet : Angine adulte, allergie notée « Pénicillines » (sans case) : bascule vers ORELOX
+- OK — iPhone mode complet : Angine adulte, allergie pénicilline + céphalosporines notée : ZECLAR sélectionné
+- OK — iPhone mode complet : Scarlatine 6 ans 20 kg : CLAMOXYL coché, ORELOX / ZECLAR visibles, ZITHROMAX en option (plus de ZINNAT : retiré par la HAS en 2025)
+- OK — iPhone mode complet : Scarlatine : amoxicilline 20 kg = 5 ml matin et soir pendant 6 jours
+- OK — iPhone mode complet : Scarlatine, allergie sans gravité : ORELOX sélectionné, 5 jours
+- OK — iPhone mode complet : Scarlatine, allergie grave : ZECLAR sélectionné, 5 jours
+- OK — iPhone mode complet : Plaie infectée adulte : AUGMENTIN coché, PYOSTACINE / DALACINE / BACTRIM visibles
+- OK — iPhone mode complet : Plaie infectée, allergie grave : PYOSTACINE sélectionnée
+- OK — iPhone mode complet : Plaie infectée enfant 8 ans allergique : PYOSTACINE 250 mg (à partir de 6 ans) sélectionnée, pas une ligne adulte
+- OK — iPhone mode complet : Abcès dentaire allergique : aucun antibiotique coché d'office (groupe en option)
+- OK — iPhone mode complet : toucher CLAMOXYL (contre-indiqué) : ZECLAR sélectionné à sa place, message affiché
+- OK — iPhone mode complet : second toucher : CLAMOXYL imposé par le médecin
+- OK — iPhone mode complet : Érythème migrant, grossesse : DOXYCYCLINE écartée, CLAMOXYL 1 g 3 fois par jour 14 jours sélectionné
+- OK — iPhone mode complet : Érythème migrant sans poids : CLAMOXYL 1 g 3 fois par jour rempli (plus de ligne brute), azithromycine 3e intention visible (4 comprimés le 1er jour), non cochée
+- OK — iPhone mode complet : Érythème migrant 6 ans 20 kg allergique : doxycycline et amoxicilline écartées, ZITHROMAX enfant 5 jours sélectionné
+- OK — iPhone mode complet : Pneumopathie enfant 16 kg : CLAMOXYL coché, ROCÉPHINE / ZECLAR / ZITHROMAX visibles
+- OK — iPhone mode complet : Pneumopathie enfant allergique sans gravité : ceftriaxone IM 800 mg (50 mg/kg) sélectionnée, dose en mg seule
+- OK — iPhone mode complet : Pneumopathie enfant allergie grave : céphalosporine écartée, ZECLAR sélectionné
+- OK — iPhone mode complet : Dermohypodermite 3 ans allergique : DALACINE gélules (dès 6 ans) écartée pour l'âge, BACTRIM sélectionné
+- OK — iPhone mode complet : Dermohypodermite 8 ans 25 kg allergique : DALACINE 150 mg (2 gélules) 3 fois par jour sélectionnée
+- OK — iPhone mode complet : Méningocoque adulte : CIFLOX coché, ceftriaxone 250 mg (1 ml) IM en dose unique visible et non cochée
+- OK — iPhone mode complet : Méningocoque enfant 5 ans : ceftriaxone 125 mg (0,5 ml)
+- OK — iPhone mode complet : Cystite simple : MONURIL coché, SELEXID 200 mg (2 comprimés matin et soir, 3 jours) visible, aucun SELEXID 400 mg
+- OK — iPhone mode complet : Morsure, femme enceinte allergique : AUGMENTIN et doxycycline écartés, PYOSTACINE 500 sélectionnée
+- OK — iPhone mode complet : grossesse : doxycycline, cotrimoxazole et nitrofurantoïne écartés (libellés CRAT), métronidazole possible
+- OK — iPhone mode complet : Abcès cutané incisé : DALACINE et PYOSTACINE 5 jours visibles en option, rien coché d'office
+- OK — iPhone mode complet : Mastite : KEFORAL 1 g (céfalexine) visible en option, non coché
+- OK — iPhone mode complet : Plaie simple enfant (à risque) : DALACINE 75 mg gélule au poids (2 gélules), plus de suspension 75 mg/5 ml
+- OK — iPhone mode complet : aucune erreur JS
+- OK — ordinateur : Angine adulte : CLAMOXYL coché d'office, au moins 3 autres propositions dessous
+- OK — ordinateur : Angine adulte, allergie sans gravité : ORELOX sélectionné à la place de CLAMOXYL, note « écarté → sélectionné »
+- OK — ordinateur : Angine adulte, allergie grave : céphalosporines écartées, ZECLAR sélectionné
+- OK — ordinateur : Angine adulte, allergie notée « Pénicillines » (sans case) : bascule vers ORELOX
+- OK — ordinateur : Angine adulte, allergie pénicilline + céphalosporines notée : ZECLAR sélectionné
+- OK — ordinateur : Scarlatine 6 ans 20 kg : CLAMOXYL coché, ORELOX / ZECLAR visibles, ZITHROMAX en option (plus de ZINNAT : retiré par la HAS en 2025)
+- OK — ordinateur : Scarlatine : amoxicilline 20 kg = 5 ml matin et soir pendant 6 jours
+- OK — ordinateur : Scarlatine, allergie sans gravité : ORELOX sélectionné, 5 jours
+- OK — ordinateur : Scarlatine, allergie grave : ZECLAR sélectionné, 5 jours
+- OK — ordinateur : Plaie infectée adulte : AUGMENTIN coché, PYOSTACINE / DALACINE / BACTRIM visibles
+- OK — ordinateur : Plaie infectée, allergie grave : PYOSTACINE sélectionnée
+- OK — ordinateur : Plaie infectée enfant 8 ans allergique : PYOSTACINE 250 mg (à partir de 6 ans) sélectionnée, pas une ligne adulte
+- OK — ordinateur : Abcès dentaire allergique : aucun antibiotique coché d'office (groupe en option)
+- OK — ordinateur : toucher CLAMOXYL (contre-indiqué) : ZECLAR sélectionné à sa place, message affiché
+- OK — ordinateur : second toucher : CLAMOXYL imposé par le médecin
+- OK — ordinateur : Érythème migrant, grossesse : DOXYCYCLINE écartée, CLAMOXYL 1 g 3 fois par jour 14 jours sélectionné
+- OK — ordinateur : Érythème migrant sans poids : CLAMOXYL 1 g 3 fois par jour rempli (plus de ligne brute), azithromycine 3e intention visible (4 comprimés le 1er jour), non cochée
+- OK — ordinateur : Érythème migrant 6 ans 20 kg allergique : doxycycline et amoxicilline écartées, ZITHROMAX enfant 5 jours sélectionné
+- OK — ordinateur : Pneumopathie enfant 16 kg : CLAMOXYL coché, ROCÉPHINE / ZECLAR / ZITHROMAX visibles
+- OK — ordinateur : Pneumopathie enfant allergique sans gravité : ceftriaxone IM 800 mg (50 mg/kg) sélectionnée, dose en mg seule
+- OK — ordinateur : Pneumopathie enfant allergie grave : céphalosporine écartée, ZECLAR sélectionné
+- OK — ordinateur : Dermohypodermite 3 ans allergique : DALACINE gélules (dès 6 ans) écartée pour l'âge, BACTRIM sélectionné
+- OK — ordinateur : Dermohypodermite 8 ans 25 kg allergique : DALACINE 150 mg (2 gélules) 3 fois par jour sélectionnée
+- OK — ordinateur : Méningocoque adulte : CIFLOX coché, ceftriaxone 250 mg (1 ml) IM en dose unique visible et non cochée
+- OK — ordinateur : Méningocoque enfant 5 ans : ceftriaxone 125 mg (0,5 ml)
+- OK — ordinateur : Cystite simple : MONURIL coché, SELEXID 200 mg (2 comprimés matin et soir, 3 jours) visible, aucun SELEXID 400 mg
+- OK — ordinateur : Morsure, femme enceinte allergique : AUGMENTIN et doxycycline écartés, PYOSTACINE 500 sélectionnée
+- OK — ordinateur : grossesse : doxycycline, cotrimoxazole et nitrofurantoïne écartés (libellés CRAT), métronidazole possible
+- OK — ordinateur : Abcès cutané incisé : DALACINE et PYOSTACINE 5 jours visibles en option, rien coché d'office
+- OK — ordinateur : Mastite : KEFORAL 1 g (céfalexine) visible en option, non coché
+- OK — ordinateur : Plaie simple enfant (à risque) : DALACINE 75 mg gélule au poids (2 gélules), plus de suspension 75 mg/5 ml
+- OK — ordinateur : aucune erreur JS
+
+98/98 tests OK
