@@ -1,0 +1,36 @@
+# Tournée — ordre depuis ma position, enchaînement le plus court, nouvelle visite intégrée (10/12/2026)
+
+- OK — iPhone : 5 visites : ordre = trajet total le plus court depuis ma position, pas depuis le cabinet (D → B → C → A → E)
+- OK — iPhone : une seule requête OSRM (table complète) pour tout l'ordre
+- OK — iPhone : kilomètres depuis le cabinet (cotation) remplis pour chaque visite à partir de la même table
+- OK — iPhone : écran Tournée : « Ordre automatique · depuis ma position », pas de bouton Ordre automatique, Départ = « Ma position » en premier
+- OK — iPhone : carte : point « ma position » et légende
+- OK — iPhone : aide sous la liste : recalcul depuis ta position, nouvelle visite intégrée, appui long
+- OK — iPhone : suivi de position actif (watchPosition) tant qu'il reste des visites
+- OK — iPhone : déplacement de 2,5 km : ordre recalculé seul depuis la nouvelle position (C → B → A → E → D), sans question
+- OK — iPhone : déplacement de 220 m : aucun recalcul
+- OK — iPhone : nouvelle visite F pendant la tournée : enchaînement recalculé depuis le patient en cours, F à sa place (B → A → F → E → D), information « intégrée en Ne position »
+- OK — iPhone : ajout pendant la tournée : au plus deux requêtes OSRM (distance au cabinet de la visite, puis la table)
+- OK — iPhone : deux fiches ajoutées d'un coup : un seul calcul, toutes deux à leur place (B → G → H → A → F → E → D)
+- OK — iPhone : ordre manuel : bouton « ↺ Ordre automatique » dans l'écran Tournée, ▲ ▼ présents
+- OK — iPhone : ordre manuel : visite I intégrée à la place qui ajoute le moins de route (rang 7), ordre des autres conservé, information « ordre manuel conservé », ordre toujours manuel
+- OK — iPhone : « ↺ Ordre automatique » : recalcul depuis le patient en cours (B → G → H → A → F → E → I → D), plus de bouton ni de ▲ ▼
+- OK — iPhone : W attend depuis 4 h mais à 12 km : les 3 visites proches passent d'abord, W en dernier (l'attente pèse 0,3 min par minute au-delà du seuil, sans imposer 25 min de détour)
+- OK — iPhone : alerte « 1 patient attend depuis plus de 2 h » avec un bouton « ★ Priorité » et l'explication
+- OK — iPhone : ★ Priorité sur W depuis l'alerte : W passe devant tout, la suite au plus court
+- OK — iPhone : V à voir avant 14:06 (dans 12 min) : V en premier malgré 1,9 km de détour, pas de dépassement prévu
+- OK — iPhone : aucune erreur JS (iPhone)
+- OK — hors connexion : OSRM muet : même calcul à vol d'oiseau depuis ma position (D → B → C → A → E), signalé « estimation »
+- OK — hors connexion : réglages : case « Suivre ma position pendant la tournée » cochée par défaut, suivi actif
+- OK — hors connexion : case décochée + OK : réglage enregistré, suivi coupé
+- OK — hors connexion : case recochée : suivi relancé
+- OK — hors connexion : recalcul automatique avec un patient en cours : départ = le patient en cours
+- OK — hors connexion : position introuvable mais relevé de 5 min : départ = ma dernière position connue
+- OK — hors connexion : position introuvable, relevé de 30 min trop vieux : départ = le cabinet
+- OK — hors connexion : toutes les visites faites, ordre manuel : la première visite d'une nouvelle tournée rend l'ordre automatique
+- OK — hors connexion : « Vider la tournée » : liste vide, ordre automatique, suivi coupé
+- OK — hors connexion : aucune erreur JS (hors connexion)
+- OK — ordinateur : ordre depuis ma position (D → B → C → A → E)
+- OK — ordinateur : écran Tournée en ordre manuel : bouton « ↺ Ordre automatique » et aide « depuis ta position »
+- OK — ordinateur : « ↺ Ordre automatique » : ordre automatique rétabli, recalcul depuis ma position
+- OK — ordinateur : aucune erreur JS (ordinateur)
