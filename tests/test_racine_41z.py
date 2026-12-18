@@ -109,7 +109,8 @@ async def main():
             ok("journal identique (%d entrées, mêmes champs, mêmes valeurs)"%len(A["journal"]),len(A["journal"])==len(Bs["journal"])>=3 and not dj,dj[:12])
             dt=jd(A["tour"],Bs["tour"])
             ok("tournée identique (stockage) : 3 demandes, ordre, base, origine",A["tour"] and not dt,dt[:12])
-            ok("tournée identique (en mémoire)",jd(A["tourMem"],Bs["tourMem"])==[],jd(A["tourMem"],Bs["tourMem"])[:8])
+            dm=[d for d in jd(A["tourMem"],Bs["tourMem"]) if not d.startswith("/origin ")]  # 10/12/2026 : seule l'origine migre (ancien défaut « cabinet » → Départ « Ma position » suivie), sauf cabinet choisi explicitement (originSet)
+            ok("tournée identique (en mémoire) — seule l'origine migre de « cabinet » (ancien défaut) vers « position » (10/12/2026)",dm==[] and Bs["tourMem"].get("origin")=="position",jd(A["tourMem"],Bs["tourMem"])[:8])
             ok("réglages conservés (thème nuit, grand texte)",Bs["theme"]=="night" and Bs["big"]=="1",(Bs["theme"],Bs["big"]))
             changed=[k for k in A["ls"] if k not in Bs["ls"] or Bs["ls"][k]!=A["ls"][k]]
             missing=[k for k in A["ls"] if k not in Bs["ls"] and k!="sos_sess"]  # 23/11/2026 (correctif cadenas) : sur ordinateur la session n'est plus gardée, sos_sess est effacée au démarrage

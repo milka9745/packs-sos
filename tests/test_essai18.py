@@ -10,10 +10,15 @@ ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT=os.path.join(ROOT,"tests","captures")
 ENGINE=sys.argv[1] if len(sys.argv)>1 else "webkit"
 results=[]
+# 18/12/2026 : l'enfant de l'essai (né le 18/12/2024) a eu 2 ans le jour de la publication 42j : l'application passait à juste titre à « pendant 5 jours »
+# (HAS : otite 10 jours avant 2 ans, 5 jours ensuite) et la suite attendait 10 jours. L'horloge de la page est donc figée au jour de l'essai réel,
+# 18/10/2026 14:00 (elle continue d'avancer ; même mécanisme que test_packs.py : Date garde son prototype, l'heure réelle reste dans window.__RealDate).
+HORLOGE="(function(){const R=window.__RealDate||window.Date;window.__RealDate=R;const b=new R(2026,9,18,14,0,0,0);const T0=b.getTime(),t0=R.now();function FD(...a){if(!(this instanceof FD))return String(new R(T0+(R.now()-t0)));return Reflect.construct(R,a.length?a:[T0+(R.now()-t0)],FD);}FD.prototype=R.prototype;Object.setPrototypeOf(FD,R);FD.now=()=>T0+(R.now()-t0);window.Date=FD;})();"
 def ok(name,cond,info=""):
     results.append((name,bool(cond),info)); print(("OK  " if cond else "FAIL"),name,"" if cond else str(info)[:700])
 PORT=8812
 async def unlock(page,uid,xp):
+    await page.add_init_script(HORLOGE)  # jour de l'essai réel (18/10/2026, 14:00), quelle que soit la date réelle
     await page.goto(f"http://localhost:{PORT}/index.html"); await page.wait_for_selector("#uid",timeout=20000)
     await page.add_script_tag(content=f"try{{localStorage.setItem('sos_xpsug','true');localStorage.setItem('sos_xp','{'true' if xp else 'false'}')}}catch(e){{}}")
     await page.fill("#uid",uid); await page.fill("#pin1","1234"); await page.fill("#pin2","1234")

@@ -1,10 +1,10 @@
 {
-  "version": "42f",
-  "date": "2026-11-18",
+  "version": "42j",
+  "date": "2026-12-18",
   "notes": [
-    "Consignes au patient : la feuille n'est plus cochée d'office ; elle s'imprime seulement si vous la cochez (en-tête de la feuille, une consigne, ou la case « Consignes au patient » de l'Express) ; compte rendu et courriers n'en parlent que si elle est imprimée.",
-    "Tournée : « Naviguer » de retour à sa place (en bas à gauche, étape En route), toujours actif : coordonnées si l'adresse est localisée (nouveau service de l'IGN), sinon l'adresse écrite ; appli choisie une fois dans ⋯ (Waze, Plans ou Google Maps) ; hors connexion, le bandeau ne recouvre plus les boutons.",
-    "Un seul toucher par patient : ▶ lance la tournée et le guidage, ✓ Valider passe au suivant sans confirmation, arrivée enregistrée seule à moins de 150 m ; retour en arrière facilité : « Annuler » 30 secondes puis « ↩ Rouvrir NOM » dans la carte de tournée."
+    "Tournée : l'ordre des visites part de votre position et donne l'enchaînement le plus court ; une nouvelle visite prend sa place toute seule ; appui long pour déplacer une visite, « ↺ Ordre automatique » pour revenir.",
+    "Antibiotiques : la première intention est cochée, les autres propositions restent visibles dessous, bascule automatique si allergie ou grossesse est cochée. Consignes au patient : à cocher pour les imprimer.",
+    "Navigation en un toucher (Waze, Plans ou Google Maps, au choix dans ⋯), arrivée enregistrée seule, « Annuler » 30 secondes ; audit de garde en fin de garde (carte Fin de garde et menu ⋯)."
   ],
-  "label": "42f · 18/11 20:12"
+  "label": "42j · 18/12 10:49"
 }
