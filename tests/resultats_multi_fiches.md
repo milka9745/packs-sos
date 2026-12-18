@@ -1,0 +1,43 @@
+# Plusieurs fiches pour un même patient et lignes libres multiples (18/12/2026)
+
+Résultat : 39/39 tests OK — chromium, iPhone 375 × 812 (Express) et ordinateur 1280 × 900 (mode complet).
+
+- OK — iPhone Express : fiches de l'essai présentes : Diverticulite, Lombalgie aiguë
+- OK — iPhone Express : fiche seule : nom affiché, bouton « + motif », « changer », aucune chip ×
+- OK — iPhone Express : Diverticulite : DOLIPRANE et SPASFON cochés d'origine
+- OK — iPhone Express : DOLIPRANE décoché (toucher), SPASFON modifié (✎)
+- OK — iPhone Express : ligne libre « Ceinture lombaire : taille M… » + Entrée : ajoutée telle quelle et cochée
+- OK — iPhone Express : deuxième ligne libre « Canne anglaise : 1 paire… » : les deux présentes et cochées (plus de blocage)
+- OK — iPhone Express : troisième ligne libre : 3 lignes ajoutées, toutes cochées, aucune « doublon »
+- OK — iPhone Express : « amox » : propositions puis bouton « ＋ Ajouter tel quel » en dernier
+- OK — iPhone Express : « amox » + Entrée : première proposition (ligne complète, jamais le mot « Amox » seul)
+- OK — iPhone Express : « Pansement sec quotidien » : bouton « ＋ Ajouter tel quel » présent
+- OK — iPhone Express : toucher « Ajouter tel quel » : ligne libre ajoutée, cochée
+- OK — iPhone Express : « + motif » : écran d'ajout, « Ajouter un motif à « Diverticulite » », fiche ouverte conservée et exclue, « Annuler »
+- OK — iPhone Express : « Annuler » : retour à la fiche, rien perdu
+- OK — iPhone Express : recherche « lombalgie » : candidate « Lombalgie aiguë »
+- OK — iPhone Express : fiche réunie : « Diverticulite + Lombalgie aiguë », state.sel tableau, feuilles fusionnées
+- OK — iPhone Express : ordonnance réunie sans doublon : aucune clé en double, toutes les lignes distinctes des deux fiches présentes, DOLIPRANE une seule fois
+- OK — iPhone Express : en-tête : deux chips avec ×, les deux noms
+- OK — iPhone Express : bandeau de gravité : celle de chaque fiche, préfixée de son nom
+- OK — iPhone Express : après l'ajout : DOLIPRANE toujours décoché, SPASFON toujours modifié, 5 lignes libres toujours là et cochées
+- OK — iPhone Express : lignes propres à la lombalgie présentes (AINS)
+- OK — iPhone Express : compte rendu et courrier : les deux motifs (« Diverticulite + Lombalgie aiguë », motif « diverticulite et lombalgie aiguë »)
+- OK — iPhone Express : fusion mémorisée : le même objet tant que la sélection ne change pas
+- OK — iPhone Express : × sur Lombalgie : fiche seule « Diverticulite », AINS partis, DOLIPRANE décoché, SPASFON modifié et 5 lignes libres gardés
+- OK — iPhone Express : × sur la première fiche : « Lombalgie aiguë » seule, les 5 lignes libres suivent la feuille Ordonnance
+- OK — iPhone Express : « changer » : sélection vide, liste de fiches affichée
+- OK — iPhone Express : aucune erreur de page
+- OK — ordinateur complet : Diverticulite ouverte, feuille Ordonnance présente
+- OK — ordinateur complet : DOLIPRANE décoché par sa case
+- OK — ordinateur complet : deux lignes libres ajoutées par Entrée (dont une sans aucune proposition : plus d'erreur silencieuse)
+- OK — ordinateur complet : les deux lignes libres sont cochées
+- OK — ordinateur complet : « amox » + Entrée : première proposition (ligne complète)
+- OK — ordinateur complet : imagerie : « radi rach cerv » + Entrée → proposition « Radiographie rachis cervical » (chaque mot abrège un mot du nom)
+- OK — ordinateur complet : imagerie : phrase de plusieurs mots avec deux-points → ajoutée telle quelle
+- OK — ordinateur complet : clic sur « Lombalgie aiguë » : fiche réunie « Diverticulite + Lombalgie aiguë », bloc « Sélection (2) »
+- OK — ordinateur complet : après l'union : DOLIPRANE toujours décoché, 3 lignes libres toujours dans l'ordonnance, aucun doublon
+- OK — ordinateur complet : × sur Lombalgie dans le bloc Sélection : Diverticulite seule, DOLIPRANE décoché et lignes libres gardés
+- OK — ordinateur complet : deux fiches à courrier (Asthme aigu — adulte + Piqûres d'insectes) : une feuille Courrier par fiche, un seul aide-mémoire réuni
+- OK — ordinateur complet : ordre des feuilles conservé (aide-mémoire en dernier, courriers côte à côte)
+- OK — ordinateur complet : aucune erreur de page

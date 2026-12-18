@@ -31,8 +31,12 @@ VERSION={"version":"42b.9-test","label":"42b.9 · 09/11 13:00","date":"2026-11-0
 async def unlock(page,base,uid):
     await page.add_init_script("try{localStorage.setItem('sos_xpsug','true');localStorage.setItem('sos_xp','false');}catch(e){}")
     await page.goto(base+"index.html"); await page.wait_for_selector("#uid",timeout=20000)
-    await page.fill("#uid",uid); await page.fill("#pin1","1234"); await page.fill("#pin2","1234"); await page.click("#pin_ok")
-    await page.wait_for_selector("#rec_ack",timeout=60000); await page.check("#rec_ack"); await page.click("#rec_done")  # 60 s : création du code lente quand plusieurs suites tournent ensemble
+    for _ in range(4):  # 18/12/2026 : même boucle que les autres suites (identifiant perdu au démarrage : le premier essai n'ouvre parfois pas l'écran de reconnaissance)
+        await page.fill("#uid",uid); await page.fill("#pin1","1234"); await page.fill("#pin2","1234"); await page.click("#pin_ok")
+        try:
+            await page.wait_for_selector("#rec_ack",timeout=15000); break
+        except Exception: await page.wait_for_timeout(600)
+    await page.check("#rec_ack"); await page.click("#rec_done")
     try:
         await page.wait_for_selector("#id_demo",timeout=8000); await page.click("#id_demo")
     except Exception: pass

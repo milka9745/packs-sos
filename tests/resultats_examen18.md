@@ -16,7 +16,7 @@
 - OK — Express · sans IA : réglage désactivé : seuls les appareils dictés, aucune ligne pour les champs vides
 - OK — Express · sans IA : réglage désactivé : jamais de mention vide ni « Examen clinique non renseigné »
 - OK — Express · sans IA : réglage désactivé, aucun examen dicté : ni rubrique d'examen vide ni « non renseigné »
-- OK — Express · sans IA : validation sans « ✓ » : 1er toucher montre l'examen, 2e toucher valide examen et patient (tracé)
+- OK — Express · sans IA : validation sans « ✓ » : l'examen complet en attente est validé avec le patient au même toucher et tracé dans le dossier validé
 - OK — Express · sans IA : aucune erreur JS
 - OK — Express · avec IA : référence : ORL = texte dicté, intact, non surligné
 - OK — Express · avec IA : référence : Général, Cardio, Pulmonaire, Abdomen, Neuro, Cutané = normaux types surlignés
@@ -34,7 +34,7 @@
 - OK — Express · avec IA : réglage désactivé : seuls les appareils dictés, aucune ligne pour les champs vides
 - OK — Express · avec IA : réglage désactivé : jamais de mention vide ni « Examen clinique non renseigné »
 - OK — Express · avec IA : réglage désactivé, aucun examen dicté : ni rubrique d'examen vide ni « non renseigné »
-- OK — Express · avec IA : validation sans « ✓ » : 1er toucher montre l'examen, 2e toucher valide examen et patient (tracé)
+- OK — Express · avec IA : validation sans « ✓ » : l'examen complet en attente est validé avec le patient au même toucher et tracé dans le dossier validé
 - OK — Express · avec IA : aucune erreur JS
 - OK — mode complet · sans IA : référence : ORL = texte dicté, intact, non surligné
 - OK — mode complet · sans IA : référence : Général, Cardio, Pulmonaire, Abdomen, Neuro, Cutané = normaux types surlignés
@@ -52,7 +52,7 @@
 - OK — mode complet · sans IA : réglage désactivé : seuls les appareils dictés, aucune ligne pour les champs vides
 - OK — mode complet · sans IA : réglage désactivé : jamais de mention vide ni « Examen clinique non renseigné »
 - OK — mode complet · sans IA : réglage désactivé, aucun examen dicté : ni rubrique d'examen vide ni « non renseigné »
-- OK — mode complet · sans IA : validation sans « ✓ » : 1er toucher montre l'examen, 2e toucher valide examen et patient (tracé)
+- OK — mode complet · sans IA : validation sans « ✓ » : l'examen complet en attente est validé avec le patient au même toucher et tracé dans le dossier validé
 - OK — mode complet · sans IA : aucune erreur JS
 - OK — mode complet · avec IA : référence : ORL = texte dicté, intact, non surligné
 - OK — mode complet · avec IA : référence : Général, Cardio, Pulmonaire, Abdomen, Neuro, Cutané = normaux types surlignés
@@ -70,7 +70,7 @@
 - OK — mode complet · avec IA : réglage désactivé : seuls les appareils dictés, aucune ligne pour les champs vides
 - OK — mode complet · avec IA : réglage désactivé : jamais de mention vide ni « Examen clinique non renseigné »
 - OK — mode complet · avec IA : réglage désactivé, aucun examen dicté : ni rubrique d'examen vide ni « non renseigné »
-- OK — mode complet · avec IA : validation sans « ✓ » : 1er toucher montre l'examen, 2e toucher valide examen et patient (tracé)
+- OK — mode complet · avec IA : validation sans « ✓ » : l'examen complet en attente est validé avec le patient au même toucher et tracé dans le dossier validé
 - OK — mode complet · avec IA : aucune erreur JS
 
 72/72 tests OK

@@ -18,6 +18,12 @@
 - OK — iphone jour : Express (fièvre de l'enfant) : pas de réglage de durée sans certificat
 - OK — iphone jour : Express : « Certificat enfant malade » coché → durée visible (1 jour)
 - OK — iphone jour : Express : + → 2 jours, au compte rendu
+- OK — iphone jour : enfant malade + absence scolaire cochés : 2 pages, une par certificat
+- OK — iphone jour : page 1 : certificat enfant malade seul (parent / employeur), en-tête « Certificat médical », dates « du … au … inclus », date du jour, signature
+- OK — iphone jour : page 2 : certificat d'absence scolaire seul (école), en-tête, dates, date du jour, signature
+- OK — iphone jour : aucune mention médicale sur les deux certificats
+- OK — iphone jour : les deux certificats au compte rendu (et au journal par certTrace)
+- OK — iphone jour : un seul certificat coché : une page
 - OK — iphone jour : aucune erreur JS
 - OK — iphone nuit : enfant malade : 1 jour par défaut, « du 17/10/2026 au 17/10/2026 inclus » imprimé
 - OK — iphone nuit : réglage de durée visible (Express ou mode complet)
@@ -37,6 +43,12 @@
 - OK — iphone nuit : Express (fièvre de l'enfant) : pas de réglage de durée sans certificat
 - OK — iphone nuit : Express : « Certificat enfant malade » coché → durée visible (1 jour)
 - OK — iphone nuit : Express : + → 2 jours, au compte rendu
+- OK — iphone nuit : enfant malade + absence scolaire cochés : 2 pages, une par certificat
+- OK — iphone nuit : page 1 : certificat enfant malade seul (parent / employeur), en-tête « Certificat médical », dates « du … au … inclus », date du jour, signature
+- OK — iphone nuit : page 2 : certificat d'absence scolaire seul (école), en-tête, dates, date du jour, signature
+- OK — iphone nuit : aucune mention médicale sur les deux certificats
+- OK — iphone nuit : les deux certificats au compte rendu (et au journal par certTrace)
+- OK — iphone nuit : un seul certificat coché : une page
 - OK — iphone nuit : aucune erreur JS
 - OK — iphone grand texte : enfant malade : 1 jour par défaut, « du 17/10/2026 au 17/10/2026 inclus » imprimé
 - OK — iphone grand texte : réglage de durée visible (Express ou mode complet)
@@ -56,6 +68,12 @@
 - OK — iphone grand texte : Express (fièvre de l'enfant) : pas de réglage de durée sans certificat
 - OK — iphone grand texte : Express : « Certificat enfant malade » coché → durée visible (1 jour)
 - OK — iphone grand texte : Express : + → 2 jours, au compte rendu
+- OK — iphone grand texte : enfant malade + absence scolaire cochés : 2 pages, une par certificat
+- OK — iphone grand texte : page 1 : certificat enfant malade seul (parent / employeur), en-tête « Certificat médical », dates « du … au … inclus », date du jour, signature
+- OK — iphone grand texte : page 2 : certificat d'absence scolaire seul (école), en-tête, dates, date du jour, signature
+- OK — iphone grand texte : aucune mention médicale sur les deux certificats
+- OK — iphone grand texte : les deux certificats au compte rendu (et au journal par certTrace)
+- OK — iphone grand texte : un seul certificat coché : une page
 - OK — iphone grand texte : aucune erreur JS
 - OK — ordinateur : enfant malade : 1 jour par défaut, « du 17/10/2026 au 17/10/2026 inclus » imprimé
 - OK — ordinateur : réglage de durée visible (Express ou mode complet)
@@ -75,6 +93,12 @@
 - OK — ordinateur : Express (fièvre de l'enfant) : pas de réglage de durée sans certificat
 - OK — ordinateur : Express : « Certificat enfant malade » coché → durée visible (1 jour)
 - OK — ordinateur : Express : + → 2 jours, au compte rendu
+- OK — ordinateur : enfant malade + absence scolaire cochés : 2 pages, une par certificat
+- OK — ordinateur : page 1 : certificat enfant malade seul (parent / employeur), en-tête « Certificat médical », dates « du … au … inclus », date du jour, signature
+- OK — ordinateur : page 2 : certificat d'absence scolaire seul (école), en-tête, dates, date du jour, signature
+- OK — ordinateur : aucune mention médicale sur les deux certificats
+- OK — ordinateur : les deux certificats au compte rendu (et au journal par certTrace)
+- OK — ordinateur : un seul certificat coché : une page
 - OK — ordinateur : aucune erreur JS
 
-76/76 tests OK
+100/100 tests OK

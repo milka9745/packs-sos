@@ -10,12 +10,12 @@
 - OK — iphone jour : n°1 étape 3 « Sur place » : scanner, dicter, choisir la fiche (sans navigation)
 - OK — iphone jour : n°1 « Dictée » sur place : grand champ prêt pour le micro du clavier
 - OK — iphone jour : n°1 étape 5 « Sortie » : courrier, réimprimer, valider · patient suivant ; appeler le suivant dans « Plus »
-- OK — iphone jour : n°4 nouvelle demande visible tout de suite dans la carte de visite, avec son secteur
+- OK — iphone jour : n°4 nouvelle demande intégrée d'elle-même (dans l'ordre, sans question), carte visible tout de suite avec sa ligne « intégrée en Ne position »
+- OK — iphone jour : n°4 carte : Appeler et Priorité seulement ; plus d'« Intégrer au mieux » ni d'« En fin de tournée » ; barre du bas inchangée (même étape qu'avant l'ajout)
 - OK — iphone jour : n°4 nouvelle demande visible aussi en mode voiture
-- OK — iphone jour : n°4 écran Tournée : nouvelle demande en tête, avec son secteur
+- OK — iphone jour : n°4 écran Tournée : nouvelle demande en tête, dans la liste des visites
 - OK — iphone jour : n°2 liste des visites : appel d'un toucher par visite
-- OK — iphone jour : n°4 « Intégrer au mieux » : insérée à côté des visites du même secteur, bandeau retiré
-- OK — iphone jour : n°4 « En fin de tournée » : ajoutée en dernier
+- OK — iphone jour : n°4 ★ Priorité sur la demande : passe en premier, ordre recalculé sans question, ligne « prioritaire, intégrée en 1re position »
 - OK — iphone jour : n°1 consultation au cabinet : barre « Consultation · étape 1 sur 3 » (scanner, dicter, choisir la fiche)
 - OK — iphone jour : aucun débordement horizontal
 - OK — iphone jour : aucune erreur JS
@@ -29,12 +29,12 @@
 - OK — iphone nuit : n°1 étape 3 « Sur place » : scanner, dicter, choisir la fiche (sans navigation)
 - OK — iphone nuit : n°1 « Dictée » sur place : grand champ prêt pour le micro du clavier
 - OK — iphone nuit : n°1 étape 5 « Sortie » : courrier, réimprimer, valider · patient suivant ; appeler le suivant dans « Plus »
-- OK — iphone nuit : n°4 nouvelle demande visible tout de suite dans la carte de visite, avec son secteur
+- OK — iphone nuit : n°4 nouvelle demande intégrée d'elle-même (dans l'ordre, sans question), carte visible tout de suite avec sa ligne « intégrée en Ne position »
+- OK — iphone nuit : n°4 carte : Appeler et Priorité seulement ; plus d'« Intégrer au mieux » ni d'« En fin de tournée » ; barre du bas inchangée (même étape qu'avant l'ajout)
 - OK — iphone nuit : n°4 nouvelle demande visible aussi en mode voiture
-- OK — iphone nuit : n°4 écran Tournée : nouvelle demande en tête, avec son secteur
+- OK — iphone nuit : n°4 écran Tournée : nouvelle demande en tête, dans la liste des visites
 - OK — iphone nuit : n°2 liste des visites : appel d'un toucher par visite
-- OK — iphone nuit : n°4 « Intégrer au mieux » : insérée à côté des visites du même secteur, bandeau retiré
-- OK — iphone nuit : n°4 « En fin de tournée » : ajoutée en dernier
+- OK — iphone nuit : n°4 ★ Priorité sur la demande : passe en premier, ordre recalculé sans question, ligne « prioritaire, intégrée en 1re position »
 - OK — iphone nuit : n°1 consultation au cabinet : barre « Consultation · étape 1 sur 3 » (scanner, dicter, choisir la fiche)
 - OK — iphone nuit : aucun débordement horizontal
 - OK — iphone nuit : aucune erreur JS
@@ -48,12 +48,12 @@
 - OK — iphone grand texte jour : n°1 étape 3 « Sur place » : scanner, dicter, choisir la fiche (sans navigation)
 - OK — iphone grand texte jour : n°1 « Dictée » sur place : grand champ prêt pour le micro du clavier
 - OK — iphone grand texte jour : n°1 étape 5 « Sortie » : courrier, réimprimer, valider · patient suivant ; appeler le suivant dans « Plus »
-- OK — iphone grand texte jour : n°4 nouvelle demande visible tout de suite dans la carte de visite, avec son secteur
+- OK — iphone grand texte jour : n°4 nouvelle demande intégrée d'elle-même (dans l'ordre, sans question), carte visible tout de suite avec sa ligne « intégrée en Ne position »
+- OK — iphone grand texte jour : n°4 carte : Appeler et Priorité seulement ; plus d'« Intégrer au mieux » ni d'« En fin de tournée » ; barre du bas inchangée (même étape qu'avant l'ajout)
 - OK — iphone grand texte jour : n°4 nouvelle demande visible aussi en mode voiture
-- OK — iphone grand texte jour : n°4 écran Tournée : nouvelle demande en tête, avec son secteur
+- OK — iphone grand texte jour : n°4 écran Tournée : nouvelle demande en tête, dans la liste des visites
 - OK — iphone grand texte jour : n°2 liste des visites : appel d'un toucher par visite
-- OK — iphone grand texte jour : n°4 « Intégrer au mieux » : insérée à côté des visites du même secteur, bandeau retiré
-- OK — iphone grand texte jour : n°4 « En fin de tournée » : ajoutée en dernier
+- OK — iphone grand texte jour : n°4 ★ Priorité sur la demande : passe en premier, ordre recalculé sans question, ligne « prioritaire, intégrée en 1re position »
 - OK — iphone grand texte jour : n°1 consultation au cabinet : barre « Consultation · étape 1 sur 3 » (scanner, dicter, choisir la fiche)
 - OK — iphone grand texte jour : aucun débordement horizontal
 - OK — iphone grand texte jour : aucune erreur JS
@@ -67,12 +67,12 @@
 - OK — iphone grand texte nuit : n°1 étape 3 « Sur place » : scanner, dicter, choisir la fiche (sans navigation)
 - OK — iphone grand texte nuit : n°1 « Dictée » sur place : grand champ prêt pour le micro du clavier
 - OK — iphone grand texte nuit : n°1 étape 5 « Sortie » : courrier, réimprimer, valider · patient suivant ; appeler le suivant dans « Plus »
-- OK — iphone grand texte nuit : n°4 nouvelle demande visible tout de suite dans la carte de visite, avec son secteur
+- OK — iphone grand texte nuit : n°4 nouvelle demande intégrée d'elle-même (dans l'ordre, sans question), carte visible tout de suite avec sa ligne « intégrée en Ne position »
+- OK — iphone grand texte nuit : n°4 carte : Appeler et Priorité seulement ; plus d'« Intégrer au mieux » ni d'« En fin de tournée » ; barre du bas inchangée (même étape qu'avant l'ajout)
 - OK — iphone grand texte nuit : n°4 nouvelle demande visible aussi en mode voiture
-- OK — iphone grand texte nuit : n°4 écran Tournée : nouvelle demande en tête, avec son secteur
+- OK — iphone grand texte nuit : n°4 écran Tournée : nouvelle demande en tête, dans la liste des visites
 - OK — iphone grand texte nuit : n°2 liste des visites : appel d'un toucher par visite
-- OK — iphone grand texte nuit : n°4 « Intégrer au mieux » : insérée à côté des visites du même secteur, bandeau retiré
-- OK — iphone grand texte nuit : n°4 « En fin de tournée » : ajoutée en dernier
+- OK — iphone grand texte nuit : n°4 ★ Priorité sur la demande : passe en premier, ordre recalculé sans question, ligne « prioritaire, intégrée en 1re position »
 - OK — iphone grand texte nuit : n°1 consultation au cabinet : barre « Consultation · étape 1 sur 3 » (scanner, dicter, choisir la fiche)
 - OK — iphone grand texte nuit : aucun débordement horizontal
 - OK — iphone grand texte nuit : aucune erreur JS
@@ -86,12 +86,12 @@
 - OK — pc jour : n°1 étape 3 « Sur place » : scanner, dicter, choisir la fiche (sans navigation)
 - OK — pc jour : n°1 « Dictée » sur place : grand champ prêt pour le micro du clavier
 - OK — pc jour : n°1 étape 5 « Sortie » : courrier, réimprimer, valider · patient suivant ; appeler le suivant dans « Plus »
-- OK — pc jour : n°4 nouvelle demande visible tout de suite dans la carte de visite, avec son secteur
+- OK — pc jour : n°4 nouvelle demande intégrée d'elle-même (dans l'ordre, sans question), carte visible tout de suite avec sa ligne « intégrée en Ne position »
+- OK — pc jour : n°4 carte : Appeler et Priorité seulement ; plus d'« Intégrer au mieux » ni d'« En fin de tournée » ; barre du bas inchangée (même étape qu'avant l'ajout)
 - OK — pc jour : n°4 nouvelle demande visible aussi en mode voiture
-- OK — pc jour : n°4 écran Tournée : nouvelle demande en tête, avec son secteur
+- OK — pc jour : n°4 écran Tournée : nouvelle demande en tête, dans la liste des visites
 - OK — pc jour : n°2 liste des visites : appel d'un toucher par visite
-- OK — pc jour : n°4 « Intégrer au mieux » : insérée à côté des visites du même secteur, bandeau retiré
-- OK — pc jour : n°4 « En fin de tournée » : ajoutée en dernier
+- OK — pc jour : n°4 ★ Priorité sur la demande : passe en premier, ordre recalculé sans question, ligne « prioritaire, intégrée en 1re position »
 - OK — pc jour : aucun débordement horizontal
 - OK — pc jour : aucune erreur JS
 

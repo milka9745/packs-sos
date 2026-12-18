@@ -1,10 +1,10 @@
 # Résultats — documents du patient (v41z, demande globale IV–IX)
 
-2026-11-08
+2026-12-18
 
 49/49 OK — tous les tests passent
 
-Temps mesurés : {"scan page": 0.19, "OCR + analyse (2 pages)": 0.67, "OCR page (ms)": 591, "traitement page (ms)": 98, "import 3 images + PDF": 1.8}
+Temps mesurés : {"scan page": 0.17, "OCR + analyse (2 pages)": 0.54, "OCR page (ms)": 468, "traitement page (ms)": 72, "import 3 images + PDF": 1.66}
 
 - OK fixtures : 8 images et 1 PDF fictifs générés sur place (aucune donnée réelle)
 - OK IV.15 / IX.38 : « Scanner » et « Documents » à côté de la dictée, mêmes boutons au même endroit en consultation, en visite et sur une fiche

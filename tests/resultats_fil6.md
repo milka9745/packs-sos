@@ -8,7 +8,7 @@
 - OK — iPhone jour : 2. En route : barre à l'état « route »
 - OK — iPhone jour : 2. En route : 3 actions au plus, une seule principale (mise en avant), aucune en double ailleurs à l'écran
 - OK — iPhone jour : 2. En route : barre collée en bas, boutons d'au moins 44 px, pas de défilement horizontal
-- OK — iPhone jour : 2. En route : Naviguer · Appeler · Je suis arrivé ; mise en avant sur « Naviguer » (navigation pas encore lancée)
+- OK — iPhone jour : 2. En route : Naviguer · Appeler · Je suis arrivé ; mise en avant sur « Je suis arrivé » (guidage déjà lancé par ▶, 12/11/2026)
 - OK — iPhone jour : 2 → 3 Je suis arrivé : passage en moins de 2 s
 - OK — iPhone jour : 3. Sur place : barre à l'état « place »
 - OK — iPhone jour : 3. Sur place : 3 actions au plus, une seule principale (mise en avant), aucune en double ailleurs à l'écran
@@ -28,19 +28,17 @@
 - OK — iPhone jour : 5. Sortie : 3 actions au plus, une seule principale (mise en avant), aucune en double ailleurs à l'écran
 - OK — iPhone jour : 5. Sortie : barre collée en bas, boutons d'au moins 44 px, pas de défilement horizontal
 - OK — iPhone jour : 5. Sortie : Courrier · Réimprimer · Valider · patient suivant
-- OK — iPhone jour : 5. Valider : 1er toucher = confirmation (rien n'est validé seul)
-- OK — iPhone jour : 5. 2e toucher : patient validé, arrêt fait, journal de test intact
-- OK — iPhone jour : Patient suivant → 2 (visite suivante) : passage en moins de 2 s
-- OK — iPhone jour : Patient suivant : la visite suivante est en cours
-- OK — iPhone jour : nouvelle demande → 6 Entre deux en moins de 2 s
-- OK — iPhone jour : 6. Entre deux : barre à l'état « entre »
-- OK — iPhone jour : 6. Entre deux : 3 actions au plus, une seule principale (mise en avant), aucune en double ailleurs à l'écran
-- OK — iPhone jour : 6. Entre deux : barre collée en bas, boutons d'au moins 44 px, pas de défilement horizontal
-- OK — iPhone jour : 6. Entre deux : Rendre à la régulation · En fin de tournée · Insérer au mieux ; impact affiché
-- OK — iPhone jour : 6 → 2 Insérer au mieux : passage en moins de 3 s
-- OK — iPhone jour : 6. demande insérée dans la tournée (plus « nouvelle »)
+- OK — iPhone jour : 5. Valider : un seul toucher (confirmation du 18/10 retirée le 12/11/2026) — patient validé, arrêt fait, visite suivante en cours et guidage lancé, « Annuler (30 s) » dans la barre
+- OK — iPhone jour : 5. délai écoulé : la barre s'efface, « ↩ Rouvrir NOM » reste en un toucher dans la carte
+- OK — iPhone jour : visite suivante en cours sans toucher supplémentaire
+- OK — iPhone jour : nouvelle demande → carte « Nouvelle demande » en moins de 2 s, intégrée d'elle-même (trajets) en moins de 8 s, ligne « intégrée en Ne position »
+- OK — iPhone jour : 6. plus d'état « Entre deux » : la barre reste « En route », aucun bouton Insérer / En fin de tournée / Rendre dans la barre
+- OK — iPhone jour : 6. En route (demande intégrée) : barre à l'état « route »
+- OK — iPhone jour : 6. En route (demande intégrée) : 3 actions au plus, une seule principale (mise en avant), aucune en double ailleurs à l'écran
+- OK — iPhone jour : 6. En route (demande intégrée) : barre collée en bas, boutons d'au moins 44 px, pas de défilement horizontal
 - OK — iPhone jour : messages (toasts) au-dessus de la barre, jamais dessus
-- OK — iPhone jour : 6. « Rendre à la régulation » : confirmé au 2e toucher, tracé, retour à l'état précédent
+- OK — iPhone jour : 6. « Rendre à la régulation » : dans le tiroir « Plus » de la carte, pas dans la barre
+- OK — iPhone jour : 6. « Rendre à la régulation » : confirmé au 2e toucher, tracé, barre inchangée
 - OK — iPhone jour : Naviguer : écran conduite ouvert automatiquement
 - OK — iPhone jour : aucune erreur JavaScript
 - OK — iPhone nuit : 1. Demande : barre à l'état « demande »
@@ -51,7 +49,7 @@
 - OK — iPhone nuit : 2. En route : barre à l'état « route »
 - OK — iPhone nuit : 2. En route : 3 actions au plus, une seule principale (mise en avant), aucune en double ailleurs à l'écran
 - OK — iPhone nuit : 2. En route : barre collée en bas, boutons d'au moins 44 px, pas de défilement horizontal
-- OK — iPhone nuit : 2. En route : Naviguer · Appeler · Je suis arrivé ; mise en avant sur « Naviguer » (navigation pas encore lancée)
+- OK — iPhone nuit : 2. En route : Naviguer · Appeler · Je suis arrivé ; mise en avant sur « Je suis arrivé » (guidage déjà lancé par ▶, 12/11/2026)
 - OK — iPhone nuit : 2 → 3 Je suis arrivé : passage en moins de 2 s
 - OK — iPhone nuit : 3. Sur place : barre à l'état « place »
 - OK — iPhone nuit : 3. Sur place : 3 actions au plus, une seule principale (mise en avant), aucune en double ailleurs à l'écran
@@ -71,19 +69,17 @@
 - OK — iPhone nuit : 5. Sortie : 3 actions au plus, une seule principale (mise en avant), aucune en double ailleurs à l'écran
 - OK — iPhone nuit : 5. Sortie : barre collée en bas, boutons d'au moins 44 px, pas de défilement horizontal
 - OK — iPhone nuit : 5. Sortie : Courrier · Réimprimer · Valider · patient suivant
-- OK — iPhone nuit : 5. Valider : 1er toucher = confirmation (rien n'est validé seul)
-- OK — iPhone nuit : 5. 2e toucher : patient validé, arrêt fait, journal de test intact
-- OK — iPhone nuit : Patient suivant → 2 (visite suivante) : passage en moins de 2 s
-- OK — iPhone nuit : Patient suivant : la visite suivante est en cours
-- OK — iPhone nuit : nouvelle demande → 6 Entre deux en moins de 2 s
-- OK — iPhone nuit : 6. Entre deux : barre à l'état « entre »
-- OK — iPhone nuit : 6. Entre deux : 3 actions au plus, une seule principale (mise en avant), aucune en double ailleurs à l'écran
-- OK — iPhone nuit : 6. Entre deux : barre collée en bas, boutons d'au moins 44 px, pas de défilement horizontal
-- OK — iPhone nuit : 6. Entre deux : Rendre à la régulation · En fin de tournée · Insérer au mieux ; impact affiché
-- OK — iPhone nuit : 6 → 2 Insérer au mieux : passage en moins de 3 s
-- OK — iPhone nuit : 6. demande insérée dans la tournée (plus « nouvelle »)
+- OK — iPhone nuit : 5. Valider : un seul toucher (confirmation du 18/10 retirée le 12/11/2026) — patient validé, arrêt fait, visite suivante en cours et guidage lancé, « Annuler (30 s) » dans la barre
+- OK — iPhone nuit : 5. délai écoulé : la barre s'efface, « ↩ Rouvrir NOM » reste en un toucher dans la carte
+- OK — iPhone nuit : visite suivante en cours sans toucher supplémentaire
+- OK — iPhone nuit : nouvelle demande → carte « Nouvelle demande » en moins de 2 s, intégrée d'elle-même (trajets) en moins de 8 s, ligne « intégrée en Ne position »
+- OK — iPhone nuit : 6. plus d'état « Entre deux » : la barre reste « En route », aucun bouton Insérer / En fin de tournée / Rendre dans la barre
+- OK — iPhone nuit : 6. En route (demande intégrée) : barre à l'état « route »
+- OK — iPhone nuit : 6. En route (demande intégrée) : 3 actions au plus, une seule principale (mise en avant), aucune en double ailleurs à l'écran
+- OK — iPhone nuit : 6. En route (demande intégrée) : barre collée en bas, boutons d'au moins 44 px, pas de défilement horizontal
 - OK — iPhone nuit : messages (toasts) au-dessus de la barre, jamais dessus
-- OK — iPhone nuit : 6. « Rendre à la régulation » : confirmé au 2e toucher, tracé, retour à l'état précédent
+- OK — iPhone nuit : 6. « Rendre à la régulation » : dans le tiroir « Plus » de la carte, pas dans la barre
+- OK — iPhone nuit : 6. « Rendre à la régulation » : confirmé au 2e toucher, tracé, barre inchangée
 - OK — iPhone nuit : Naviguer : écran conduite ouvert automatiquement
 - OK — iPhone nuit : aucune erreur JavaScript
 - OK — iPhone grand texte : 1. Demande : barre à l'état « demande »
@@ -94,7 +90,7 @@
 - OK — iPhone grand texte : 2. En route : barre à l'état « route »
 - OK — iPhone grand texte : 2. En route : 3 actions au plus, une seule principale (mise en avant), aucune en double ailleurs à l'écran
 - OK — iPhone grand texte : 2. En route : barre collée en bas, boutons d'au moins 44 px, pas de défilement horizontal
-- OK — iPhone grand texte : 2. En route : Naviguer · Appeler · Je suis arrivé ; mise en avant sur « Naviguer » (navigation pas encore lancée)
+- OK — iPhone grand texte : 2. En route : Naviguer · Appeler · Je suis arrivé ; mise en avant sur « Je suis arrivé » (guidage déjà lancé par ▶, 12/11/2026)
 - OK — iPhone grand texte : 2 → 3 Je suis arrivé : passage en moins de 2 s
 - OK — iPhone grand texte : 3. Sur place : barre à l'état « place »
 - OK — iPhone grand texte : 3. Sur place : 3 actions au plus, une seule principale (mise en avant), aucune en double ailleurs à l'écran
@@ -114,19 +110,17 @@
 - OK — iPhone grand texte : 5. Sortie : 3 actions au plus, une seule principale (mise en avant), aucune en double ailleurs à l'écran
 - OK — iPhone grand texte : 5. Sortie : barre collée en bas, boutons d'au moins 44 px, pas de défilement horizontal
 - OK — iPhone grand texte : 5. Sortie : Courrier · Réimprimer · Valider · patient suivant
-- OK — iPhone grand texte : 5. Valider : 1er toucher = confirmation (rien n'est validé seul)
-- OK — iPhone grand texte : 5. 2e toucher : patient validé, arrêt fait, journal de test intact
-- OK — iPhone grand texte : Patient suivant → 2 (visite suivante) : passage en moins de 2 s
-- OK — iPhone grand texte : Patient suivant : la visite suivante est en cours
-- OK — iPhone grand texte : nouvelle demande → 6 Entre deux en moins de 2 s
-- OK — iPhone grand texte : 6. Entre deux : barre à l'état « entre »
-- OK — iPhone grand texte : 6. Entre deux : 3 actions au plus, une seule principale (mise en avant), aucune en double ailleurs à l'écran
-- OK — iPhone grand texte : 6. Entre deux : barre collée en bas, boutons d'au moins 44 px, pas de défilement horizontal
-- OK — iPhone grand texte : 6. Entre deux : Rendre à la régulation · En fin de tournée · Insérer au mieux ; impact affiché
-- OK — iPhone grand texte : 6 → 2 Insérer au mieux : passage en moins de 3 s
-- OK — iPhone grand texte : 6. demande insérée dans la tournée (plus « nouvelle »)
+- OK — iPhone grand texte : 5. Valider : un seul toucher (confirmation du 18/10 retirée le 12/11/2026) — patient validé, arrêt fait, visite suivante en cours et guidage lancé, « Annuler (30 s) » dans la barre
+- OK — iPhone grand texte : 5. délai écoulé : la barre s'efface, « ↩ Rouvrir NOM » reste en un toucher dans la carte
+- OK — iPhone grand texte : visite suivante en cours sans toucher supplémentaire
+- OK — iPhone grand texte : nouvelle demande → carte « Nouvelle demande » en moins de 2 s, intégrée d'elle-même (trajets) en moins de 8 s, ligne « intégrée en Ne position »
+- OK — iPhone grand texte : 6. plus d'état « Entre deux » : la barre reste « En route », aucun bouton Insérer / En fin de tournée / Rendre dans la barre
+- OK — iPhone grand texte : 6. En route (demande intégrée) : barre à l'état « route »
+- OK — iPhone grand texte : 6. En route (demande intégrée) : 3 actions au plus, une seule principale (mise en avant), aucune en double ailleurs à l'écran
+- OK — iPhone grand texte : 6. En route (demande intégrée) : barre collée en bas, boutons d'au moins 44 px, pas de défilement horizontal
 - OK — iPhone grand texte : messages (toasts) au-dessus de la barre, jamais dessus
-- OK — iPhone grand texte : 6. « Rendre à la régulation » : confirmé au 2e toucher, tracé, retour à l'état précédent
+- OK — iPhone grand texte : 6. « Rendre à la régulation » : dans le tiroir « Plus » de la carte, pas dans la barre
+- OK — iPhone grand texte : 6. « Rendre à la régulation » : confirmé au 2e toucher, tracé, barre inchangée
 - OK — iPhone grand texte : Naviguer : écran conduite ouvert automatiquement
 - OK — iPhone grand texte : aucune erreur JavaScript
 - OK — iPhone Express : 1. Demande : barre à l'état « demande »
@@ -137,7 +131,7 @@
 - OK — iPhone Express : 2. En route : barre à l'état « route »
 - OK — iPhone Express : 2. En route : 3 actions au plus, une seule principale (mise en avant), aucune en double ailleurs à l'écran
 - OK — iPhone Express : 2. En route : barre collée en bas, boutons d'au moins 44 px, pas de défilement horizontal
-- OK — iPhone Express : 2. En route : Naviguer · Appeler · Je suis arrivé ; mise en avant sur « Naviguer » (navigation pas encore lancée)
+- OK — iPhone Express : 2. En route : Naviguer · Appeler · Je suis arrivé ; mise en avant sur « Je suis arrivé » (guidage déjà lancé par ▶, 12/11/2026)
 - OK — iPhone Express : 2 → 3 Je suis arrivé : passage en moins de 2 s
 - OK — iPhone Express : 3. Sur place : barre à l'état « place »
 - OK — iPhone Express : 3. Sur place : 3 actions au plus, une seule principale (mise en avant), aucune en double ailleurs à l'écran
@@ -160,7 +154,7 @@
 - OK — ordinateur : 2. En route : barre à l'état « route »
 - OK — ordinateur : 2. En route : 3 actions au plus, une seule principale (mise en avant), aucune en double ailleurs à l'écran
 - OK — ordinateur : 2. En route : barre collée en bas, boutons d'au moins 44 px, pas de défilement horizontal
-- OK — ordinateur : 2. En route : Naviguer · Appeler · Je suis arrivé ; mise en avant sur « Naviguer » (navigation pas encore lancée)
+- OK — ordinateur : 2. En route : Naviguer · Appeler · Je suis arrivé ; mise en avant sur « Je suis arrivé » (guidage déjà lancé par ▶, 12/11/2026)
 - OK — ordinateur : 2 → 3 Je suis arrivé : passage en moins de 2 s
 - OK — ordinateur : 3. Sur place : barre à l'état « place »
 - OK — ordinateur : 3. Sur place : 3 actions au plus, une seule principale (mise en avant), aucune en double ailleurs à l'écran
@@ -180,98 +174,84 @@
 - OK — ordinateur : 5. Sortie : 3 actions au plus, une seule principale (mise en avant), aucune en double ailleurs à l'écran
 - OK — ordinateur : 5. Sortie : barre collée en bas, boutons d'au moins 44 px, pas de défilement horizontal
 - OK — ordinateur : 5. Sortie : Courrier · Réimprimer · Valider · patient suivant
-- OK — ordinateur : 5. Valider : 1er toucher = confirmation (rien n'est validé seul)
-- OK — ordinateur : 5. 2e toucher : patient validé, arrêt fait, journal de test intact
-- OK — ordinateur : Patient suivant → 2 (visite suivante) : passage en moins de 2 s
-- OK — ordinateur : Patient suivant : la visite suivante est en cours
-- OK — ordinateur : nouvelle demande → 6 Entre deux en moins de 2 s
-- OK — ordinateur : 6. Entre deux : barre à l'état « entre »
-- OK — ordinateur : 6. Entre deux : 3 actions au plus, une seule principale (mise en avant), aucune en double ailleurs à l'écran
-- OK — ordinateur : 6. Entre deux : barre collée en bas, boutons d'au moins 44 px, pas de défilement horizontal
-- OK — ordinateur : 6. Entre deux : Rendre à la régulation · En fin de tournée · Insérer au mieux ; impact affiché
-- OK — ordinateur : 6 → 2 Insérer au mieux : passage en moins de 3 s
-- OK — ordinateur : 6. demande insérée dans la tournée (plus « nouvelle »)
+- OK — ordinateur : 5. Valider : un seul toucher (confirmation du 18/10 retirée le 12/11/2026) — patient validé, arrêt fait, visite suivante en cours et guidage lancé, « Annuler (30 s) » dans la barre
+- OK — ordinateur : 5. délai écoulé : la barre s'efface, « ↩ Rouvrir NOM » reste en un toucher dans la carte
+- OK — ordinateur : visite suivante en cours sans toucher supplémentaire
+- OK — ordinateur : nouvelle demande → carte « Nouvelle demande » en moins de 2 s, intégrée d'elle-même (trajets) en moins de 8 s, ligne « intégrée en Ne position »
+- OK — ordinateur : 6. plus d'état « Entre deux » : la barre reste « En route », aucun bouton Insérer / En fin de tournée / Rendre dans la barre
+- OK — ordinateur : 6. En route (demande intégrée) : barre à l'état « route »
+- OK — ordinateur : 6. En route (demande intégrée) : 3 actions au plus, une seule principale (mise en avant), aucune en double ailleurs à l'écran
+- OK — ordinateur : 6. En route (demande intégrée) : barre collée en bas, boutons d'au moins 44 px, pas de défilement horizontal
 - OK — ordinateur : messages (toasts) au-dessus de la barre, jamais dessus
-- OK — ordinateur : 6. « Rendre à la régulation » : confirmé au 2e toucher, tracé, retour à l'état précédent
+- OK — ordinateur : 6. « Rendre à la régulation » : dans le tiroir « Plus » de la carte, pas dans la barre
+- OK — ordinateur : 6. « Rendre à la régulation » : confirmé au 2e toucher, tracé, barre inchangée
 - OK — ordinateur : Naviguer : écran conduite ouvert automatiquement
 - OK — ordinateur : aucune erreur JavaScript
-- OK — ordre : « Optimiser l'ordre » retiré (écran Tournée)
+- OK — ordre : « ⟳ Optimiser la tournée » présent sur l'écran Tournée (demande du 26/11/2026 ; l'ancien « Optimiser l'ordre » retiré le 12/11 reste absent)
 - OK — ordre : patient validé → ordre recalculé automatiquement
 - OK — ordre : « Ordre manuel » (dans « Plus ») : ▲ ▼ sur chaque visite, plus de recalcul automatique
 - OK — ordre : ordre manuel : aucun recalcul à l'événement suivant
 - OK — ordre : message d'une ligne « depuis ma position · recalculé à HH h MM »
 
-200/200 tests OK
+192/192 tests OK
 
 ## Temps mesurés (ms)
 
-- iPhone jour : 1 → 2 Lancer la tournée : 18
-- iPhone jour : 2 → 3 Je suis arrivé : 10
-- iPhone jour : 3 → 4 fiche choisie : 76
-- iPhone jour : 4 → aperçu Imprimer : 71
-- iPhone jour : aperçu → 5 retour : 10
-- iPhone jour : 5 → Patient validé : 45
-- iPhone jour : Patient suivant → 2 (visite suivante) : 35
-- iPhone jour : → 6 Entre deux : 23
-- iPhone jour : 6 → 2 Insérer au mieux : 190
-- iPhone nuit : 1 → 2 Lancer la tournée : 16
-- iPhone nuit : 2 → 3 Je suis arrivé : 10
-- iPhone nuit : 3 → 4 fiche choisie : 70
-- iPhone nuit : 4 → aperçu Imprimer : 74
-- iPhone nuit : aperçu → 5 retour : 8
-- iPhone nuit : 5 → Patient validé : 44
-- iPhone nuit : Patient suivant → 2 (visite suivante) : 34
-- iPhone nuit : → 6 Entre deux : 24
-- iPhone nuit : 6 → 2 Insérer au mieux : 150
-- iPhone grand texte : 1 → 2 Lancer la tournée : 21
-- iPhone grand texte : 2 → 3 Je suis arrivé : 12
-- iPhone grand texte : 3 → 4 fiche choisie : 119
-- iPhone grand texte : 4 → aperçu Imprimer : 90
+- iPhone jour : 1 → 2 Lancer la tournée : 25
+- iPhone jour : 2 → 3 Je suis arrivé : 13
+- iPhone jour : 3 → 4 fiche choisie : 67
+- iPhone jour : 4 → aperçu Imprimer : 75
+- iPhone jour : aperçu → 5 retour : 8
+- iPhone jour : 5 → visite suivante (un toucher) : 118
+- iPhone jour : → demande intégrée : 490
+- iPhone nuit : 1 → 2 Lancer la tournée : 19
+- iPhone nuit : 2 → 3 Je suis arrivé : 11
+- iPhone nuit : 3 → 4 fiche choisie : 63
+- iPhone nuit : 4 → aperçu Imprimer : 66
+- iPhone nuit : aperçu → 5 retour : 7
+- iPhone nuit : 5 → visite suivante (un toucher) : 114
+- iPhone nuit : → demande intégrée : 479
+- iPhone grand texte : 1 → 2 Lancer la tournée : 20
+- iPhone grand texte : 2 → 3 Je suis arrivé : 11
+- iPhone grand texte : 3 → 4 fiche choisie : 65
+- iPhone grand texte : 4 → aperçu Imprimer : 67
 - iPhone grand texte : aperçu → 5 retour : 7
-- iPhone grand texte : 5 → Patient validé : 46
-- iPhone grand texte : Patient suivant → 2 (visite suivante) : 32
-- iPhone grand texte : → 6 Entre deux : 23
-- iPhone grand texte : 6 → 2 Insérer au mieux : 163
-- iPhone Express : 1 → 2 Lancer la tournée : 40
-- iPhone Express : 2 → 3 Je suis arrivé : 15
-- iPhone Express : 3 → 4 fiche choisie : 98
+- iPhone grand texte : 5 → visite suivante (un toucher) : 117
+- iPhone grand texte : → demande intégrée : 365
+- iPhone Express : 1 → 2 Lancer la tournée : 41
+- iPhone Express : 2 → 3 Je suis arrivé : 12
+- iPhone Express : 3 → 4 fiche choisie : 83
 - ordinateur : 1 → 2 Lancer la tournée : 17
-- ordinateur : 2 → 3 Je suis arrivé : 12
-- ordinateur : 3 → 4 fiche choisie : 74
-- ordinateur : 4 → aperçu Imprimer : 71
-- ordinateur : aperçu → 5 retour : 9
-- ordinateur : 5 → Patient validé : 43
-- ordinateur : Patient suivant → 2 (visite suivante) : 31
-- ordinateur : → 6 Entre deux : 23
-- ordinateur : 6 → 2 Insérer au mieux : 151
+- ordinateur : 2 → 3 Je suis arrivé : 11
+- ordinateur : 3 → 4 fiche choisie : 72
+- ordinateur : 4 → aperçu Imprimer : 75
+- ordinateur : aperçu → 5 retour : 10
+- ordinateur : 5 → visite suivante (un toucher) : 105
+- ordinateur : → demande intégrée : 387
 
 ## Boutons visibles par état
 
-- iPhone jour : demande : 26
-- iPhone jour : route : 25
-- iPhone jour : place : 24
-- iPhone jour : pec : 59
-- iPhone jour : sortie : 58
-- iPhone jour : entre : 24
-- iPhone nuit : demande : 26
-- iPhone nuit : route : 25
-- iPhone nuit : place : 24
-- iPhone nuit : pec : 59
-- iPhone nuit : sortie : 58
-- iPhone nuit : entre : 24
-- iPhone grand texte : demande : 26
-- iPhone grand texte : route : 25
-- iPhone grand texte : place : 24
-- iPhone grand texte : pec : 59
-- iPhone grand texte : sortie : 58
-- iPhone grand texte : entre : 24
-- iPhone Express : demande : 10
+- iPhone jour : demande : 28
+- iPhone jour : route : 28
+- iPhone jour : place : 26
+- iPhone jour : pec : 61
+- iPhone jour : sortie : 60
+- iPhone nuit : demande : 28
+- iPhone nuit : route : 28
+- iPhone nuit : place : 26
+- iPhone nuit : pec : 61
+- iPhone nuit : sortie : 60
+- iPhone grand texte : demande : 28
+- iPhone grand texte : route : 28
+- iPhone grand texte : place : 26
+- iPhone grand texte : pec : 61
+- iPhone grand texte : sortie : 60
+- iPhone Express : demande : 14
 - iPhone Express : route : 21
-- iPhone Express : place : 20
-- iPhone Express : pec : 32
-- ordinateur : demande : 32
-- ordinateur : route : 31
-- ordinateur : place : 30
-- ordinateur : pec : 66
-- ordinateur : sortie : 65
-- ordinateur : entre : 30
+- iPhone Express : place : 21
+- iPhone Express : pec : 34
+- ordinateur : demande : 33
+- ordinateur : route : 33
+- ordinateur : place : 31
+- ordinateur : pec : 67
+- ordinateur : sortie : 66

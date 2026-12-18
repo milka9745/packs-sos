@@ -24,7 +24,7 @@
 - OK — iPhone · Express : 3. courrier au spécialiste : la question préparée par la synthèse y figure, l'IA n'écrit pas le courrier
 - OK — iPhone · Express : 8. après application : toujours rien de validé (impression et « Valider » restent vos gestes)
 - OK — iPhone · Express : 9. documents prêts à imprimer : ordonnance et courriers produits
-- OK — iPhone · Express : 8. validation : 1er toucher demande confirmation, 2e toucher valide ; jamais sans geste
+- OK — iPhone · Express : 8. validation : un seul toucher valide (confirmation du 18/10 retirée le 12/11/2026) ; jamais sans geste, jamais de fenêtre système
 - OK — iPhone · Express : 6. hors connexion : rien n'est envoyé, la demande est gardée sur l'appareil, la dictée est conservée, rien n'est validé
 - OK — iPhone · Express : 6. retour du réseau : la demande en attente est reproposée à l'écran « Ce qui part »
 - OK — iPhone · Express : 6. envoi au retour du réseau : synthèse appliquée au bon patient, file vidée
@@ -54,7 +54,7 @@
 - OK — iPhone · mode complet : 3. courrier au spécialiste : la question préparée par la synthèse y figure, l'IA n'écrit pas le courrier
 - OK — iPhone · mode complet : 8. après application : toujours rien de validé (impression et « Valider » restent vos gestes)
 - OK — iPhone · mode complet : 9. documents prêts à imprimer : ordonnance et courriers produits
-- OK — iPhone · mode complet : 8. validation : 1er toucher demande confirmation, 2e toucher valide ; jamais sans geste
+- OK — iPhone · mode complet : 8. validation : un seul toucher valide (confirmation du 18/10 retirée le 12/11/2026) ; jamais sans geste, jamais de fenêtre système
 - OK — iPhone · mode complet : 6. hors connexion : rien n'est envoyé, la demande est gardée sur l'appareil, la dictée est conservée, rien n'est validé
 - OK — iPhone · mode complet : 6. retour du réseau : la demande en attente est reproposée à l'écran « Ce qui part »
 - OK — iPhone · mode complet : 6. envoi au retour du réseau : synthèse appliquée au bon patient, file vidée
@@ -84,7 +84,7 @@
 - OK — tablette · Express : 3. courrier au spécialiste : la question préparée par la synthèse y figure, l'IA n'écrit pas le courrier
 - OK — tablette · Express : 8. après application : toujours rien de validé (impression et « Valider » restent vos gestes)
 - OK — tablette · Express : 9. documents prêts à imprimer : ordonnance et courriers produits
-- OK — tablette · Express : 8. validation : 1er toucher demande confirmation, 2e toucher valide ; jamais sans geste
+- OK — tablette · Express : 8. validation : un seul toucher valide (confirmation du 18/10 retirée le 12/11/2026) ; jamais sans geste, jamais de fenêtre système
 - OK — tablette · Express : 6. hors connexion : rien n'est envoyé, la demande est gardée sur l'appareil, la dictée est conservée, rien n'est validé
 - OK — tablette · Express : 6. retour du réseau : la demande en attente est reproposée à l'écran « Ce qui part »
 - OK — tablette · Express : 6. envoi au retour du réseau : synthèse appliquée au bon patient, file vidée
@@ -114,7 +114,7 @@
 - OK — PC · mode complet : 3. courrier au spécialiste : la question préparée par la synthèse y figure, l'IA n'écrit pas le courrier
 - OK — PC · mode complet : 8. après application : toujours rien de validé (impression et « Valider » restent vos gestes)
 - OK — PC · mode complet : 9. documents prêts à imprimer : ordonnance et courriers produits
-- OK — PC · mode complet : 8. validation : 1er toucher demande confirmation, 2e toucher valide ; jamais sans geste
+- OK — PC · mode complet : 8. validation : un seul toucher valide (confirmation du 18/10 retirée le 12/11/2026) ; jamais sans geste, jamais de fenêtre système
 - OK — PC · mode complet : 6. hors connexion : rien n'est envoyé, la demande est gardée sur l'appareil, la dictée est conservée, rien n'est validé
 - OK — PC · mode complet : 6. retour du réseau : la demande en attente est reproposée à l'écran « Ce qui part »
 - OK — PC · mode complet : 6. envoi au retour du réseau : synthèse appliquée au bon patient, file vidée

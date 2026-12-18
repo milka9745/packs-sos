@@ -1,7 +1,7 @@
 # Tests âge (17/10/2026)
 
-- OK — iphone : chaque médicament a une tranche d'âge (1053 lignes : {'tous': 308, 'adulte': 745})
-- OK — iphone : enfant de 3 ans, 400 fiches : aucun médicament adulte coché par défaut
+- OK — iphone : chaque médicament a une tranche d'âge (1086 lignes : {'tous': 329, 'adulte': 757})
+- OK — iphone : enfant de 3 ans, 401 fiches : aucun médicament adulte coché par défaut
 - OK — iphone : fiche adulte pour un enfant : toujours une alerte en tête
 - OK — iphone : fiches enfant (56) : jamais signalées comme adultes
 - OK — iphone : fiches enfant : leurs médicaments restent cochés chez l'enfant (rien de décoché à tort)
@@ -10,8 +10,8 @@
 - OK — iphone : adulte : médicaments de la fiche cochés, pas d'alerte d'âge
 - OK — iphone : Express à 3 ans : « Tendinopathie d'Achille » rangée dans « Autres âges »
 - OK — iphone : aucune erreur JS
-- OK — ordinateur : chaque médicament a une tranche d'âge (1053 lignes : {'tous': 308, 'adulte': 745})
-- OK — ordinateur : enfant de 3 ans, 400 fiches : aucun médicament adulte coché par défaut
+- OK — ordinateur : chaque médicament a une tranche d'âge (1086 lignes : {'tous': 329, 'adulte': 757})
+- OK — ordinateur : enfant de 3 ans, 401 fiches : aucun médicament adulte coché par défaut
 - OK — ordinateur : fiche adulte pour un enfant : toujours une alerte en tête
 - OK — ordinateur : fiches enfant (56) : jamais signalées comme adultes
 - OK — ordinateur : fiches enfant : leurs médicaments restent cochés chez l'enfant (rien de décoché à tort)

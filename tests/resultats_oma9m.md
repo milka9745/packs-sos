@@ -2,12 +2,12 @@
 
 - OK — iphone · Express : OMA 9 mois 8 kg : « otite » propose l'OMA de l'enfant en tête, jamais l'otite externe adulte
 - OK — iphone · Express : OMA 9 mois 8 kg (cabinet) : antibiotique d'emblée avant 2 ans (pack à risque)
-- OK — iphone · Express : OMA 9 mois 8 kg (cabinet) : amoxicilline 3.5 ml × 2 = 87.5 mg/kg/j (80 à 90), 10 jours, maximum indiqué
+- OK — iphone · Express : OMA 9 mois 8 kg (cabinet) : amoxicilline 3.5 ml × 2 = 87.5 mg/kg/j (80 à 90), 10 jours, libellé allégé (maximum appliqué par le calcul, plus écrit)
 - OK — iphone · Express : OMA 9 mois (cabinet) : gouttes CILOXADEX en option, non cochées
 - OK — iphone · Express : OMA 9 mois (cabinet) : CILOXADEX absent des documents imprimés
 - OK — iphone · Express : OMA (cabinet) : patiente « née le », jamais « né(e) »
 - OK — iphone · Express : OMA 9 mois 8 kg (visite) : antibiotique d'emblée avant 2 ans (pack à risque)
-- OK — iphone · Express : OMA 9 mois 8 kg (visite) : amoxicilline 3.5 ml × 2 = 87.5 mg/kg/j (80 à 90), 10 jours, maximum indiqué
+- OK — iphone · Express : OMA 9 mois 8 kg (visite) : amoxicilline 3.5 ml × 2 = 87.5 mg/kg/j (80 à 90), 10 jours, libellé allégé (maximum appliqué par le calcul, plus écrit)
 - OK — iphone · Express : OMA 9 mois (visite) : gouttes CILOXADEX en option, non cochées
 - OK — iphone · Express : OMA 9 mois (visite) : CILOXADEX absent des documents imprimés
 - OK — iphone · Express : OMA (visite) : patiente « née le », jamais « né(e) »
@@ -19,12 +19,12 @@
 - OK — iphone · Express : aucune erreur JS
 - OK — iphone · mode complet : OMA 9 mois 8 kg : « otite » propose l'OMA de l'enfant en tête, jamais l'otite externe adulte
 - OK — iphone · mode complet : OMA 9 mois 8 kg (cabinet) : antibiotique d'emblée avant 2 ans (pack à risque)
-- OK — iphone · mode complet : OMA 9 mois 8 kg (cabinet) : amoxicilline 3.5 ml × 2 = 87.5 mg/kg/j (80 à 90), 10 jours, maximum indiqué
+- OK — iphone · mode complet : OMA 9 mois 8 kg (cabinet) : amoxicilline 3.5 ml × 2 = 87.5 mg/kg/j (80 à 90), 10 jours, libellé allégé (maximum appliqué par le calcul, plus écrit)
 - OK — iphone · mode complet : OMA 9 mois (cabinet) : gouttes CILOXADEX en option, non cochées
 - OK — iphone · mode complet : OMA 9 mois (cabinet) : CILOXADEX absent des documents imprimés
 - OK — iphone · mode complet : OMA (cabinet) : patiente « née le », jamais « né(e) »
 - OK — iphone · mode complet : OMA 9 mois 8 kg (visite) : antibiotique d'emblée avant 2 ans (pack à risque)
-- OK — iphone · mode complet : OMA 9 mois 8 kg (visite) : amoxicilline 3.5 ml × 2 = 87.5 mg/kg/j (80 à 90), 10 jours, maximum indiqué
+- OK — iphone · mode complet : OMA 9 mois 8 kg (visite) : amoxicilline 3.5 ml × 2 = 87.5 mg/kg/j (80 à 90), 10 jours, libellé allégé (maximum appliqué par le calcul, plus écrit)
 - OK — iphone · mode complet : OMA 9 mois (visite) : gouttes CILOXADEX en option, non cochées
 - OK — iphone · mode complet : OMA 9 mois (visite) : CILOXADEX absent des documents imprimés
 - OK — iphone · mode complet : OMA (visite) : patiente « née le », jamais « né(e) »
@@ -36,12 +36,12 @@
 - OK — iphone · mode complet : aucune erreur JS
 - OK — ordinateur · Express : OMA 9 mois 8 kg : « otite » propose l'OMA de l'enfant en tête, jamais l'otite externe adulte
 - OK — ordinateur · Express : OMA 9 mois 8 kg (cabinet) : antibiotique d'emblée avant 2 ans (pack à risque)
-- OK — ordinateur · Express : OMA 9 mois 8 kg (cabinet) : amoxicilline 3.5 ml × 2 = 87.5 mg/kg/j (80 à 90), 10 jours, maximum indiqué
+- OK — ordinateur · Express : OMA 9 mois 8 kg (cabinet) : amoxicilline 3.5 ml × 2 = 87.5 mg/kg/j (80 à 90), 10 jours, libellé allégé (maximum appliqué par le calcul, plus écrit)
 - OK — ordinateur · Express : OMA 9 mois (cabinet) : gouttes CILOXADEX en option, non cochées
 - OK — ordinateur · Express : OMA 9 mois (cabinet) : CILOXADEX absent des documents imprimés
 - OK — ordinateur · Express : OMA (cabinet) : patiente « née le », jamais « né(e) »
 - OK — ordinateur · Express : OMA 9 mois 8 kg (visite) : antibiotique d'emblée avant 2 ans (pack à risque)
-- OK — ordinateur · Express : OMA 9 mois 8 kg (visite) : amoxicilline 3.5 ml × 2 = 87.5 mg/kg/j (80 à 90), 10 jours, maximum indiqué
+- OK — ordinateur · Express : OMA 9 mois 8 kg (visite) : amoxicilline 3.5 ml × 2 = 87.5 mg/kg/j (80 à 90), 10 jours, libellé allégé (maximum appliqué par le calcul, plus écrit)
 - OK — ordinateur · Express : OMA 9 mois (visite) : gouttes CILOXADEX en option, non cochées
 - OK — ordinateur · Express : OMA 9 mois (visite) : CILOXADEX absent des documents imprimés
 - OK — ordinateur · Express : OMA (visite) : patiente « née le », jamais « né(e) »
@@ -53,12 +53,12 @@
 - OK — ordinateur · Express : aucune erreur JS
 - OK — ordinateur · mode complet : OMA 9 mois 8 kg : « otite » propose l'OMA de l'enfant en tête, jamais l'otite externe adulte
 - OK — ordinateur · mode complet : OMA 9 mois 8 kg (cabinet) : antibiotique d'emblée avant 2 ans (pack à risque)
-- OK — ordinateur · mode complet : OMA 9 mois 8 kg (cabinet) : amoxicilline 3.5 ml × 2 = 87.5 mg/kg/j (80 à 90), 10 jours, maximum indiqué
+- OK — ordinateur · mode complet : OMA 9 mois 8 kg (cabinet) : amoxicilline 3.5 ml × 2 = 87.5 mg/kg/j (80 à 90), 10 jours, libellé allégé (maximum appliqué par le calcul, plus écrit)
 - OK — ordinateur · mode complet : OMA 9 mois (cabinet) : gouttes CILOXADEX en option, non cochées
 - OK — ordinateur · mode complet : OMA 9 mois (cabinet) : CILOXADEX absent des documents imprimés
 - OK — ordinateur · mode complet : OMA (cabinet) : patiente « née le », jamais « né(e) »
 - OK — ordinateur · mode complet : OMA 9 mois 8 kg (visite) : antibiotique d'emblée avant 2 ans (pack à risque)
-- OK — ordinateur · mode complet : OMA 9 mois 8 kg (visite) : amoxicilline 3.5 ml × 2 = 87.5 mg/kg/j (80 à 90), 10 jours, maximum indiqué
+- OK — ordinateur · mode complet : OMA 9 mois 8 kg (visite) : amoxicilline 3.5 ml × 2 = 87.5 mg/kg/j (80 à 90), 10 jours, libellé allégé (maximum appliqué par le calcul, plus écrit)
 - OK — ordinateur · mode complet : OMA 9 mois (visite) : gouttes CILOXADEX en option, non cochées
 - OK — ordinateur · mode complet : OMA 9 mois (visite) : CILOXADEX absent des documents imprimés
 - OK — ordinateur · mode complet : OMA (visite) : patiente « née le », jamais « né(e) »

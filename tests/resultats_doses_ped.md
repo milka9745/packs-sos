@@ -282,7 +282,8 @@
 - OK — ordinateur · mode complet : angine adulte : CLAMOXYL coché, AZITHROMYCINE décochée (option) après ZECLAR, mention HAS 2024 à l'écran
 - OK — ordinateur · mode complet : angine adulte, AZITHROMYCINE choisie : ordonnance « 2 comprimés en une prise par jour pendant 3 jours » sans HAS ni 2024
 - OK — ordinateur · mode complet : angine adulte, allergie grave aux bêta-lactamines : ZECLAR sélectionné d'office, pas AZITHROMYCINE (HAS 2024)
-- OK — ordinateur · mode complet : scarlatine 15 kg, allergie à la pénicilline : ZECLAR coché d'office, ZITHROMAX en alternative décochée avec la mention HAS 2024 à l'écran
+- OK — ordinateur · mode complet : scarlatine 15 kg, allergie à la pénicilline sans gravité : ORELOX coché d'office (HAS 2025), ZECLAR et ZITHROMAX visibles et décochés (03/12/2026 : alternatives visibles, plus de ZINNAT)
+- OK — ordinateur · mode complet : scarlatine 15 kg, allergie grave : ZECLAR coché d'office, ZITHROMAX en option décochée
 - OK — ordinateur · mode complet : scarlatine 15 kg, ZITHROMAX choisi : ordonnance « 1 dose-poids 15 kg en une prise par jour pendant 3 jours » sans HAS ni 2024
 - OK — ordinateur · mode complet : otite 10 kg, ordonnance : « amoxicilline (CLAMOXYL) 500 mg/5 ml poudre pour suspension buvable : 4,5 ml matin et soir pendant 10 jours » sans note HAS (libellé allégé, DCI puis marque)
 - OK — ordinateur · mode complet : convulsion 15 kg, ordonnance : VALIUM « 1,5 ml (soit 7,5 mg) soit 0,5 mg/kg, en une seule administration » puis appel du 15, sans note RCP ni « renouvelable »
@@ -575,7 +576,8 @@
 - OK — iPhone · Express : angine adulte : CLAMOXYL coché, AZITHROMYCINE décochée (option) après ZECLAR, mention HAS 2024 à l'écran
 - OK — iPhone · Express : angine adulte, AZITHROMYCINE choisie : ordonnance « 2 comprimés en une prise par jour pendant 3 jours » sans HAS ni 2024
 - OK — iPhone · Express : angine adulte, allergie grave aux bêta-lactamines : ZECLAR sélectionné d'office, pas AZITHROMYCINE (HAS 2024)
-- OK — iPhone · Express : scarlatine 15 kg, allergie à la pénicilline : ZECLAR coché d'office, ZITHROMAX en alternative décochée avec la mention HAS 2024 à l'écran
+- OK — iPhone · Express : scarlatine 15 kg, allergie à la pénicilline sans gravité : ORELOX coché d'office (HAS 2025), ZECLAR et ZITHROMAX visibles et décochés (03/12/2026 : alternatives visibles, plus de ZINNAT)
+- OK — iPhone · Express : scarlatine 15 kg, allergie grave : ZECLAR coché d'office, ZITHROMAX en option décochée
 - OK — iPhone · Express : scarlatine 15 kg, ZITHROMAX choisi : ordonnance « 1 dose-poids 15 kg en une prise par jour pendant 3 jours » sans HAS ni 2024
 - OK — iPhone · Express : otite 10 kg, ordonnance : « amoxicilline (CLAMOXYL) 500 mg/5 ml poudre pour suspension buvable : 4,5 ml matin et soir pendant 10 jours » sans note HAS (libellé allégé, DCI puis marque)
 - OK — iPhone · Express : convulsion 15 kg, ordonnance : VALIUM « 1,5 ml (soit 7,5 mg) soit 0,5 mg/kg, en une seule administration » puis appel du 15, sans note RCP ni « renouvelable »
@@ -587,4 +589,4 @@
 - OK — iPhone · Express : balayage sans erreur JS
 - OK — iPhone · Express : aucune erreur JS
 
-586/586 tests OK
+588/588 tests OK

@@ -6,7 +6,7 @@
 - OK — iphone cystite simple : MONURIL coché
 - OK — iphone cystite simple : pas d'OROKEN
 - OK — iphone bascule S/R visible
-- OK — iphone cystite simple : 2 feuilles à imprimer (memo non comptée)
+- OK — iphone cystite simple : 1 feuille à imprimer (memo non comptée ; feuille Consignes décochée par défaut depuis le 18/11/2026, v42f)
 - OK — iphone cystite à risque : FURADANTINE cochée (HAS), OROKEN en option
 - OK — iphone cystite à risque : 6 alternatives radio
 - OK — iphone cystite à risque : ECBU
@@ -57,6 +57,22 @@
 - OK — iphone érysipèle 70 kg : amoxicilline 1 g 3 fois par jour, 7 jours
 - OK — iphone gale 70 kg : ivermectine à jeun, 5 comprimés
 - OK — iphone tique : aucun antibiotique coché par défaut (HAS 2025), doxycycline 10 jours proposée
+- OK — iphone dermite séborrhéique (adulte) : KÉTODERM sachet-dose coché, 2 fois par semaine pendant 4 semaines, 8 sachets
+- OK — iphone pityriasis versicolor : KÉTODERM gel ou crème matin et soir 15 jours (convention), en option, plus de « gel en récipient unidose »
+- OK — iphone dermite séborrhéique, ordonnance : « 8 sachets » imprimé, notes RCP, âge et génériques jamais imprimés
+- OK — iphone dermite séborrhéique à 10 ans : KÉTODERM « non imprimé : âge ≥ 12 ans » (RCP), absent de l'ordonnance
+- OK — iphone dermite séborrhéique à 13 ans : KÉTODERM coché (adolescent, RCP)
+- OK — iphone teigne (adulte) : KÉTODERM gel ou crème matin et soir 15 jours coché (convention), plus de « gel moussant »
+- OK — iphone teigne, ordonnance : KÉTODERM 15 jours et MYCOSTER imprimés (zone vide : rien ne manque), « hors AMM », « algorithme SFD » et « (zones » jamais imprimés
+- OK — iphone teigne, zone vide : aucune ligne retirée pour « manque : zone » (règle des trous, 10/11/2026)
+- OK — iphone teigne à 7 ans : KÉTODERM proposé mais décoché (règle « adulte » de l'enfant ; convention : à cocher par le docteur)
+- OK — iphone DRUGBASE KÉTODERM : gel ou crème 15 jours (mycose), 8 sachets (dermite séborrhéique), enfant à partir de 12 ans, posologie nourrisson retirée
+- OK — iphone champ zone vide entre parenthèses : parenthèse retirée, rien ne manque
+- OK — iphone champ zone vide dans la phrase (radiographie) : « manque : zone », ligne non imprimée
+- OK — iphone champ zone rempli : « (zone : jambe droite) » conservé
+- OK — iphone catalogue : toute ligne « zone » est complète sans la zone (parenthèse) ou exige la zone (radiographie)
+- OK — iphone plaie infectée, zone vide : soins infirmiers imprimés sans trou (« pour plaie infectée : lavage »)
+- OK — iphone plaie infectée, zone « jambe droite » : « pour plaie infectée (zone : jambe droite) : lavage » imprimé
 - OK — iphone bloc 7 : 16 packs chargés
 - OK — iphone laryngite 12 kg : prednisolone 1 mg/kg (10 mg) cochée, 3 jours
 - OK — iphone asthme enfant 25 kg : prednisolone 40 mg 3 jours (SP2A 2024)
@@ -77,8 +93,8 @@
 - OK — iphone bloc 11 : infection génitale haute, ceftriaxone + doxycycline + métronidazole 10 jours (HAS 2024)
 - OK — iphone bloc 11 : nausées de la grossesse, doxylamine-pyridoxine d'abord, ondansétron en option (hors AMM non imprimé)
 - OK — iphone fiches : « repositionnée / repositionné / modifiée par » ignorés, adresse réelle (rue, code postal, commune) et auteur jamais repris
-- OK — iphone tournée point 0 (main) : « Commencer » ouvre le 1er patient prérempli et montre son adresse avec « Naviguer »
-- OK — iphone tournée point 0 (tour) : « Commencer » ouvre le 1er patient prérempli et montre son adresse avec « Naviguer »
+- OK — iphone tournée point 0 (main) : « Commencer » ouvre le 1er patient prérempli (la patiente qui attend depuis 3 h) et montre son adresse avec « Naviguer »
+- OK — iphone tournée point 0 (tour) : « Commencer » ouvre le 1er patient prérempli (la patiente qui attend depuis 3 h) et montre son adresse avec « Naviguer »
 - OK — iphone tournée point 0 : phrase d'aide sous « Commencer la tournée »
 - OK — iphone tournée point 1 : arrivée prévue ✓ ou ⚠, rythme à tenir, alerte vive et visites à rendre (la plus éloignée d'abord)
 - OK — iphone tournée point 4 : patient en attente depuis plus de 2 h signalé
@@ -136,7 +152,7 @@
 - OK — iphone correctif 4 : bouton d'appel visible hors menu replié
 - OK — iphone correctif 6 (20/10 : NOM P.) : libellé nom · initiale · âge · rue
 - OK — iphone correctif 3 : la cotation suit l'heure de l'acte (19:50 = VG+MU, pas VRN), arrivée et acte enregistrés
-- OK — iphone correctif 9 : prioritaire, puis créneau horaire, puis les autres ; arrivée imposée en fin de tournée ; heure estimée
+- OK — iphone correctif 9 : prioritaire d'abord ; créneau « avant 23:59 » sans urgence non imposé (10/12/2026 : l'enchaînement décide, le créneau pèse seulement s'il risque d'être dépassé) ; arrivée imposée au cabinet = dernier point de la table ; heure estimée
 - OK — iphone correctif 10 : 2 documents par A4 en option (désactivée par défaut), jamais pour une ordonnance
 - OK — iphone correctif 10 : documents courts regroupés, document trop long remis en pleine page (jamais tronqué)
 - OK — iphone bronchiolite nuit : feuilles rendues
@@ -147,7 +163,7 @@
 - OK — pc cystite simple : MONURIL coché
 - OK — pc cystite simple : pas d'OROKEN
 - OK — pc bascule S/R visible
-- OK — pc cystite simple : 2 feuilles à imprimer (memo non comptée)
+- OK — pc cystite simple : 1 feuille à imprimer (memo non comptée ; feuille Consignes décochée par défaut depuis le 18/11/2026, v42f)
 - OK — pc cystite à risque : FURADANTINE cochée (HAS), OROKEN en option
 - OK — pc cystite à risque : 6 alternatives radio
 - OK — pc cystite à risque : ECBU
@@ -198,6 +214,22 @@
 - OK — pc érysipèle 70 kg : amoxicilline 1 g 3 fois par jour, 7 jours
 - OK — pc gale 70 kg : ivermectine à jeun, 5 comprimés
 - OK — pc tique : aucun antibiotique coché par défaut (HAS 2025), doxycycline 10 jours proposée
+- OK — pc dermite séborrhéique (adulte) : KÉTODERM sachet-dose coché, 2 fois par semaine pendant 4 semaines, 8 sachets
+- OK — pc pityriasis versicolor : KÉTODERM gel ou crème matin et soir 15 jours (convention), en option, plus de « gel en récipient unidose »
+- OK — pc dermite séborrhéique, ordonnance : « 8 sachets » imprimé, notes RCP, âge et génériques jamais imprimés
+- OK — pc dermite séborrhéique à 10 ans : KÉTODERM « non imprimé : âge ≥ 12 ans » (RCP), absent de l'ordonnance
+- OK — pc dermite séborrhéique à 13 ans : KÉTODERM coché (adolescent, RCP)
+- OK — pc teigne (adulte) : KÉTODERM gel ou crème matin et soir 15 jours coché (convention), plus de « gel moussant »
+- OK — pc teigne, ordonnance : KÉTODERM 15 jours et MYCOSTER imprimés (zone vide : rien ne manque), « hors AMM », « algorithme SFD » et « (zones » jamais imprimés
+- OK — pc teigne, zone vide : aucune ligne retirée pour « manque : zone » (règle des trous, 10/11/2026)
+- OK — pc teigne à 7 ans : KÉTODERM proposé mais décoché (règle « adulte » de l'enfant ; convention : à cocher par le docteur)
+- OK — pc DRUGBASE KÉTODERM : gel ou crème 15 jours (mycose), 8 sachets (dermite séborrhéique), enfant à partir de 12 ans, posologie nourrisson retirée
+- OK — pc champ zone vide entre parenthèses : parenthèse retirée, rien ne manque
+- OK — pc champ zone vide dans la phrase (radiographie) : « manque : zone », ligne non imprimée
+- OK — pc champ zone rempli : « (zone : jambe droite) » conservé
+- OK — pc catalogue : toute ligne « zone » est complète sans la zone (parenthèse) ou exige la zone (radiographie)
+- OK — pc plaie infectée, zone vide : soins infirmiers imprimés sans trou (« pour plaie infectée : lavage »)
+- OK — pc plaie infectée, zone « jambe droite » : « pour plaie infectée (zone : jambe droite) : lavage » imprimé
 - OK — pc bloc 7 : 16 packs chargés
 - OK — pc laryngite 12 kg : prednisolone 1 mg/kg (10 mg) cochée, 3 jours
 - OK — pc asthme enfant 25 kg : prednisolone 40 mg 3 jours (SP2A 2024)
@@ -218,7 +250,7 @@
 - OK — pc bloc 11 : infection génitale haute, ceftriaxone + doxycycline + métronidazole 10 jours (HAS 2024)
 - OK — pc bloc 11 : nausées de la grossesse, doxylamine-pyridoxine d'abord, ondansétron en option (hors AMM non imprimé)
 - OK — pc fiches : « repositionnée / repositionné / modifiée par » ignorés, adresse réelle (rue, code postal, commune) et auteur jamais repris
-- OK — pc tournée point 0 (tour) : « Commencer » ouvre le 1er patient prérempli et montre son adresse avec « Naviguer »
+- OK — pc tournée point 0 (tour) : « Commencer » ouvre le 1er patient prérempli (la patiente qui attend depuis 3 h) et montre son adresse avec « Naviguer »
 - OK — pc tournée point 0 : phrase d'aide sous « Commencer la tournée »
 - OK — pc tournée point 1 : arrivée prévue ✓ ou ⚠, rythme à tenir, alerte vive et visites à rendre (la plus éloignée d'abord)
 - OK — pc tournée point 4 : patient en attente depuis plus de 2 h signalé
@@ -269,10 +301,10 @@
 - OK — pc correctif 4 : bouton d'appel visible hors menu replié
 - OK — pc correctif 6 (20/10 : NOM P.) : libellé nom · initiale · âge · rue
 - OK — pc correctif 3 : la cotation suit l'heure de l'acte (19:50 = VG+MU, pas VRN), arrivée et acte enregistrés
-- OK — pc correctif 9 : prioritaire, puis créneau horaire, puis les autres ; arrivée imposée en fin de tournée ; heure estimée
+- OK — pc correctif 9 : prioritaire d'abord ; créneau « avant 23:59 » sans urgence non imposé (10/12/2026 : l'enchaînement décide, le créneau pèse seulement s'il risque d'être dépassé) ; arrivée imposée au cabinet = dernier point de la table ; heure estimée
 - OK — pc correctif 10 : 2 documents par A4 en option (désactivée par défaut), jamais pour une ordonnance
 - OK — pc correctif 10 : documents courts regroupés, document trop long remis en pleine page (jamais tronqué)
 - OK — pc bronchiolite nuit : feuilles rendues
 - OK — pc aucune erreur JS
 
-274/274 tests OK
+306/306 tests OK

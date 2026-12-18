@@ -1,9 +1,9 @@
 # Tests v41y — mode voiture, fiche proposée, impact, secteurs, bandeaux, badge TEST
 
 - OK — iPhone jour : thème appliqué : day
-- OK — iPhone jour : tournée : impact affiché pour chaque demande, « +N min → fin de tournée HH h MM » (pas de point d'arrivée)
+- OK — iPhone jour : tournée : impact calculé pour chaque demande, « +N min → fin de tournée HH h MM » (pas de point d'arrivée)
 - OK — iPhone jour : tournée : deux adresses différentes → impacts différents, trajets réels (pas de mention « estimation »)
-- OK — iPhone jour : secteurs : la puce « Orléans · 1 » compte la visite non faite, pas les demandes non intégrées ; texte « 1 visite déjà prévue »
+- OK — iPhone jour : secteurs : la puce « Orléans · 1 » compte la visite non faite, pas les demandes non intégrées ; carte « Nouvelle demande » pour chacune
 - OK — iPhone jour : impact : une seule fonction d'estimation — heure annoncée avant intégration = « Fin prévue » après intégration
 - OK — iPhone jour : secteurs : après intégration, la puce Orléans passe à 2 et la demande n'est plus « nouvelle »
 - OK — iPhone jour : impact : point d'arrivée = cabinet → « +N min → arrivée au cabinet HH h MM »
@@ -24,9 +24,9 @@
 - OK — iPhone jour : bandeau : un seul à la fois (le nouveau remplace l'ancien)
 - OK — iPhone jour : aucune erreur JS
 - OK — iPhone nuit : thème appliqué : night
-- OK — iPhone nuit : tournée : impact affiché pour chaque demande, « +N min → fin de tournée HH h MM » (pas de point d'arrivée)
+- OK — iPhone nuit : tournée : impact calculé pour chaque demande, « +N min → fin de tournée HH h MM » (pas de point d'arrivée)
 - OK — iPhone nuit : tournée : deux adresses différentes → impacts différents, trajets réels (pas de mention « estimation »)
-- OK — iPhone nuit : secteurs : la puce « Orléans · 1 » compte la visite non faite, pas les demandes non intégrées ; texte « 1 visite déjà prévue »
+- OK — iPhone nuit : secteurs : la puce « Orléans · 1 » compte la visite non faite, pas les demandes non intégrées ; carte « Nouvelle demande » pour chacune
 - OK — iPhone nuit : impact : une seule fonction d'estimation — heure annoncée avant intégration = « Fin prévue » après intégration
 - OK — iPhone nuit : secteurs : après intégration, la puce Orléans passe à 2 et la demande n'est plus « nouvelle »
 - OK — iPhone nuit : impact : point d'arrivée = cabinet → « +N min → arrivée au cabinet HH h MM »
@@ -47,9 +47,9 @@
 - OK — iPhone nuit : bandeau : un seul à la fois (le nouveau remplace l'ancien)
 - OK — iPhone nuit : aucune erreur JS
 - OK — iPhone grand texte : thème appliqué : day
-- OK — iPhone grand texte : tournée : impact affiché pour chaque demande, « +N min → fin de tournée HH h MM » (pas de point d'arrivée)
+- OK — iPhone grand texte : tournée : impact calculé pour chaque demande, « +N min → fin de tournée HH h MM » (pas de point d'arrivée)
 - OK — iPhone grand texte : tournée : deux adresses différentes → impacts différents, trajets réels (pas de mention « estimation »)
-- OK — iPhone grand texte : secteurs : la puce « Orléans · 1 » compte la visite non faite, pas les demandes non intégrées ; texte « 1 visite déjà prévue »
+- OK — iPhone grand texte : secteurs : la puce « Orléans · 1 » compte la visite non faite, pas les demandes non intégrées ; carte « Nouvelle demande » pour chacune
 - OK — iPhone grand texte : impact : une seule fonction d'estimation — heure annoncée avant intégration = « Fin prévue » après intégration
 - OK — iPhone grand texte : secteurs : après intégration, la puce Orléans passe à 2 et la demande n'est plus « nouvelle »
 - OK — iPhone grand texte : impact : point d'arrivée = cabinet → « +N min → arrivée au cabinet HH h MM »
@@ -70,9 +70,9 @@
 - OK — iPhone grand texte : bandeau : un seul à la fois (le nouveau remplace l'ancien)
 - OK — iPhone grand texte : aucune erreur JS
 - OK — PC : thème appliqué : day
-- OK — PC : tournée : impact affiché pour chaque demande, « +N min → fin de tournée HH h MM » (pas de point d'arrivée)
+- OK — PC : tournée : impact calculé pour chaque demande, « +N min → fin de tournée HH h MM » (pas de point d'arrivée)
 - OK — PC : tournée : deux adresses différentes → impacts différents, trajets réels (pas de mention « estimation »)
-- OK — PC : secteurs : la puce « Orléans · 1 » compte la visite non faite, pas les demandes non intégrées ; texte « 1 visite déjà prévue »
+- OK — PC : secteurs : la puce « Orléans · 1 » compte la visite non faite, pas les demandes non intégrées ; carte « Nouvelle demande » pour chacune
 - OK — PC : impact : une seule fonction d'estimation — heure annoncée avant intégration = « Fin prévue » après intégration
 - OK — PC : secteurs : après intégration, la puce Orléans passe à 2 et la demande n'est plus « nouvelle »
 - OK — PC : impact : point d'arrivée = cabinet → « +N min → arrivée au cabinet HH h MM »

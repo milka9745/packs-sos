@@ -2,9 +2,9 @@
 
 - OK — catalogue : aucune fiche définie deux fois en entier dans le fichier (anciennes versions remplacées retirées)
 - OK — catalogue : 90 anciennes fiches réduites à leur nom (leur place est gardée)
-- OK — catalogue : une seule fusion (catAdd) au lieu de 16 boucles
-- OK — catalogue : 400 fiches, toutes avec contenu, noms uniques
-- OK — catalogue : les 12 fiches jumelles retrouvent leur fiche v40
+- OK — catalogue : une seule fusion (catAdd) au lieu de 17 boucles (bloc 17 : renouvellement d'ordonnance, 11/11/2026)
+- OK — catalogue : 401 fiches, toutes avec contenu, noms uniques
+- OK — catalogue : les 13 fiches jumelles retrouvent leur fiche v40 (dont Renouvellement de traitement chronique → Renouvellement d'ordonnance)
 - OK — recherche « insomnie » : une ligne « Insomnie », l'ancienne fiche en « Autre version » dessous (plus de doublon)
 - OK — « Autre version » sélectionne l'ancienne fiche (rien n'est perdu)
 - OK — recherche précise « insomnie chronique » : l'ancienne fiche en ligne normale
@@ -34,5 +34,5 @@
 ## Temps mesurés (ms)
 
 - écriture chiffrée du journal : 1
-- journal de 1 000 patients : écriture chiffrée : 13
-- journal de 1 000 patients : lecture : 41
+- journal de 1 000 patients : écriture chiffrée : 18
+- journal de 1 000 patients : lecture : 42

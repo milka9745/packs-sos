@@ -20,7 +20,7 @@
 - OK — iphone jour : 6. recherche du mode complet : rien de reconnu → fiches fréquentes, jamais une liste vide
 - OK — iphone jour : 6. tableau des abréviations dans le Journal (modifiable)
 - OK — iphone jour : 7. « Tournée » dans les favoris de l'Express par défaut (18/10)
-- OK — iphone jour : 7. une étoile par bouton de « Plus d'options » (voiture, tournée, libérer, ajouter une visite, photo, fiche, autres applis)
+- OK — iphone jour : 7. une étoile par bouton de « Plus d'options » (voiture, tournée, libérer, ajouter une visite, photo, fiche ; l'appli de navigation se choisit dans ⋯ depuis le 12/11/2026)
 - OK — iphone jour : 7. plus d'étoile sur le groupe entier
 - OK — iphone jour : 7. « Mode voiture » et « Tournée » dans l'Express par défaut (20/10)
 - OK — iphone jour : 7. « Libérer » ajouté à l'Express d'une étoile (seul en plus)
@@ -51,7 +51,7 @@
 - OK — iphone nuit : 6. recherche du mode complet : rien de reconnu → fiches fréquentes, jamais une liste vide
 - OK — iphone nuit : 6. tableau des abréviations dans le Journal (modifiable)
 - OK — iphone nuit : 7. « Tournée » dans les favoris de l'Express par défaut (18/10)
-- OK — iphone nuit : 7. une étoile par bouton de « Plus d'options » (voiture, tournée, libérer, ajouter une visite, photo, fiche, autres applis)
+- OK — iphone nuit : 7. une étoile par bouton de « Plus d'options » (voiture, tournée, libérer, ajouter une visite, photo, fiche ; l'appli de navigation se choisit dans ⋯ depuis le 12/11/2026)
 - OK — iphone nuit : 7. plus d'étoile sur le groupe entier
 - OK — iphone nuit : 7. « Mode voiture » et « Tournée » dans l'Express par défaut (20/10)
 - OK — iphone nuit : 7. « Libérer » ajouté à l'Express d'une étoile (seul en plus)
@@ -82,7 +82,7 @@
 - OK — iphone grand texte : 6. recherche du mode complet : rien de reconnu → fiches fréquentes, jamais une liste vide
 - OK — iphone grand texte : 6. tableau des abréviations dans le Journal (modifiable)
 - OK — iphone grand texte : 7. « Tournée » dans les favoris de l'Express par défaut (18/10)
-- OK — iphone grand texte : 7. une étoile par bouton de « Plus d'options » (voiture, tournée, libérer, ajouter une visite, photo, fiche, autres applis)
+- OK — iphone grand texte : 7. une étoile par bouton de « Plus d'options » (voiture, tournée, libérer, ajouter une visite, photo, fiche ; l'appli de navigation se choisit dans ⋯ depuis le 12/11/2026)
 - OK — iphone grand texte : 7. plus d'étoile sur le groupe entier
 - OK — iphone grand texte : 7. « Mode voiture » et « Tournée » dans l'Express par défaut (20/10)
 - OK — iphone grand texte : 7. « Libérer » ajouté à l'Express d'une étoile (seul en plus)
@@ -113,7 +113,7 @@
 - OK — ordinateur : 6. recherche du mode complet : rien de reconnu → fiches fréquentes, jamais une liste vide
 - OK — ordinateur : 6. tableau des abréviations dans le Journal (modifiable)
 - OK — ordinateur : 7. « Tournée » dans les favoris de l'Express par défaut (18/10)
-- OK — ordinateur : 7. une étoile par bouton de « Plus d'options » (voiture, tournée, libérer, ajouter une visite, photo, fiche, autres applis)
+- OK — ordinateur : 7. une étoile par bouton de « Plus d'options » (voiture, tournée, libérer, ajouter une visite, photo, fiche ; l'appli de navigation se choisit dans ⋯ depuis le 12/11/2026)
 - OK — ordinateur : 7. plus d'étoile sur le groupe entier
 - OK — ordinateur : 7. « Mode voiture » et « Tournée » dans l'Express par défaut (20/10)
 - OK — ordinateur : 7. « Libérer » ajouté à l'Express d'une étoile (seul en plus)

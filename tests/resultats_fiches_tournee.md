@@ -25,7 +25,7 @@
 - OK tournée 375 : 3e demande (appel il y a 2 h 07) : patient qui attend déjà plus de 2 h → placé devant les autres (après les priorités), ligne « attend depuis 2 h 07 »
 - OK tournée 375 : 3e demande : alerte « 1 patient attend depuis plus de 2 h » dans le bandeau, 3 lignes « Nouvelle demande », pas de défilement horizontal
 - OK tournée 375 : ★ Priorité sur une demande : passe devant tout, ordre recalculé sans question, ligne « prioritaire, intégrée en 1re position », bouton marqué
-- OK tournée 375 : à priorité égale, l'attente puis le trajet décident : le patient qui attend depuis plus de 2 h vient juste après la priorité
+- OK tournée 375 : après la priorité, l'enchaînement le plus court (10/12/2026) : la visite voisine de la priorité (w2) d'abord, puis le patient qui attend depuis plus de 2 h (Carmes) avant la demande plus récente du centre (Bourgogne) et Olivet — l'attente pèse sans imposer de détour
 - OK tournée 375 : 4e demande (adresse tapée, arrivée au cabinet réglée) : « + N min sur l'arrivée au cabinet », 4 lignes
 - OK tournée 375 : adresse introuvable : placée en fin de tournée sans question, ligne « adresse introuvable … corrige l'adresse »
 - OK tournée 375 : « Rendre à la régulation » : une entrée par demande dans le tiroir « Plus » de la carte, rien dans la barre du bas

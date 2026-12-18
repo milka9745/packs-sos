@@ -20,7 +20,7 @@
 - OK — Express jour : Visite · Demande : « Appel masqué » (lien) a une destination
 - OK — Express jour : Visite · Demande : « tc_begin » relié à son action
 - OK — Express jour : étiquette « Visite · En route · étape 2 sur 5 »
-- OK — Express jour : Visite · En route : « fa_nav » (lien) a une destination
+- OK — Express jour : Visite · En route : « fa_nav » a un effet
 - OK — Express jour : Visite · En route : « Appeler » (lien) a une destination
 - OK — Express jour : Visite · En route : « tc_arrive » relié à son action
 - OK — Express jour : étiquette « Visite · Sur place · étape 3 sur 5 »
@@ -67,7 +67,7 @@
 - OK — Express nuit : Visite · Demande : « Appel masqué » (lien) a une destination
 - OK — Express nuit : Visite · Demande : « tc_begin » relié à son action
 - OK — Express nuit : étiquette « Visite · En route · étape 2 sur 5 »
-- OK — Express nuit : Visite · En route : « fa_nav » (lien) a une destination
+- OK — Express nuit : Visite · En route : « fa_nav » a un effet
 - OK — Express nuit : Visite · En route : « Appeler » (lien) a une destination
 - OK — Express nuit : Visite · En route : « tc_arrive » relié à son action
 - OK — Express nuit : étiquette « Visite · Sur place · étape 3 sur 5 »
@@ -114,7 +114,7 @@
 - OK — Express grand texte jour : Visite · Demande : « Appel masqué » (lien) a une destination
 - OK — Express grand texte jour : Visite · Demande : « tc_begin » relié à son action
 - OK — Express grand texte jour : étiquette « Visite · En route · étape 2 sur 5 »
-- OK — Express grand texte jour : Visite · En route : « fa_nav » (lien) a une destination
+- OK — Express grand texte jour : Visite · En route : « fa_nav » a un effet
 - OK — Express grand texte jour : Visite · En route : « Appeler » (lien) a une destination
 - OK — Express grand texte jour : Visite · En route : « tc_arrive » relié à son action
 - OK — Express grand texte jour : étiquette « Visite · Sur place · étape 3 sur 5 »
@@ -159,7 +159,7 @@
 - OK — complet nuit : Visite · Demande : « Appel masqué » (lien) a une destination
 - OK — complet nuit : Visite · Demande : « tc_begin » relié à son action
 - OK — complet nuit : étiquette « Visite · En route · étape 2 sur 5 »
-- OK — complet nuit : Visite · En route : « fa_nav » (lien) a une destination
+- OK — complet nuit : Visite · En route : « fa_nav » a un effet
 - OK — complet nuit : Visite · En route : « Appeler » (lien) a une destination
 - OK — complet nuit : Visite · En route : « tc_arrive » relié à son action
 - OK — complet nuit : étiquette « Visite · Sur place · étape 3 sur 5 »

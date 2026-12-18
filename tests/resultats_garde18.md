@@ -11,7 +11,7 @@
 - OK — PC · mode complet : 1. fiche mixte, femme : jamais de PSA imprimé
 - OK — PC · mode complet : 1. dépistage IST, homme : aucune ligne « (femme) » ni auto-prélèvement vaginal seul
 - OK — PC · mode complet : 1. tout le catalogue : jamais une ligne réservée imprimée pour l'autre sexe
-- OK — PC · mode complet : 2. tout le catalogue × 3 profils (2947 lignes imprimées) : aucun mémo médecin
+- OK — PC · mode complet : 2. tout le catalogue × 3 profils (2973 lignes imprimées) : aucun mémo médecin
 - OK — PC · mode complet : 2. « Gynécomastie » : aucun mémo médecin imprimé (gynécomastie vraie, adipomastie, différencier, tumeur testiculaire)
 - OK — PC · mode complet : 2. « Hyperprolactinémie — bilan » : aucun mémo médecin imprimé (femme en âge de procréer, hypothyroïdie, adénome suspecté)
 - OK — PC · mode complet : 2. « Angine — enfant (TROD positif) » : aucun mémo médecin imprimé (indiqué, allergie aux pénicillines, RCP)
@@ -22,7 +22,7 @@
 - OK — PC · mode complet : 4. patiente : « née le »
 - OK — PC · mode complet : 5. ligne libre : nom commercial en majuscules, majuscule initiale
 - OK — PC · mode complet : 5. ligne libre : majuscule initiale, DCI et mots inconnus tels quels
-- OK — PC · mode complet : validation : 1er toucher = demande de confirmation, 2e toucher = validé (jamais de fenêtre système)
+- OK — PC · mode complet : validation : un seul toucher = validé (jamais de fenêtre système)
 - OK — PC · mode complet : Tournée dans les favoris de l'Express par défaut
 - OK — PC · mode complet : aucune erreur JS
 - OK — PC · Express : 1. Gynécomastie chez une femme : alerte rouge « réservée aux hommes » à l'écran
@@ -37,7 +37,7 @@
 - OK — PC · Express : 1. fiche mixte, femme : jamais de PSA imprimé
 - OK — PC · Express : 1. dépistage IST, homme : aucune ligne « (femme) » ni auto-prélèvement vaginal seul
 - OK — PC · Express : 1. tout le catalogue : jamais une ligne réservée imprimée pour l'autre sexe
-- OK — PC · Express : 2. tout le catalogue × 3 profils (2947 lignes imprimées) : aucun mémo médecin
+- OK — PC · Express : 2. tout le catalogue × 3 profils (2973 lignes imprimées) : aucun mémo médecin
 - OK — PC · Express : 2. « Gynécomastie » : aucun mémo médecin imprimé (gynécomastie vraie, adipomastie, différencier, tumeur testiculaire)
 - OK — PC · Express : 2. « Hyperprolactinémie — bilan » : aucun mémo médecin imprimé (femme en âge de procréer, hypothyroïdie, adénome suspecté)
 - OK — PC · Express : 2. « Angine — enfant (TROD positif) » : aucun mémo médecin imprimé (indiqué, allergie aux pénicillines, RCP)
@@ -46,40 +46,40 @@
 - OK — PC · Express : 4. sexe non renseigné : jamais « né(e) » (formule neutre « date de naissance »)
 - OK — PC · Express : 4. patiente : « née le »
 - OK — PC · Express : 5. ligne libre : majuscule initiale, DCI et mots inconnus tels quels
-- OK — PC · Express : validation : 1er toucher = demande de confirmation, 2e toucher = validé (jamais de fenêtre système)
+- OK — PC · Express : validation : un seul toucher = validé (jamais de fenêtre système)
 - OK — PC · Express : Tournée dans les favoris de l'Express par défaut
 - OK — PC · Express : aucune erreur JS
-- OK — PC Chrome 100 % : « Tendinopathie d'Achille » ordonnance de 3 lignes → 1 page A4 par document (3), jamais de suite, cachet entier sur chacun, pas d'alerte de page
+- OK — PC Chrome 100 % : « Tendinopathie d'Achille » ordonnance de 3 lignes → 1 page A4 par document (2), jamais de suite, cachet entier sur chacun, pas d'alerte de page
 - OK — PC Chrome 100 % : « Imprimer » ouvre la fenêtre d'impression du navigateur sur l'aperçu, sans PDF (07/11/2026)
-- OK — PC Chrome 100 % : « Rhinopharyngite — adulte » ordonnance de 2 lignes → 1 page A4 par document (2), jamais de suite, cachet entier sur chacun, pas d'alerte de page
+- OK — PC Chrome 100 % : « Rhinopharyngite — adulte » ordonnance de 2 lignes → 1 page A4 par document (1), jamais de suite, cachet entier sur chacun, pas d'alerte de page
 - OK — PC Chrome 100 % : « Imprimer » ouvre la fenêtre d'impression du navigateur sur l'aperçu, sans PDF (07/11/2026)
-- OK — PC Chrome 100 % : « Tendinopathie d'Achille » ordonnance de 11 lignes → 1 page A4 par document (3), jamais de suite, cachet entier sur chacun, pas d'alerte de page
+- OK — PC Chrome 100 % : « Tendinopathie d'Achille » ordonnance de 11 lignes → 1 page A4 par document (2), jamais de suite, cachet entier sur chacun, pas d'alerte de page
 - OK — PC Chrome 100 % : « Imprimer » ouvre la fenêtre d'impression du navigateur sur l'aperçu, sans PDF (07/11/2026)
 - OK — PC Chrome 100 % : aucune erreur JS
-- OK — PC Chrome 125 % : « Tendinopathie d'Achille » ordonnance de 3 lignes → 1 page A4 par document (3), jamais de suite, cachet entier sur chacun, pas d'alerte de page
+- OK — PC Chrome 125 % : « Tendinopathie d'Achille » ordonnance de 3 lignes → 1 page A4 par document (2), jamais de suite, cachet entier sur chacun, pas d'alerte de page
 - OK — PC Chrome 125 % : « Imprimer » ouvre la fenêtre d'impression du navigateur sur l'aperçu, sans PDF (07/11/2026)
-- OK — PC Chrome 125 % : « Rhinopharyngite — adulte » ordonnance de 2 lignes → 1 page A4 par document (2), jamais de suite, cachet entier sur chacun, pas d'alerte de page
+- OK — PC Chrome 125 % : « Rhinopharyngite — adulte » ordonnance de 2 lignes → 1 page A4 par document (1), jamais de suite, cachet entier sur chacun, pas d'alerte de page
 - OK — PC Chrome 125 % : « Imprimer » ouvre la fenêtre d'impression du navigateur sur l'aperçu, sans PDF (07/11/2026)
-- OK — PC Chrome 125 % : « Tendinopathie d'Achille » ordonnance de 11 lignes → 1 page A4 par document (3), jamais de suite, cachet entier sur chacun, pas d'alerte de page
+- OK — PC Chrome 125 % : « Tendinopathie d'Achille » ordonnance de 11 lignes → 1 page A4 par document (2), jamais de suite, cachet entier sur chacun, pas d'alerte de page
 - OK — PC Chrome 125 % : « Imprimer » ouvre la fenêtre d'impression du navigateur sur l'aperçu, sans PDF (07/11/2026)
 - OK — PC Chrome 125 % : aucune erreur JS
-- OK — PC Chrome 150 % : « Tendinopathie d'Achille » ordonnance de 3 lignes → 1 page A4 par document (3), jamais de suite, cachet entier sur chacun, pas d'alerte de page
+- OK — PC Chrome 150 % : « Tendinopathie d'Achille » ordonnance de 3 lignes → 1 page A4 par document (2), jamais de suite, cachet entier sur chacun, pas d'alerte de page
 - OK — PC Chrome 150 % : « Imprimer » ouvre la fenêtre d'impression du navigateur sur l'aperçu, sans PDF (07/11/2026)
-- OK — PC Chrome 150 % : « Rhinopharyngite — adulte » ordonnance de 2 lignes → 1 page A4 par document (2), jamais de suite, cachet entier sur chacun, pas d'alerte de page
+- OK — PC Chrome 150 % : « Rhinopharyngite — adulte » ordonnance de 2 lignes → 1 page A4 par document (1), jamais de suite, cachet entier sur chacun, pas d'alerte de page
 - OK — PC Chrome 150 % : « Imprimer » ouvre la fenêtre d'impression du navigateur sur l'aperçu, sans PDF (07/11/2026)
-- OK — PC Chrome 150 % : « Tendinopathie d'Achille » ordonnance de 11 lignes → 1 page A4 par document (3), jamais de suite, cachet entier sur chacun, pas d'alerte de page
+- OK — PC Chrome 150 % : « Tendinopathie d'Achille » ordonnance de 11 lignes → 1 page A4 par document (2), jamais de suite, cachet entier sur chacun, pas d'alerte de page
 - OK — PC Chrome 150 % : « Imprimer » ouvre la fenêtre d'impression du navigateur sur l'aperçu, sans PDF (07/11/2026)
 - OK — PC Chrome 150 % : aucune erreur JS
-- OK — PC Edge 125 % : « Tendinopathie d'Achille » ordonnance de 3 lignes → 1 page A4 par document (3), jamais de suite, cachet entier sur chacun, pas d'alerte de page
+- OK — PC Edge 125 % : « Tendinopathie d'Achille » ordonnance de 3 lignes → 1 page A4 par document (2), jamais de suite, cachet entier sur chacun, pas d'alerte de page
 - OK — PC Edge 125 % : « Imprimer » ouvre la fenêtre d'impression du navigateur sur l'aperçu, sans PDF (07/11/2026)
-- OK — PC Edge 125 % : « Rhinopharyngite — adulte » ordonnance de 2 lignes → 1 page A4 par document (2), jamais de suite, cachet entier sur chacun, pas d'alerte de page
+- OK — PC Edge 125 % : « Rhinopharyngite — adulte » ordonnance de 2 lignes → 1 page A4 par document (1), jamais de suite, cachet entier sur chacun, pas d'alerte de page
 - OK — PC Edge 125 % : « Imprimer » ouvre la fenêtre d'impression du navigateur sur l'aperçu, sans PDF (07/11/2026)
-- OK — PC Edge 125 % : « Tendinopathie d'Achille » ordonnance de 11 lignes → 1 page A4 par document (3), jamais de suite, cachet entier sur chacun, pas d'alerte de page
+- OK — PC Edge 125 % : « Tendinopathie d'Achille » ordonnance de 11 lignes → 1 page A4 par document (2), jamais de suite, cachet entier sur chacun, pas d'alerte de page
 - OK — PC Edge 125 % : « Imprimer » ouvre la fenêtre d'impression du navigateur sur l'aperçu, sans PDF (07/11/2026)
 - OK — PC Edge 125 % : aucune erreur JS
-- OK — iPhone WebKit : « Tendinopathie d'Achille » ordonnance de 3 lignes → 1 page A4 par document (3), jamais de suite, cachet entier sur chacun, pas d'alerte de page
-- OK — iPhone WebKit : « Rhinopharyngite — adulte » ordonnance de 2 lignes → 1 page A4 par document (2), jamais de suite, cachet entier sur chacun, pas d'alerte de page
-- OK — iPhone WebKit : « Tendinopathie d'Achille » ordonnance de 11 lignes → 1 page A4 par document (3), jamais de suite, cachet entier sur chacun, pas d'alerte de page
+- OK — iPhone WebKit : « Tendinopathie d'Achille » ordonnance de 3 lignes → 1 page A4 par document (2), jamais de suite, cachet entier sur chacun, pas d'alerte de page
+- OK — iPhone WebKit : « Rhinopharyngite — adulte » ordonnance de 2 lignes → 1 page A4 par document (1), jamais de suite, cachet entier sur chacun, pas d'alerte de page
+- OK — iPhone WebKit : « Tendinopathie d'Achille » ordonnance de 11 lignes → 1 page A4 par document (2), jamais de suite, cachet entier sur chacun, pas d'alerte de page
 - OK — iPhone WebKit : aucune erreur JS
 
 81/81 tests OK

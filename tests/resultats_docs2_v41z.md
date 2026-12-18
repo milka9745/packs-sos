@@ -1,13 +1,13 @@
 # Résultats — retours documents v41z (blocs, scanner, noms, résumé)
 
-2026-11-08
+2026-12-18
 
 25/25 OK
 
 - OK 1. Express actif : une seule carte Documents, cartes de l'Express dans l'ordre (dictée, documents, favoris)
 - OK 1. mode complet : ordre par défaut, Scanner et documents juste avant le Motif (patient, dictée, documents, motif, …, observation, ordonnances, courriers)
 - OK 1. ⋯ → « Organiser ma fiche (ordre des blocs) »
-- OK 1. écran « Organiser ma fiche » : liste des blocs avec poignée, Monter, Descendre, mode Visite / Consultation
+- OK 1. écran « Organiser ma fiche » : liste des blocs avec poignée, Monter, Descendre, mode Visite / Consultation (bloc « rnw » Renouvellement après le patient depuis le 24/11/2026)
 - OK 1. « Monter » ×5 sur Observation : appliqué aussitôt à la fiche (observation avant les documents et le motif)
 - OK 1. ordre mémorisé par mode : la visite garde l'ordre par défaut, la consultation l'ordre modifié
 - OK 1. après fermeture et réouverture : ordre retrouvé, enregistré chiffré dans le profil

@@ -57,7 +57,7 @@ async def run_express(b,lieu,label,shots=False):
     # ajout d'un antiémétique : VOGALÈNE retiré d'un toucher (sinon deux antiémétiques → interaction signalée), 4 lettres, proposition, choix
     await page.locator(".xp-ordo [data-xk]",has_text="VOGALÈNE LYOC").first.click(); await page.wait_for_timeout(300)
     await inp.click(); await inp.type("prim",delay=30); await page.wait_for_timeout(350)
-    sg=await page.evaluate("[...document.querySelectorAll('#xp_sg .sg')].map(b=>({n:(b.querySelector('b')||{}).textContent||'',tag:(b.querySelector('.otag')||{}).textContent||'',t:(b.querySelector('small')||{}).textContent||''}))")
+    sg=await page.evaluate("[...document.querySelectorAll('#xp_sg .sg:not(.free)')].map(b=>({n:(b.querySelector('b')||{}).textContent||'',tag:(b.querySelector('.otag')||{}).textContent||'',t:(b.querySelector('small')||{}).textContent||''}))")
     ok(L+"« prim » : PRIMPÉRAN proposé (début d'un mot du nom : pas « comprimé » ni « triméthoprime ») avec la posologie adulte du RCP (10 mg, 3 fois par jour, 5 jours)",sg and all(x["n"].upper().startswith("PRIM") for x in sg) and any("10 mg" in x["t"] and "5 jours" in x["t"] for x in sg),sg[:4])
     await page.locator("#xp_sg .sg",has_text="5 jours au maximum").first.dispatch_event("mousedown"); await page.wait_for_timeout(500)
     ls=await page.evaluate(LINES); pr=[x for x in ls if "PRIMP" in x["t"]]
@@ -104,7 +104,7 @@ async def run_express(b,lieu,label,shots=False):
     ls=await page.evaluate(LINES); pr=[x for x in ls if "PRIMP" in x["t"]]
     ok(L+"un geste sur la puce : PRIMPÉRAN ajouté avec ma posologie habituelle (3 jours)",pr and not pr[0]["off"] and "3 jours" in pr[0]["t"],pr)
     await inp.click(); await inp.type("prim",delay=30); await page.wait_for_timeout(350)
-    sg=await page.evaluate("[...document.querySelectorAll('#xp_sg .sg')].map(b=>((b.querySelector('b')||{}).textContent||'')+' · '+((b.querySelector('.otag')||{}).textContent||''))")
+    sg=await page.evaluate("[...document.querySelectorAll('#xp_sg .sg:not(.free)')].map(b=>((b.querySelector('b')||{}).textContent||'')+' · '+((b.querySelector('.otag')||{}).textContent||''))")
     ok(L+"« prim » : ma posologie habituelle (« souvent ici » / « habituel ») avant la ligne du RCP",sg and ("souvent ici" in sg[0] or "habituel" in sg[0]) and any(("fiche" in x or "RCP" in x) for x in sg),sg)
     await page.keyboard.press("Escape"); await inp.fill(""); await page.wait_for_timeout(200)
     # « Ajouter à mon pack par défaut » puis « Ne plus ajouter »
@@ -162,7 +162,7 @@ async def run_full(b,w,h,label):
     pg=await page.evaluate(PAGES)
     ok(L+"décocher DOLIPRANE : retiré de l'ordonnance",not any("DOLIPRANE" in l for l in pg["li"]),pg["li"][:6])
     await inp.click(); await inp.type("prim",delay=30); await page.wait_for_timeout(350)
-    sg=await page.evaluate(f"[...document.querySelectorAll('#sg_{si} .sg')].map(b=>((b.querySelector('b')||{{}}).textContent||'')+' · '+((b.querySelector('.otag')||{{}}).textContent||''))")
+    sg=await page.evaluate(f"[...document.querySelectorAll('#sg_{si} .sg:not(.free)')].map(b=>((b.querySelector('b')||{{}}).textContent||'')+' · '+((b.querySelector('.otag')||{{}}).textContent||''))")
     ok(L+"« prim » : PRIMPÉRAN proposé (fiche ou RCP), rien d'autre",sg and all(x.upper().startswith("PRIM") for x in sg) and any("PRIMP" in x and ("fiche" in x or "RCP" in x) for x in sg),sg[:4])
     await page.locator(f"#sg_{si} .sg",has_text="PRIMP").first.dispatch_event("mousedown"); await page.wait_for_timeout(500)
     li=page.locator(".lines li",has_text="PRIMPÉRAN").first
