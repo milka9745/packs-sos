@@ -687,6 +687,9 @@ details.opt>summary .favstar{margin-left:auto}.tt.hasfav>.favstar{top:-8px!impor
 .xp .xp-id{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.xp .xp-id label{display:flex;flex-direction:column;font-size:13px;font-weight:700;gap:4px}.xp .xp-id label.w{grid-column:1/-1}
 .xp .xp-id input,.xp .xp-f input{min-height:44px;font-size:17px;box-sizing:border-box;width:100%}
 .xp .xp-fiche{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;margin:8px 0 2px}
+.xp-pn.multi{display:flex;flex-wrap:wrap;gap:2px 6px;align-items:center}.xp-chip{display:inline-flex;align-items:center;gap:2px;max-width:100%}.xp-chipsep{color:var(--muted);font-weight:400;margin-right:4px}
+.xp-chiprm{border:0;background:none;color:var(--muted);font:inherit;font-size:20px;line-height:1;padding:0 6px;min-width:30px;min-height:30px;cursor:pointer}.xp-chiprm:active{color:var(--bad,#b00)}
+.xp-prop.add .xp-acts{margin-top:8px}.sg.free b{color:#1b7a3d}
 .xp .xp-fields{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:8px 0}
 .xp .xp-f{display:flex;flex-direction:column;font-weight:700;font-size:14px;gap:3px;min-width:120px}.xp .xp-f.sm{min-width:90px;max-width:120px}.xp .xp-f.need input{border:2px solid #FFB300}
 .xp .xp-t{display:flex;align-items:center;gap:8px;min-height:44px;font-size:16px;font-weight:700}.xp .xp-t input{width:22px;height:22px}
@@ -2213,7 +2216,7 @@ body{padding-top:calc(var(--updh,0px) + var(--testh))!important}
 #updbar{top:var(--testh)!important}.printbar.top:not(.phone){top:var(--testh)!important}
 #main:has(>.drive){max-height:calc(100vh / var(--appz,1) - var(--testh))!important;max-height:calc(100dvh / var(--appz,1) - var(--testh))!important}
 @media print{#testbadge{display:none!important}body{padding-top:0!important}@page{margin:0}}</style></head>
-<body><div id="testbadge" aria-hidden="true">TEST · 42j.1 · 18/12 10:49</div><div id="webnoprint">Packs SOS : cette page ne s'imprime pas. Revenez dans Packs SOS et touchez « 🖨 Imprimer » (barre du bas) : les documents préparés s'impriment, une page A4 par feuille, sans adresse ni date du navigateur.</div>
+<body><div id="testbadge" aria-hidden="true">TEST · 42k.1 · 18/12 19:23</div><div id="webnoprint">Packs SOS : cette page ne s'imprime pas. Revenez dans Packs SOS et touchez « 🖨 Imprimer » (barre du bas) : les documents préparés s'impriment, une page A4 par feuille, sans adresse ni date du navigateur.</div>
 <div class="app">
 <aside>
   <div class="brand"><span>Packs SOS<small id="brand_sub">SOS Médecins Orléans — hors ligne</small></span></div>
@@ -7025,7 +7028,7 @@ function letAccord(){const f=state.sexe==="f",h=state.sexe==="h";return {ne:f?"n
 function letData(p){const o=state.obs||{};const a=ageY();const A=letAccord();
   const id=[state.patient?"**"+state.patient+"**":"",state.ddn?A.ne+" le "+normDate(state.ddn):"",a?a.y+" ans":"",state.poids&&a&&a.y<16?state.poids+" kg":""].filter(Boolean).join(", ");
   const histMotif=String(o.hist||"").replace(/^Régulation\s*:\s*/i,"").split(/ — |\.\s/)[0].trim();
-  const motif=(String(state.f&&state.f.motif||"").trim())||histMotif||p.n.split(" —")[0].toLowerCase();
+  const motif=(String(state.f&&state.f.motif||"").trim())||histMotif||(p.merged?diagName(p).split(" + ").join(" et "):p.n.split(" —")[0]).toLowerCase(); /* 18/12/2026 : plusieurs fiches → « a et b » */
   const diag=String(o.hyp||"").trim().replace(/[.;\s]+$/,"");
   const al=(state.allergies||[]).length?allergiesText():(state.allergie?"pénicillines":"");
   const terrain=[state.grossesse?"grossesse en cours"+(saText()?" ("+saText()+")":""):"",state.allait?"allaitement en cours":""].filter(Boolean).join(", ");
@@ -7136,18 +7139,51 @@ function normDate(s){
   return s;
 }
 function selIdx(){ return state.sel===null?[]:(Array.isArray(state.sel)?state.sel:[state.sel]); }
+/* 18/12/2026 — plusieurs fiches pour un même patient : fusion dédoublonnée (médicament : marque ou DCI, même âge de ligne, même forme au poids,
+   même variante simple / à risque ; ailleurs : texte normalisé), une feuille par fiche pour les courriers et les feuilles « texte »,
+   résultat mémorisé ; selAdd / selRemove gardent le travail du médecin (selRemap re-clé les états par type de feuille et texte de ligne). */
+const CP_CACHE={key:"",val:null};
+function selSep(k){return k==="let"||!!(TYPES[k]&&TYPES[k].txt&&k!=="cert"&&k!=="memo");} /* une feuille par fiche : courrier, protocole, interprétation */
+function selLineKey(k,l){const o=(l&&typeof l==="object")?l:{};const t=typeof l==="string"?l:String(o.t||"");const sr=o.sr||"";const base=t.replace(/^(\{[^}]*\})+/,"").trim();
+  if(k==="med"){let b="";try{b=brandKey(base)||((medOf(base)||{}).n||"").toUpperCase();}catch(e){b="";}
+    if(b&&b.length>2)return "b:"+norm(b)+"|"+(lineAge(t)||"")+"|"+(o.wmin||"")+"-"+(o.wmax||"")+"|"+sr;}
+  return "t:"+norm(base.replace(/\([^)]*\)/g," ").replace(/[\s.;,:]+$/,""))+"|"+sr;}
+function shMKey(sh,pn,j){if(sh.mk)return sh.mk;const k=sh.k;if(k==="agenda")return "agenda"+(sh.cols?sh.cols.join(""):"");return selSep(k)?k+"#"+pn+"#"+(j||0):k;}
 function currentPack(){
   const idx=selIdx(); if(!idx.length) return null;
   if(idx.length===1) return PACKS[idx[0]];
-  const order=["med","ide","dm","bio","img","kine","podo","cert","let","agenda","cons","memo"];
-  const by={}; const seen={}; let fields=[]; let nopatient=true; let body=false;
-  idx.forEach(i=>{const p=PACKS[i]; if(p.fields) fields=[...new Set([...fields,...p.fields])]; if(p.body) body=true; if(!p.nopatient) nopatient=false;
-    p.s.forEach(sh=>{ const k=sh.k==="agenda"?"agenda"+(sh.cols?sh.cols.join(""):""):sh.k; const key=k;
-      if(!by[key]) by[key]=Object.assign({},sh,{l:[]}); seen[key]=seen[key]||new Set();
-      sh.l.forEach(l=>{ const t=norm(typeof l==="string"?l:l.t); if(seen[key].has(t)) return; seen[key].add(t); by[key].l.push(l); (by[key].src=by[key].src||[]).push(p.n); }); });});
-  const s=Object.keys(by).sort((x,y)=>order.indexOf(by[x].k)-order.indexOf(by[y].k)).map(k=>by[k]);
-  return {n:idx.map(i=>PACKS[i].n).join(" + "),k:"",fields,nopatient,body,s,merged:true};
+  const ck=idx.join(",")+"|"+idx.map(i=>{const p=PACKS[i];return p?p.s.length+":"+p.s.reduce((a,sh)=>a+(sh.l?sh.l.length:0),0):"-";}).join(",");
+  if(CP_CACHE.key===ck&&CP_CACHE.val)return CP_CACHE.val;
+  const order=["med","ide","dm","bio","img","kine","podo","cert","let","agenda","cons","memo"];const oi=k=>{const i=order.indexOf(k);return i<0?order.length:i;};
+  const by={}; const seen={}; const ks=[]; let fields=[]; let nopatient=true; let body=false;
+  idx.forEach(i=>{const p=PACKS[i]; if(!p) return; if(p.fields) fields=[...new Set([...fields,...p.fields])]; if(p.body) body=true; if(!p.nopatient) nopatient=false; const cnt={};
+    p.s.forEach(sh=>{ const k=sh.k; cnt[k]=(cnt[k]||0)+1; const key=shMKey(sh,p.n,cnt[k]-1);
+      if(!by[key]){by[key]=Object.assign({},sh,{l:[],mk:key,src:[]});ks.push(key);} seen[key]=seen[key]||new Set();
+      sh.l.forEach(l=>{ const t=selLineKey(k,l); if(seen[key].has(t)) return; seen[key].add(t); by[key].l.push(l); by[key].src.push(p.n); }); });});
+  const s=ks.map(k=>by[k]).sort((x,y)=>oi(x.k)-oi(y.k));
+  const val={n:idx.map(i=>PACKS[i].n).join(" + "),k:"",fields,nopatient,body,s,merged:true,ids:idx.slice()};
+  CP_CACHE.key=ck;CP_CACHE.val=val;return val;
 }
+function selReset(){state.off={};state.lo={};state.gs={};state.edits={};state.f={};state.libre={};state.extra={};}
+function selApply(cur,before){cur=[...new Set(cur)];state.sel=cur.length===0?null:cur.length===1?cur[0]:cur;if(!cur.length){selReset();return;}selRemap(before,currentPack());}
+function selAdd(i){if(i==null||!PACKS[i])return false;const idx=selIdx();if(idx.includes(i)){try{toast("Fiche déjà ouverte : "+PACKS[i].n);}catch(e){}return false;}const before=currentPack();selApply([...idx,i],before);return true;}
+function selRemove(i){const idx=selIdx();if(!idx.includes(i))return false;const before=currentPack();selApply(idx.filter(x=>x!==i),before);return true;}
+/* re-clé les états du patient quand la liste des fiches change : feuilles par type (shMKey), lignes par texte ; les lignes d'une fiche retirée disparaissent, les ajouts libres suivent leur feuille */
+function selRemap(oldP,newP){try{if(!oldP||!newP||oldP===newP)return;
+  const keysOf=p=>{const cnt={};return p.s.map(sh=>{cnt[sh.k]=(cnt[sh.k]||0)+1;return shMKey(sh,p.n,cnt[sh.k]-1);});};
+  const ok=keysOf(oldP),nk=keysOf(newP);const siMap={};ok.forEach((k,si)=>{const j=nk.indexOf(k);if(j>=0)siMap[si]=j;});
+  const lt=l=>norm(typeof l==="string"?l:String((l&&l.t)||""));
+  const keyMap={};ok.forEach((k,si)=>{const j=siMap[si];if(j===undefined)return;const NL=newP.s[j].l.map(lt);const used=new Set();
+    oldP.s[si].l.forEach((l,li)=>{const t=lt(l);const nj=NL.findIndex((x,q)=>x===t&&!used.has(q));if(nj<0)return;used.add(nj);keyMap[si+"-"+li]=j+"-"+nj;});});
+  const mapKey=key=>{key=String(key);let m=/^(\d+)-(\d+)(-\d+)?$/.exec(key);if(m){const b=keyMap[m[1]+"-"+m[2]];return b===undefined?null:b+(m[3]||"");}
+    m=/^([a-z]+)(\d+)(-.*)?$/.exec(key);if(m){const j=siMap[m[2]];if(j===undefined)return null;return m[1]+j+(m[3]||"");}return key;};
+  const lo={};Object.keys(state.lo||{}).forEach(k=>{const n=mapKey(k);if(n!==null)lo[n]=state.lo[k];});state.lo=lo;
+  const gs={};Object.keys(state.gs||{}).forEach(k=>{const m=/^(\d+):(.*)$/.exec(k);if(!m)return;const j=siMap[m[1]];if(j===undefined)return;const v=state.gs[k];const nv=(v==null)?v:mapKey(v);if(v!=null&&nv===null)return;gs[j+":"+m[2]]=nv;});state.gs=gs;
+  const ed={};Object.keys(state.edits||{}).forEach(si=>{const j=siMap[si];if(j===undefined)return;const o=state.edits[si]||{};Object.keys(o).forEach(k=>{const n=mapKey(k);if(n!==null)(ed[j]=ed[j]||{})[n]=o[k];});});state.edits=ed;
+  const bySi=o=>{const r={};Object.keys(o||{}).forEach(si=>{const j=siMap[si];if(j!==undefined)r[j]=o[si];});return r;};
+  state.extra=bySi(state.extra);state.libre=bySi(state.libre);state.off=bySi(state.off);
+  ["atbDur","atbDose"].forEach(f=>{if(!state[f])return;const r={};Object.keys(state[f]).forEach(k=>{const i=k.indexOf("|");if(i<0)return;const j=siMap[k.slice(0,i)];const n2=mapKey(k.slice(i+1));if(j===undefined||n2===null)return;r[j+"|"+n2]=state[f][k];});state[f]=r;});
+}catch(e){console.warn("selRemap",e);}}
 function ageY(){const m=/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(normDate(state.ddn));if(!m)return null;const b=new Date(+m[3],+m[2]-1,+m[1]);const n=new Date();let a=n.getFullYear()-b.getFullYear();const mo=n.getMonth()-b.getMonth();if(mo<0||(mo===0&&n.getDate()<b.getDate()))a--;const months=(n.getFullYear()-b.getFullYear())*12+n.getMonth()-b.getMonth()-(n.getDate()<b.getDate()?1:0);return {y:a,m:months};}
 
 const FIELDS = {requerant:"Autorité requérante (ex. OPJ Dupont, commissariat d'Orléans)",activite:"Activité concernée (ex. formation d'aide-soignant, emploi saisonnier)",allergene:"Allergène(s) (ex. arachide, œuf)",declencheurs:"Facteurs déclenchants connus (ex. effort, rhume, pollens)",type:"Type d'inaptitude (totale ou partielle)",duree:"Durée (ex. 3 semaines)",interdit:"Activités incompatibles (ex. course, sauts, sports de contact)",autorise:"Activités autorisées (ex. marche, natation douce, arbitrage)",du:"Du",au:"Au",jours:"Durée (jours)",zone:"Zone (ex. face antérieure de la jambe droite)",lesions:"Lésions constatées (siège, taille, aspect)",dires:"Dires du patient (circonstances)",motif:"Motif du courrier",spe:"Destinataire (ex. cardiologue, Dr Dupont)",cote:"Côté (droite / gauche)",debit:"Débit d'oxygène au repos (ex. 2 l/min)",renew:"Traitements à renouveler : saisis-les dans « Traitements en cours » ci-dessus",ecg:"Conclusion de l'ECG (rythme, fréquence, axe, PR, QRS, ST-T, QTc)",heure:"Heure de l'examen (ex. 14 h 30)",constats:"Constatations cliniques précises (comportement, propos entre guillemets, danger)",hbpm:"HBPM, dose et seringue (ex. INNOHEP 14 000 UI anti-Xa/0,7 ml)",dateacc:"Date et heure de l'accident (ex. 16/10/2026 à 14 h 30)",reserve:"Réserves (ex. traitement à poursuivre, réexamen à 22 h)",ald1:"Traitements en rapport avec l'ALD",ald2:"Traitements sans rapport avec l'ALD",insuline:"Insulines (nom, stylo, doses)",dmliste:"Dispositifs médicaux à renouveler"};
@@ -7461,8 +7497,8 @@ function resolve(sh,si){
   if(sh.k==="med"){ordoDupPass(R,si);atbPass(R,si);} /* 06/11/2026 : ligne ajoutée en doublon d'une ligne cochée → décochée, pastille « doublon » */
   return R;
 }
-function ordoDupPass(R,si){try{const onMeds=R.filter(x=>x.on&&x.extra===undefined&&!x.pdef).map(x=>({m:((medOf(String(x.fill&&x.fill.s||x.t))||{}).n||""),b:ordoBrand(x.t)}));
-  R.forEach(x=>{if(x.extra===undefined&&!x.pdef)return;if(state.lo[x.key]!==undefined)return;const m=((medOf(String(x.fill&&x.fill.s||x.t))||{}).n||"");const b=ordoBrand(x.t);
+function ordoDupPass(R,si){try{const onMeds=R.filter(x=>x.on&&x.extra===undefined&&!x.pdef).map(x=>({m:((medOf(String(x.fill&&x.fill.s||x.t))||{}).n||""),b:ordoBrandKnown(x.t)}));
+  R.forEach(x=>{if(x.extra===undefined&&!x.pdef)return;if(state.lo[x.key]!==undefined)return;const m=((medOf(String(x.fill&&x.fill.s||x.t))||{}).n||"");const b=ordoBrandKnown(x.t);
     const h=onMeds.find(o=>(m&&o.m&&norm(o.m)===norm(m))||(b&&b.length>3&&o.b===b));if(!h)return;x.dup=true;x.on=false;const note=(h.m||h.b)+" en double : ligne ajoutée décochée";if(!(ADAPT_NOTES[si]||[]).includes(note))(ADAPT_NOTES[si]=ADAPT_NOTES[si]||[]).push(note);});}catch(e){}}
 function lineText(l){ if(typeof l==="string") return l; return (state.allergie&&l.alt)?(Array.isArray(l.alt)?l.alt[0]:l.alt):l.t; }
 
@@ -7490,7 +7526,7 @@ function search(q){
   const res=$("#res"); if(!res)return; res.innerHTML="";
   if(selSet.size){const c=document.createElement("div");c.className="cat sel";c.textContent="Sélection ("+selSet.size+")";res.appendChild(c);
     selIdx().forEach(i=>{const p=PACKS[i];const row=document.createElement("div");row.className="row";const b=document.createElement("button");b.className="res on";b.innerHTML='<div class="n">'+p.n+'</div><div class="t">'+p.s.map(x=>TYPES[x.k].lbl).join(" · ")+'</div>';
-      const un=()=>{let cur=selIdx().filter(x=>x!==i);state.sel=cur.length===0?null:cur.length===1?cur[0]:cur;state.off={};state.lo={};state.gs={};state.edits={};state.f={};state.libre={};state.extra={};render();search($("#q").value);}; /* 16/10/2026 n° 10 : l'observation et la dictée sont conservées */
+      const un=()=>{selRemove(i);render();search($("#q").value);}; /* 16/10/2026 n° 10 : l'observation et la dictée sont conservées ; 18/12/2026 : retirer une fiche garde les lignes, choix et ajouts des autres (selRemove) */
       b.onclick=un;const x=document.createElement("button");x.className="rm";x.title="Retirer";x.textContent="×";x.onclick=un;row.appendChild(b);row.appendChild(x);res.appendChild(row);});}
   if(!list.length&&!selSet.size){res.innerHTML='<div class="empty">Aucun pack pour « '+q+' ». Essaie un autre mot : symptôme, organe, nom du pack.</div>';return;}
   let lastCat="";
@@ -7507,14 +7543,13 @@ function search(q){
     const row=document.createElement("div");row.className="row";
     const b=document.createElement("button");b.className="res"+(selIdx().includes(i)?" on":"");
     b.innerHTML='<div class="n">'+p.n+packFreqTag(p.n)+'</div><div class="t">'+p.s.map(x=>TYPES[x.k].lbl).join(" · ")+'</div>';
-    const reset=()=>{state.off={};state.lo={};state.gs={};state.edits={};state.f={};state.libre={};state.extra={};}; /* n° 10 : observation conservée */
-    const toggle=()=>{let cur=selIdx();if(cur.includes(i)){cur=cur.filter(x=>x!==i);}else cur=[...cur,i];state.sel=cur.length===0?null:cur.length===1?cur[0]:cur;reset();render();search($("#q").value);};
+    const toggle=()=>{if(selIdx().includes(i))selRemove(i);else selAdd(i);render();search($("#q").value);}; /* n° 10 : observation conservée ; 18/12/2026 : une fiche ajoutée s'unit à la fiche ouverte sans rien perdre (selAdd / selRemap) */
     b.onclick=toggle;
     const plus=document.createElement("span");plus.className="plus"+(selIdx().includes(i)?" on":"");plus.setAttribute("aria-hidden","true");plus.title=selIdx().includes(i)?"Retirer ce pack":"Ajouter ce pack";plus.textContent=selIdx().includes(i)?"×":"+";
     plus.onclick=ev=>{ev.stopPropagation();toggle();};
     row.appendChild(b);row.appendChild(plus);res.appendChild(row);
     (twins.get(i)||[]).forEach(tw=>{const t=document.createElement("button");t.type="button";t.className="lc twin";t.textContent="Autre version : "+tw.p.n;
-      t.onclick=()=>{let cur=selIdx();cur=cur.includes(tw.i)?cur.filter(x=>x!==tw.i):[...cur,tw.i];state.sel=cur.length===0?null:cur.length===1?cur[0]:cur;reset();render();search($("#q").value);};res.appendChild(t);});
+      t.onclick=()=>{if(selIdx().includes(tw.i))selRemove(tw.i);else selAdd(tw.i);render();search($("#q").value);};res.appendChild(t);});
   }
   if(more){const a=document.createElement("button");a.type="button";a.className="lc allcat";a.textContent="Tout le catalogue ("+more+" fiches)";a.onclick=()=>{state.allCat=true;search($("#q").value);};res.appendChild(a);}
 }
@@ -7764,7 +7799,7 @@ function atBloc(p){
   const typ={initial:"Arrêt de travail initial",prolongation:"Prolongation d'arrêt de travail",at:"Certificat médical initial — accident du travail"}[a.type];
   const L=[typ+(a.jours?" — arrêt "+a.jours+" jour(s)":""),"Patient : "+(state.patient||"")+(state.ddn?", né(e) le "+normDate(state.ddn):"")];
   if(a.type==="at"){L.push("Accident du "+(a.acc_date?normDate(a.acc_date):"")+(a.acc_heure?" à "+a.acc_heure:"")+" — constaté le "+normDate(state.date)+" à "+new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}));if(a.employeur)L.push("Employeur : "+a.employeur);const les=a.lesions||state.f.lesions||"";if(les)L.push("Constatations détaillées (siège, nature des lésions) : "+les.replace(/\n/g," "));if(a.soins)L.push("Soins jusqu'au "+normDate(a.soins));L.push(a.jours?"Arrêt de travail du "+deb+(fin?" au "+fin+" inclus":""):"Sans arrêt de travail");}
-  else{L.push("Du "+deb+(fin?" au "+fin+" inclus":""));L.push("Motif médical : "+(a.motif||p.n));}
+  else{L.push("Du "+deb+(fin?" au "+fin+" inclus":""));L.push("Motif médical : "+(a.motif||(p.merged?diagName(p).split(" + ").join(" et "):p.n)));}
   L.push("Sorties : "+(a.sorties==="autorisees"?"autorisées, "+a.horaires:"non autorisées"));L.push("Prescripteur : "+DOCTOR.nom+" — SOS Médecins Orléans"+(DOCTOR.adeli?" — "+DOCTOR.adeli:""));
   return L.join("\n");
 }
@@ -16546,14 +16581,13 @@ function renderCore(){XP.dict=false;XP.syn=false;XP.docs=false;
   }
   bind();
 }
-function autoAgePack(){
-  const a=ageY(); if(!a) return; const child=a.y<15;
-  const swap=i=>{const n=PACKS[i].n; let target=null;
+function ageSwapIdx(i){const a=ageY(); if(!a||!PACKS[i]) return i; const child=a.y<15; const n=PACKS[i].n; let target=null; /* 18/12/2026 : variante d'âge d'une fiche (aussi pour « + motif ») */
     if(child&&/ — adulte$/.test(n)) target=n.replace(/ — adulte$/," — enfant");
     else if(!child&&/ — enfant$/.test(n)) target=n.replace(/ — enfant$/," — adulte");
     else if(child&&!/enfant/.test(n)){const t=n+" — enfant";if(PACKS.some(p=>p.n===t))target=t;}
-    if(!target) return i; const j=PACKS.findIndex(p=>p.n===target); if(j<0) return i; (ADAPT_NOTES.pack=ADAPT_NOTES.pack||[]).push("Pack « "+PACKS[j].n+" » sélectionné d'après l'âge"); return j;};
-  const idx=selIdx(); if(!idx.length) return; const nidx=idx.map(swap); if(nidx.some((v,k)=>v!==idx[k])){state.sel=nidx.length===1?nidx[0]:nidx;state.off={};state.lo={};state.gs={};state.edits={};}
+    if(!target) return i; const j=PACKS.findIndex(p=>p.n===target); if(j<0) return i; (ADAPT_NOTES.pack=ADAPT_NOTES.pack||[]).push("Pack « "+PACKS[j].n+" » sélectionné d'après l'âge"); return j;}
+function autoAgePack(){
+  const idx=selIdx(); if(!idx.length) return; const nidx=idx.map(ageSwapIdx); if(nidx.some((v,k)=>v!==idx[k])){state.sel=nidx.length===1?nidx[0]:nidx;state.off={};state.lo={};state.gs={};state.edits={};}
 }
 function bind(){try{gardeBannerBind();themeApply();}catch(e){}try{dictCardBind();}catch(e){}try{atbBind();}catch(e){console.warn("antibiotiques",e);}try{rnwBind();}catch(e){console.warn("renouvellement",e);}
   try{phoneBind();}catch(e){console.warn("phoneBind",e);}
@@ -16566,12 +16600,12 @@ function bind(){try{gardeBannerBind();themeApply();}catch(e){}try{dictCardBind()
   document.querySelectorAll("[data-libre]").forEach(e=>{
     const si=e.dataset.libre, box=$("#sg_"+si);
     const addLine=(t,free)=>{if(free)t=normFreeLine(t);if(currentPack().s[si].k==="med")ordoAdd(si,t);else {(state.extra[si]=state.extra[si]||[]).push(t);shUse(si);}state.libre[si]="";render();const n=$("#fl_"+si);if(n&&!isPhone())n.focus();};
-    const show=()=>{const q=norm(e.value.trim());box.innerHTML="";const kind=currentPack().s[si].k;if(kind==="med"){ordoSuggBox(box,si,q,addLine);return;} /* 06/11/2026 : médicaments → propositions ordonnées (mes ajouts, ma posologie, fiches, RCP, base) */ if(q.length<2)return;const cat=catFor(kind);const words=q.split(/\s+/);const hay=m=>norm(m.n+" "+(m.k||"")+" "+(m.a||""));const tok=m=>hay(m).split(/[^a-z0-9]+/);const list=cat.filter(m=>words.every(w=>kind==="ide"?tok(m).some(a=>a.startsWith(w)):hay(m).includes(w))).slice(0,10);
+    const show=()=>{const q=norm(e.value.trim());box.innerHTML="";const kind=currentPack().s[si].k;if(kind==="med"){ordoSuggBox(box,si,q,addLine,e.value.trim());return;} /* 06/11/2026 : médicaments → propositions ordonnées (mes ajouts, ma posologie, fiches, RCP, base) */ if(q.length<2)return;const cat=catFor(kind);const words=q.split(/\s+/);const hay=m=>norm(m.n+" "+(m.k||"")+" "+(m.a||""));const tok=m=>hay(m).split(/[^a-z0-9]+/);const list=cat.filter(m=>words.every(w=>kind==="ide"?tok(m).some(a=>a.startsWith(w)):hay(m).includes(w))).slice(0,10);
       const anticoag=isAnticoagPatient();if(anticoag&&list.some(m=>m.ci==="anticoag")){cat.filter(m=>/sous-cutanée/.test(m.n)&&!list.includes(m)).reverse().forEach(m=>list.unshift(m));}list.sort((x,y)=>((anticoag&&x.ci==="anticoag")?1:0)-((anticoag&&y.ci==="anticoag")?1:0));
-      list.forEach(m=>{const t=(m.e!==undefined&&m.e!==null)?medLine(m):m.a;const b=document.createElement("button");b.type="button";const ci=anticoag&&m.ci==="anticoag";b.className="sg"+(ci?" ci":"");b.innerHTML="<b>"+esc(m.n)+(ci?' <span class="cib">Contre-indiqué : patient sous anticoagulant → voie sous-cutanée</span>':"")+"</b><small>"+esc(fill(t).s.slice(0,110))+"</small>";b.onmousedown=ev=>{ev.preventDefault();if(ci)toast("Contre-indiqué sous anticoagulant (hématome) : voie sous-cutanée proposée. Ligne ajoutée : vous déciderez à l'impression.");addLine(t);};box.appendChild(b);});};
+      list.forEach(m=>{const t=(m.e!==undefined&&m.e!==null)?medLine(m):m.a;const b=document.createElement("button");b.type="button";const ci=anticoag&&m.ci==="anticoag";b.className="sg"+(ci?" ci":"");b.dataset.hay=m.n;b.innerHTML="<b>"+esc(m.n)+(ci?' <span class="cib">Contre-indiqué : patient sous anticoagulant → voie sous-cutanée</span>':"")+"</b><small>"+esc(fill(t).s.slice(0,110))+"</small>";b.onmousedown=ev=>{ev.preventDefault();if(ci)toast("Contre-indiqué sous anticoagulant (hématome) : voie sous-cutanée proposée. Ligne ajoutée : vous déciderez à l'impression.");addLine(t);};box.appendChild(b);});sgFreeBtn(box,e.value.trim(),addLine);};
     e.oninput=()=>{state.libre[si]=e.value;if(e.value.trim()&&shUse(si)){const sc=e.closest(".sheet");if(sc){sc.classList.remove("shoff");const hc=sc.querySelector("[data-sheet]");if(hc)hc.checked=true;}}show();}; /* 18/11/2026 : un texte tapé dans une feuille décochée par défaut la coche aussitôt (il s'imprime même sans Entrée) */
     e.onfocus=show; e.onblur=()=>setTimeout(()=>{box.innerHTML="";},150);
-    e.onkeydown=ev=>{if(ev.key==="Enter"){ev.preventDefault();const f=box.querySelector(".sg:not(.ci)")||box.querySelector(".sg");const q=e.value.trim();if(f)f.onmousedown(ev);else if(q)addLine(q,true);}if(ev.key==="Escape")box.innerHTML="";};
+    e.onkeydown=ev=>{if(ev.key==="Enter"){ev.preventDefault();const q=e.value.trim();const f=sgEnterPick(box,q);if(f)f.onmousedown(ev);else if(q.length>=2)addLine(q,true);}if(ev.key==="Escape")box.innerHTML="";}; /* 18/12/2026 : un texte de plusieurs mots qui n'abrège pas la proposition est ajouté tel quel (sgEnterPick) ; plus d'erreur quand seul le div d'aide est affiché */
   });
   document.querySelectorAll("[data-ed]").forEach(b=>{b.onclick=()=>{const si=b.dataset.ed,key=b.dataset.k;state.edits=state.edits||{};
     if(b.classList.contains("on")){delete state.edits[si][key];render();return;}
@@ -16663,7 +16697,7 @@ function bind(){try{gardeBannerBind();themeApply();}catch(e){}try{dictCardBind()
   const n2=$("#new2"); if(n2) n2.onclick=newPatient;
 }
 if(typeof setInterval==="function")setInterval(()=>{const el=document.getElementById("chrono");if(!el)return;if(!state.t0){el.textContent="";el.className="chrono";return;}const sec=Math.floor((Date.now()-state.t0)/1000);const m=Math.floor(sec/60),s2=sec%60;el.textContent="⏱ "+m+":"+String(s2).padStart(2,"0");el.className="chrono"+(m>=8?" bad":m>=5?" warn":"");},1000);
-function newPatient(){try{dictSyncFromDOM();dictHistNote();}catch(e){}state.revOf=null;state.revN=0;state.aiPlan=null;state.obsEdited={};state.obsAI={};state.obsLocal={};AI._planHash="";AI._planNext=null;if(AI.res&&AI.res.kind==="plan")AI.res=null;DICT.n++;state.ck=hexRand(4);state.lettres={};state.obsAuto={};state.examRm={};state.examOK=false;state.examTrace=null;state.xpMotif=null;state.xpPick=null;state.xpManual=false;try{XP.file=null;XP.key="";XP.list=false;XP.others=false;XP.q="";XP.addq="";XP.ordoMsg=null;}catch(e){}delete state.patHueIdx;state.t0=0;state.lastPrint=null;state.crCopied=0;state.modeLog=[];try{if(TOUR.current){const _s=tourStop(TOUR.current);if(_s)delete _s.cur;TOUR.current="";tourSave();}}catch(e){}window.__draftRestored=undefined;try{secRemove("sos_draft");}catch(e){}state.sel=null;state.multi=[];state.obsOpen=false;state.ui.opt={};state.ui.bodySide="face";state.patient="";state.ddn="";state.poids="";state.du="";state.au="";state.jours="";state.f={};state.libre={};state.extra={};state.off={};state.lo={};state.gs={};state.edits={};state.atbDur={};state.atbDose={};state.lastTouch=null;state.atb2ok=false;state.atb2=null;state.rnw={items:[],split:false,ald:false};RNW.q="";state.allergie=false;state.allergieGrave=null;state.grossesse=false;state.allait=false;state.sexe="";state.sexeSrc="";state.pn=null;if(state.ui)state.ui.identOpen=false;state.sa="";state.autoNotes=[];state.ui.flagged={};state.allergies=[];state.edits={};state.photos=[];state.docs=[];state.docProps=null;state.ttInfo={};state.labs=null;state.suivi=[];state.vacc=[];state.atcdDocs=[];state.synthEdits={};state.asked={};state.scoreWhy={};state.dictAdded=null;try{DOCS.src={};DOCS.scan=null;DOCS.status="";}catch(e){}state.nh=nhDefault();state.at=atDefault();{const _lieu=(state.cot&&state.cot.auto===false)?state.cot.lieu:null;state.cot=cotDefault();if(_lieu){state.cot.lieu=_lieu;state.cot.auto=false;}}lesReset();state.tt=[];state.obs={};state.cst={};state.scores={};state.ciOver=[];state.actions={};state.copat=[];const q=$("#q");if(q)q.value="";render();search("");const fp=$("#f_patient");if(fp)fp.focus();window.scrollTo(0,0);}
+function newPatient(){try{dictSyncFromDOM();dictHistNote();}catch(e){}state.revOf=null;state.revN=0;state.aiPlan=null;state.obsEdited={};state.obsAI={};state.obsLocal={};AI._planHash="";AI._planNext=null;if(AI.res&&AI.res.kind==="plan")AI.res=null;DICT.n++;state.ck=hexRand(4);state.lettres={};state.obsAuto={};state.examRm={};state.examOK=false;state.examTrace=null;state.xpMotif=null;state.xpPick=null;state.xpManual=false;try{XP.file=null;XP.key="";XP.list=false;XP.others=false;XP.q="";XP.addq="";XP.ordoMsg=null;XP.addMode=false;XP.aq="";}catch(e){}delete state.patHueIdx;state.t0=0;state.lastPrint=null;state.crCopied=0;state.modeLog=[];try{if(TOUR.current){const _s=tourStop(TOUR.current);if(_s)delete _s.cur;TOUR.current="";tourSave();}}catch(e){}window.__draftRestored=undefined;try{secRemove("sos_draft");}catch(e){}state.sel=null;state.multi=[];state.obsOpen=false;state.ui.opt={};state.ui.bodySide="face";state.patient="";state.ddn="";state.poids="";state.du="";state.au="";state.jours="";state.f={};state.libre={};state.extra={};state.off={};state.lo={};state.gs={};state.edits={};state.atbDur={};state.atbDose={};state.lastTouch=null;state.atb2ok=false;state.atb2=null;state.rnw={items:[],split:false,ald:false};RNW.q="";state.allergie=false;state.allergieGrave=null;state.grossesse=false;state.allait=false;state.sexe="";state.sexeSrc="";state.pn=null;if(state.ui)state.ui.identOpen=false;state.sa="";state.autoNotes=[];state.ui.flagged={};state.allergies=[];state.edits={};state.photos=[];state.docs=[];state.docProps=null;state.ttInfo={};state.labs=null;state.suivi=[];state.vacc=[];state.atcdDocs=[];state.synthEdits={};state.asked={};state.scoreWhy={};state.dictAdded=null;try{DOCS.src={};DOCS.scan=null;DOCS.status="";}catch(e){}state.nh=nhDefault();state.at=atDefault();{const _lieu=(state.cot&&state.cot.auto===false)?state.cot.lieu:null;state.cot=cotDefault();if(_lieu){state.cot.lieu=_lieu;state.cot.auto=false;}}lesReset();state.tt=[];state.obs={};state.cst={};state.scores={};state.ciOver=[];state.actions={};state.copat=[];const q=$("#q");if(q)q.value="";render();search("");const fp=$("#f_patient");if(fp)fp.focus();window.scrollTo(0,0);}
 let soft;
 function softRender(){clearTimeout(soft);soft=setTimeout(()=>{const ae=document.activeElement;const act=ae&&ae.id;const pos=ae&&ae.selectionStart;const val=ae&&(act==="f_al"||act==="f_tt"||/^fl_/.test(act||""))?ae.value:undefined;render();if(act){const e=document.getElementById(act);if(e){if(val!==undefined&&!e.value){e.value=val;e.dispatchEvent(new Event("input"));}e.focus();try{e.setSelectionRange(pos,pos);}catch(x){}}}},350);}
 function esc(s){return (""+s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
@@ -16804,7 +16838,7 @@ try{PACKS.forEach(P=>{const meds=P.s.filter(sh=>sh.k==="med").flatMap(sh=>sh.l.m
 const APP_VERSION="41";
 /* 17/10/2026 : livraison affichée à l'écran (barre du haut, menu ⋯), jamais sur un document imprimé, un PDF ou le compte rendu ;
    « test » pour le dossier /test/ (tools/build_test.py), « main » pour l'outil de garde */
-const APP_BUILD={v:"42j.1",branch:"test",date:"18/12 10:49"};
+const APP_BUILD={v:"42k.1",branch:"test",date:"18/12 19:23"};
 function appVer(){return "v"+APP_BUILD.v;}
 function appVerFull(){return "v"+APP_BUILD.v+" · "+APP_BUILD.branch+" · "+APP_BUILD.date;}
 if(location.protocol.startsWith("http")&&"serviceWorker" in navigator){
@@ -19110,7 +19144,8 @@ function xpMccOrFreq(q){const r=mccFind(q);if(r){const L=mccPacks(r);if(L.length
 function xpVisite(){return !!(state.cot&&state.cot.lieu==="visite");}
 function xpAge(ddn){const d=anonParseDDN?anonParseDDN(ddn):null;if(!d)return "";try{return anonAge(d,new Date());}catch(e){return "";}}
 /* ---- b. signes de gravité de la fiche : une ligne, jamais bloquante ---- */
-function xpGravite(p){if(!p)return "";const m=p.s.find(s=>s.k==="memo");if(!m)return "";const L=m.l.map(l=>typeof l==="string"?l:l.t);
+function xpGravite(p){if(!p)return "";if(p.merged&&p.ids){const G=p.ids.map(i=>{const g=xpGravite(PACKS[i]);return g?diagName(PACKS[i])+" : "+g:"";}).filter(Boolean);return G.join("  ·  ");} /* 18/12/2026 : plusieurs fiches → la gravité de chacune */
+  const m=p.s.find(s=>s.k==="memo");if(!m)return "";const L=m.l.map(l=>typeof l==="string"?l:l.t);
   let g=L.find(t=>/^Gravit/i.test(t))||"";
   if(!g){/* fiches sans ligne « Gravité : » : premier critère d'orientation (→ 15, → urgences) ou de gravité du mémo */
     const cl=L.join(" ; ").replace(/\{[^}]*\}/g,"").replace(/^Fiche \d+\s*—\s*[^:]{0,40}:\s*/,"").split(/\s*;\s*|(?<=\.)\s+(?=[A-ZÀ-Ý])/);g=cl.find(t=>/→\s*(?:le\s*)?(?:15|urgences|SAMU|SMUR)|gravit|\bgrave\b/i.test(t))||"";}
@@ -19127,6 +19162,7 @@ const ORDO={pmod:{},learn:{},poso:{},loaded:false,_lp:false};
 function ordoKey(){return "sos_ordo_"+favProf();}
 async function ordoLoad(){try{const v=await secGet(ordoKey(),null);ORDO.pmod=(v&&v.pmod)||{};ORDO.learn=(v&&v.learn)||{};ORDO.poso=(v&&v.poso)||{};}catch(e){ORDO.pmod={};ORDO.learn={};ORDO.poso={};}ORDO.loaded=true;}
 function ordoSave(){try{secSet(ordoKey(),{pmod:ORDO.pmod,learn:ORDO.learn,poso:ORDO.poso,ts:Date.now()});}catch(e){}}
+function ordoBrandKnown(t){const x=String(t||"").replace(/^(\{[^}]*\})+/,"").trim();return brandKey(x)||((medOf(x)||{}).n||"").toUpperCase()||"";} /* 18/12/2026 : marque connue seulement (jamais le début du texte) : un texte libre n'est pas le « doublon » d'un autre */
 function ordoBrand(t){const x=String(t||"").replace(/^(\{[^}]*\})+/,"").trim();return brandKey(x)||((medOf(x)||{}).n||"").toUpperCase()||x.split(/\s*:/)[0].toUpperCase().slice(0,40);}
 function ordoNorm(t){return norm(String(t||"").replace(/^(\{[^}]*\})+/,"").split(" :")[0]);}
 function ordoPackNames(sh,cp){try{cp=cp||currentPack();}catch(e){cp=null;}if(!cp)return [];if(sh&&sh.src&&sh.src.length){const u=[...new Set(sh.src.filter(Boolean))];if(u.length)return u;}return cp.merged?cp.n.split(" + "):[cp.n];}
@@ -19144,14 +19180,23 @@ function ordoSuggest(si,q){const p=currentPack();if(!p)return [];const sh=p.s[si
   try{DRUG_INDEX.filter(x=>hit(x.n+" "+(x.d||"")+" "+(x.c||""))).slice(0,8).forEach(x=>{const nm=x.n.split(" (")[0];const t=isChildPatient()?(x.e||null):(x.a||x.e);if(!t)return;const my=ORDO.poso[norm(ordoBrand(t))];if(my&&my.t)push(nm,my.t,"habituel");push(nm,t,"RCP",{d:x});});}catch(e){}
   try{if(out.length<4&&BDPM)bdpmSearch(q).slice(0,5).forEach(r=>{const nm=r.split("|")[0];push(nm,nm+" : ","base",{free:true});});}catch(e){}
   return out.slice(0,10);}
-function ordoSuggBox(box,si,q,add){if(!box)return;box.innerHTML="";const list=ordoSuggest(si,q);
-  if(!list.length){if(q.length>=3)box.innerHTML='<div class="sg hint">Aucune proposition : Entrée ajoute le texte tel quel (écrire la posologie).</div>';return;}
+/* 18/12/2026 — ligne libre : Entrée prend la première proposition pour un mot seul (abréviation : vog, augm, amox) ou quand chaque mot tapé commence un mot
+   du nom (ou de la DCI) de cette proposition ; sinon le texte tapé est ajouté tel quel. Le bouton « ＋ Ajouter tel quel » force la ligne libre d'un toucher. */
+function sgTokOK(hay,words){const T=norm(String(hay||"")).split(/[^a-z0-9]+/).filter(Boolean);return words.every(w=>T.some(tk=>tk.startsWith(w)));}
+function sgEnterPick(box,raw){if(!box)return null;const f=box.querySelector(".sg:not(.ci):not(.hint):not(.free)")||box.querySelector(".sg.ci");if(!f||typeof f.onmousedown!=="function")return null;
+  const words=norm(String(raw||"")).split(/\s+/).filter(Boolean);if(words.length<=1)return f;const hay=f.dataset.hay||((f.querySelector("b")||f).textContent||"");return sgTokOK(hay,words)?f:null;}
+function sgFreeBtn(box,raw,add){if(!box)return;raw=String(raw||"").trim();if(raw.length<3)return;const b=document.createElement("button");b.type="button";b.className="sg free";
+  b.innerHTML="<b>＋ Ajouter tel quel</b><small>« "+esc(raw)+" » — ligne libre, cochée</small>";b.onmousedown=ev=>{ev.preventDefault();add(raw,true);};box.appendChild(b);}
+function ordoSuggBox(box,si,q,add,raw){if(!box)return;box.innerHTML="";const list=ordoSuggest(si,q);raw=String(raw||"").trim();
+  if(!list.length){if(raw.length>=3)sgFreeBtn(box,raw,add);else if(q.length>=3)box.innerHTML='<div class="sg hint">Aucune proposition : Entrée ajoute le texte tel quel (écrire la posologie).</div>';return;}
   list.forEach(x=>{const b=document.createElement("button");b.type="button";b.className="sg"+(x.tag==="habituel"||x.tag==="souvent ici"?" mine":"");let prev="";try{prev=fill(x.t).s;}catch(e){prev=x.t;}
+    try{b.dataset.hay=x.n+" "+(((medInfo(x.n)||{}).dci)||"");}catch(e){b.dataset.hay=x.n;} /* nom et DCI : le texte tapé abrège-t-il cette proposition ? (Entrée) */
     b.innerHTML="<b>"+esc(x.n)+'</b> <span class="otag '+esc(x.tag.replace(/\s/g,""))+'">'+esc(x.tag)+"</span><small>"+esc(String(prev).replace(/\{[^}]*\}/g,"…").slice(0,130))+"</small>";
-    b.onmousedown=ev=>{ev.preventDefault();add(x.t,!!x.free);};box.appendChild(b);});}
+    b.onmousedown=ev=>{ev.preventDefault();add(x.t,!!x.free);};box.appendChild(b);});
+  if(raw.length>=3&&!list.some(x=>norm(x.n)===norm(raw)))sgFreeBtn(box,raw,add);}
 /* ajout d'une ligne avec contrôles immédiats : doublon avec les lignes cochées, allergie / terrain, interactions (lignes cochées + traitements en cours) */
-function ordoAdd(si,t){const p=currentPack();if(!p)return false;t=String(t||"").replace(/\s+/g," ").trim();if(!t)return false;const sh=p.s[si];const warn=[];const m=medOf(t);const bk=ordoBrand(t);
-  try{resolve(sh,si).forEach(x=>{if(!x.on)return;const xm=medOf(x.fill&&x.fill.s||x.t);const same=(m&&xm&&norm(xm.n)===norm(m.n))||(bk&&bk.length>3&&ordoBrand(x.t)===bk);if(same&&!warn.some(w=>/^doublon/.test(w)))warn.push("doublon : "+(xm?xm.n:bk)+" déjà dans l'ordonnance (ligne ajoutée décochée)");});}catch(e){}
+function ordoAdd(si,t){const p=currentPack();if(!p)return false;t=String(t||"").replace(/\s+/g," ").trim();if(!t)return false;const sh=p.s[si];const warn=[];const m=medOf(t);const bk=ordoBrand(t);const bkk=ordoBrandKnown(t);
+  try{resolve(sh,si).forEach(x=>{if(!x.on)return;const xm=medOf(x.fill&&x.fill.s||x.t);const same=(m&&xm&&norm(xm.n)===norm(m.n))||(bkk&&bkk.length>3&&ordoBrandKnown(x.t)===bkk);if(same&&!warn.some(w=>/^doublon/.test(w)))warn.push("doublon : "+(xm?xm.n:bk)+" déjà dans l'ordonnance (ligne ajoutée décochée)");});}catch(e){}
   try{lineCI(t).forEach(c=>{if(!warn.includes(c))warn.push(c);});}catch(e){}
   (state.extra[si]=state.extra[si]||[]).push(t);touchLine(si,"x"+si+"-"+(state.extra[si].length-1));
   let inter=[];try{const lab=brandKey(t);if(lab)inter=thesAlerts(p.s).filter(r=>r.l>=2&&(r.x===lab||r.y===lab)).map(thesAlertText);}catch(e){}
@@ -19376,7 +19421,7 @@ function xpOrdoHTML(p){if(!p)return "";const medSi=p.s.findIndex(x=>x.k==="med")
    ${L.map(m=>xpOrdoLineHTML(m)+(m.ctl||"")).join("")}${atbBoxHTML()}${xpAdaptHTML(medSi)}
    ${O.length?`<details class="xp-opts"${XP.opts?" open":""}><summary>Options du pack (${O.length}) <span class="hint">décochées d'origine : un toucher les ajoute</span></summary>${O.map(xpOrdoLineHTML).join("")}</details>`:""}
    ${msg?`<div class="xp-ordomsg${/^⚠/.test(msg.msg[0])?" w":""}" role="status">${msg.msg.map(esc).join("<br>")}</div>`:""}
-   <div class="xp-add libre"><input id="xp_add" data-xpadd="${medSi}" placeholder="+ Ajouter un médicament (2 ou 3 lettres : vog, augm, amox…)" autocomplete="off" autocapitalize="off" value="${esc(XP.addq||"")}" aria-label="Ajouter un médicament"><div class="sugg" id="xp_sg"></div></div>
+   <div class="xp-add libre"><input id="xp_add" data-xpadd="${medSi}" placeholder="+ Ajouter un médicament (vog, augm, amox…) ou un texte libre (ceinture lombaire…), puis Entrée" autocomplete="off" autocapitalize="off" value="${esc(XP.addq||"")}" aria-label="Ajouter un médicament"><div class="sugg" id="xp_sg"></div></div>
    ${freq.length?`<div class="xp-freq" aria-label="Souvent ajoutés dans ce pack"><span class="hint">Souvent ici :</span>${freq.map(x=>`<button type="button" class="chip" data-xpfreq="${esc(x.t)}" title="${esc(x.t)}">+ ${esc(x.n)}</button>`).join("")}</div>`:""}</div>`;}
 function ordoXpBind(){const q=id=>document.getElementById(id);
   document.querySelectorAll(".xp-ordo [data-xk]").forEach(el=>{el.onclick=ev=>{if(ev.target.closest(".xdel,input,textarea"))return;if(ORDO._lp)return;const i=el.dataset.xk.indexOf("|");const si=el.dataset.xk.slice(0,i),key=el.dataset.xk.slice(i+1);const g=el.dataset.xg;const off=el.classList.contains("off");
@@ -19385,9 +19430,9 @@ function ordoXpBind(){const q=id=>document.getElementById(id);
     ordoLongPress(el,()=>{const i=el.dataset.xk.indexOf("|");ordoMenu(el.dataset.xk.slice(0,i),el.dataset.xk.slice(i+1),el);});});
   document.querySelectorAll(".xp-ordo [data-xdel]").forEach(b=>b.onclick=ev=>{ev.stopPropagation();const si=b.dataset.xdel,i=+b.dataset.i;state.extra[si].splice(i,1);Object.keys(state.lo).filter(z=>z.startsWith("x"+si+"-")).forEach(z=>delete state.lo[z]);render();});
   const inp=q("xp_add");if(inp){const si=+inp.dataset.xpadd;const box=q("xp_sg");const add=(t,free)=>{if(free)t=normFreeLine(t);ordoAdd(si,t);XP.addq="";render();if(!isPhone())setTimeout(()=>{const n=q("xp_add");if(n)n.focus();},0);};
-    const show=()=>{ordoSuggBox(box,si,norm(inp.value.trim()),add);};
+    const show=()=>{ordoSuggBox(box,si,norm(inp.value.trim()),add,inp.value.trim());};
     inp.oninput=()=>{XP.addq=inp.value;show();};inp.onfocus=show;inp.onblur=()=>setTimeout(()=>{if(box)box.innerHTML="";},150);
-    inp.onkeydown=ev=>{if(ev.key==="Enter"){ev.preventDefault();const f=box&&box.querySelector(".sg:not(.hint)");const v=inp.value.trim();if(f)f.onmousedown(ev);else if(v.length>=3)add(v,true);}if(ev.key==="Escape"&&box)box.innerHTML="";};}
+    inp.onkeydown=ev=>{if(ev.key==="Enter"){ev.preventDefault();const v=inp.value.trim();const f=sgEnterPick(box,v);if(f)f.onmousedown(ev);else if(v.length>=3)add(v,true);else if(v){try{toast("3 caractères au moins");}catch(e){}}}if(ev.key==="Escape"&&box)box.innerHTML="";};} /* 18/12/2026 : plusieurs mots qui n'abrègent pas la proposition → texte ajouté tel quel */
   document.querySelectorAll(".xp-ordo [data-xpfreq]").forEach(b=>b.onclick=()=>{const i=q("xp_add");if(!i)return;ordoAdd(+i.dataset.xpadd,b.dataset.xpfreq);render();});
   const od=document.querySelector(".xp-ordo details.xp-opts");if(od)od.addEventListener("toggle",()=>{XP.opts=od.open;});}
 function xpMeds(p){const out=[];if(!p)return out;p.s.forEach((sh,si)=>{if(sh.k!=="med"||shOff(sh,si))return;let r=[];try{r=resolve(sh,si);}catch(e){}
@@ -19457,7 +19502,8 @@ function xpValidate(p,n,txt,cp,printed){
 /* ---- confirmer la fiche : arrivée notée, pack adapté à l'âge ---- */
 function xpArriveQuiet(){const s=xpStop();if(!s||s.tArr)return;const now=Date.now();s.tArr=now;delete TOUR.near;tourSave();state.cot=state.cot||cotDefault();state.cot.hArr=fmtHM(now);if(!state.t0)state.t0=now;try{tpGeoStop();}catch(e){}
   try{setTimeout(()=>toast("Arrivée enregistrée à "+fmtH(now)+" — heure de l'acte modifiable dans la cotation"),400);}catch(e){}} /* 20/10/2026 : l'heure retenue pour la cotation est annoncée, jamais silencieuse */
-function xpConfirm(i){if(i==null||!PACKS[i])return;state.sel=i;state.off={};state.lo={};state.gs={};state.edits={};state.f={};state.libre={};state.extra={};state.xpPick=null;XP.list=false;
+function xpConfirm(i){if(i==null||!PACKS[i])return;if(XP.addMode){XP.addMode=false;XP.aq="";XP.list=false;XP.others=false;state.xpPick=null;const j=ageSwapIdx(i);if(selAdd(j)){try{toast("Fiche ajoutée : "+PACKS[j].n);}catch(e){}}render();setTimeout(()=>{const c=document.querySelector(".xp");if(c)c.scrollIntoView({block:"start"});},0);return;} /* 18/12/2026 : « + motif » : la fiche s'ajoute à celle ouverte */
+  state.sel=i;state.off={};state.lo={};state.gs={};state.edits={};state.f={};state.libre={};state.extra={};state.xpPick=null;XP.list=false;
   try{autoAgePack();}catch(e){}if(!state.t0)state.t0=Date.now();xpArriveQuiet();render();
   setTimeout(()=>{const c=document.querySelector(".xp");if(c)c.scrollIntoView({block:"start"});const w=document.getElementById("xp_poids");if(w&&!w.value)w.focus();},0);}
 function xpOpenStop(id){const wasCab=!xpVisite()&&!!(state.cot&&state.cot.lieu);tourUse(id);state.xpMotif=null;state.xpPick=null;
@@ -19469,7 +19515,12 @@ function xpHomeHTML(){const L=tourOrdered().filter(s=>!s.done&&s.id!==TOUR.curre
   return `<section class="xp xp-home"><div class="xp-hd"><b>Patients</b><span class="hint">${xpVisite()?"Toucher un patient : dossier ouvert et navigation lancée":"Toucher un patient : dossier ouvert"}</span></div>
    <div class="xp-acts"><button type="button" class="btn s" id="xp_new">＋ Patient</button></div>
    ${L.length?`<div class="xp-list">${L.map(xpRowHTML).join("")}</div>`:`<div class="hint">${xpVisite()?"Aucun patient en attente : « 📷 Ajouter des fiches » dans la barre du bas (captures de la régulation) ou « ＋ Patient ».":"Aucun patient en attente : « 🔎 Choisir la fiche », « 🎙 Dicter » ou « 📷 Scanner » dans la barre du bas créent le patient, ou « ＋ Patient »."}</div>`}${tpNewHTML()}</section>`;}
-function xpPropHTML(){const noSug=xpVisite()&&!xpSuggestOn();const q=noSug?String(XP.q||""):xpMotif();const c=xpCandidates(q);const pi=xpProposed();
+/* 18/12/2026 — « + motif » : seconde fiche à réunir à la fiche ouverte (fiches déjà ouvertes exclues, recherche propre XP.aq) */
+function xpAddHTML(){const cp=currentPack();const q=String(XP.aq||"");let c={ok:[],other:[]};try{c=xpCandidates(q)||c;}catch(e){}const S=new Set(selIdx());const ok=(c.ok||[]).filter(i=>!S.has(i)),other=(c.other||[]).filter(i=>!S.has(i));
+  const btn=(i,cls)=>`<button type="button" class="xp-cand${cls||""}" data-xppick="${i}">${esc(PACKS[i].n)}</button>`;
+  return `<div class="xp-prop add"><div class="xp-lbl">Ajouter un motif à « ${esc(diagName(cp))} »</div><div class="xp-other"><input id="xp_q" value="${esc(q)}" placeholder="Motif, symptôme, organe" autocomplete="off"><div class="xp-cands">${ok.slice(0,15).map(i=>btn(i)).join("")||'<span class="hint">Aucune autre fiche pour ce motif et cet âge.</span>'}</div>${other.length?`<button type="button" class="lc" id="xp_others">${XP.others?"▾":"▸"} Autres âges (${other.length})</button>${XP.others?`<div class="xp-cands">${other.slice(0,15).map(i=>btn(i," alt")).join("")}</div>`:""}`:""}</div>
+   <div class="hint">Les lignes des deux fiches sont réunies, les doublons retirés ; ce qui est coché, décoché ou ajouté est conservé.</div><div class="xp-acts"><button type="button" class="btn s" id="xp_addcancel">Annuler</button></div></div>`;}
+function xpPropHTML(){if(XP.addMode&&currentPack())return xpAddHTML();const noSug=xpVisite()&&!xpSuggestOn();const q=noSug?String(XP.q||""):xpMotif();const c=xpCandidates(q);const pi=xpProposed();
   const lst0=c.freq||c.mcc?`<div class="xp-cands">${c.ok.slice(1,8).map(i=>`<button type="button" class="xp-cand" data-xppick="${i}">${esc(PACKS[i].n)}</button>`).join("")}</div>`:"";
   const lst=XP.list?`<div class="xp-other"><input id="xp_q" value="${esc(q)}" placeholder="Motif, symptôme, organe" autocomplete="off"><div class="xp-cands">${c.ok.slice(0,15).map(i=>`<button type="button" class="xp-cand" data-xppick="${i}">${esc(PACKS[i].n)}</button>`).join("")||'<span class="hint">Aucune fiche pour ce motif et cet âge.</span>'}</div>
     ${c.other.length?`<button type="button" class="lc" id="xp_others">${XP.others?"▾":"▸"} Autres âges (${c.other.length})</button>${XP.others?`<div class="xp-cands">${c.other.slice(0,15).map(i=>`<button type="button" class="xp-cand alt" data-xppick="${i}">${esc(PACKS[i].n)}</button>`).join("")}</div>`:""}`:""}</div>`:"";
@@ -19517,8 +19568,10 @@ function xpHTML(){if(!xpActive())return "";const p=currentPack();const s=xpStop(
   let dict="";if(favHas("x:dict")){XP.dict=true;dict=dictCardHTML(true).replace('<span class="pcard-ai">','<span class="pcard-ai">'+favStar("x:dict","Dictée"));}
   const favz=`<div class="xp-favs" id="xp_favs" hidden></div>`;
   if(!p)return `<section class="xp xp-s1">${xpHeadHTML()}${manual?xpManualHTML():""}${xpTelHTML(s)}<div id="xp_prop">${xpPropHTML()}</div>${aiSynthHTML(true)}${favz}${dict}${xpDocs()}${xpPlusHint()}</section>`;
-  const g=xpGravite(p);
-  return `<section class="xp xp-s2">${xpHeadHTML()}<div class="xp-fiche"><span class="xp-pn">${esc(p.n)}</span><button type="button" class="lc" id="xp_change">changer</button></div>${g?`<div class="xp-grav" title="${esc(g)}">⚠ ${esc(g)}</div>`:""}
+  if(XP.addMode)return `<section class="xp xp-s1 xp-addm">${xpHeadHTML()}<div id="xp_prop">${xpPropHTML()}</div></section>`; /* 18/12/2026 : « + motif » : choix d'une seconde fiche, la première reste ouverte */
+  const g=xpGravite(p);const ids=selIdx();
+  const fh=ids.length>1?`<span class="xp-pn multi">${ids.map((i,k)=>`<span class="xp-chip">${k?'<span class="xp-chipsep">+</span>':""}${esc(PACKS[i].n)}<button type="button" class="xp-chiprm" data-xprm="${i}" title="Retirer cette fiche : ses lignes seules disparaissent, le reste est gardé" aria-label="Retirer ${esc(PACKS[i].n)}">×</button></span>`).join("")}</span>`:`<span class="xp-pn">${esc(p.n)}</span>`;
+  return `<section class="xp xp-s2">${xpHeadHTML()}<div class="xp-fiche">${fh}<button type="button" class="lc" id="xp_addf" title="Ajouter un second motif : les lignes des deux fiches sont réunies, sans doublon">+ motif</button><button type="button" class="lc" id="xp_change">changer</button></div>${g?`<div class="xp-grav" title="${esc(g)}">⚠ ${esc(g)}</div>`:""}
    ${xpAlertsHTML(p)}${xpTelHTML(s)}${aiSynthHTML(true)}${xpFieldsHTML(p)}${xpDocsHTML(p)}${favz}${dict}${xpDocs()}
    <div class="xp-print"><button type="button" class="btn p big" id="xp_go">🖨 Imprimer et valider</button><div class="hint" id="xp_gost"></div></div>${xpPlusHint()}</section>`;}
 function xpPlusHint(){return "";}
@@ -19542,15 +19595,18 @@ function xpBind(){document.body.classList.toggle("xpmode",!!(xpActive()&&documen
   const ls=q("xp_list");if(ls)ls.onclick=()=>{XP.list=!XP.list;const b=q("xp_prop");if(b){b.innerHTML=xpPropHTML();xpBind();const i=q("xp_q");if(i&&XP.list)i.focus();}};
   document.querySelectorAll("[data-xppick]").forEach(b=>b.onclick=()=>xpConfirm(+b.dataset.xppick));
   const ot=q("xp_others");if(ot)ot.onclick=()=>{XP.others=!XP.others;const b=q("xp_prop");if(b){b.innerHTML=xpPropHTML();xpBind();}};
-  const xq=q("xp_q");if(xq)xq.oninput=()=>{if(xpVisite()&&!xpSuggestOn())XP.q=xq.value;else state.xpMotif=xq.value;state.xpPick=null;const b=q("xp_prop");const pos=xq.selectionStart;if(b){b.innerHTML=xpPropHTML();xpBind();const n=q("xp_q");if(n){n.focus();try{n.setSelectionRange(pos,pos);}catch(e){}}}};
+  const xq=q("xp_q");if(xq)xq.oninput=()=>{if(XP.addMode)XP.aq=xq.value;else if(xpVisite()&&!xpSuggestOn())XP.q=xq.value;else state.xpMotif=xq.value;state.xpPick=null;const b=q("xp_prop");const pos=xq.selectionStart;if(b){b.innerHTML=xpPropHTML();xpBind();const n=q("xp_q");if(n){n.focus();try{n.setSelectionRange(pos,pos);}catch(e){}}}};
   const mo=q("xp_motif");if(mo)mo.oninput=()=>{state.xpMotif=mo.value;state.xpPick=null;const b=q("xp_prop");if(b){b.innerHTML=xpPropHTML();xpBind();}};
   try{identBind("xi_","#xp_motif,#xp_q");}catch(e){console.warn("identité Express",e);}
   const xs=q("xi_sum");if(xs)xs.onclick=()=>{if(isPhone()){state.ui=state.ui||{};state.ui.identOpen=true;render();setTimeout(()=>{const n=q("xi_patient");if(n)n.focus();},0);}else{const f=q("f_patient");if(f){try{f.scrollIntoView({block:"center",behavior:"smooth"});}catch(e){}f.focus();}}};
-  const ch=q("xp_change");if(ch)ch.onclick=()=>{state.xpPick=null;XP.list=true;state.sel=null;render();};
+  const ch=q("xp_change");if(ch)ch.onclick=()=>{state.xpPick=null;XP.list=true;XP.addMode=false;state.sel=null;render();};
+  const af=q("xp_addf");if(af)af.onclick=()=>{XP.addMode=true;XP.aq="";XP.others=false;state.xpPick=null;render();setTimeout(()=>{const n=q("xp_q");if(n&&!isPhone())n.focus();},0);}; /* 18/12/2026 : seconde fiche réunie à la première */
+  const ac=q("xp_addcancel");if(ac)ac.onclick=()=>{XP.addMode=false;XP.aq="";render();};
+  document.querySelectorAll("[data-xprm]").forEach(b=>b.onclick=()=>{const i=+b.dataset.xprm;const n=PACKS[i]?PACKS[i].n:"";if(selRemove(i)){try{toast("Fiche retirée : "+n+" — le reste est gardé");}catch(e){}render();}});
   const pw=q("xp_poids");if(pw){pw.oninput=()=>{state.poids=pw.value;draftSaveSoon();};pw.onchange=()=>render();}
   const gr=q("xp_gross");if(gr)gr.onchange=()=>{state.grossesse=gr.checked;render();};
   const xc=q("xp_cons");if(xc)xc.onchange=()=>{state.off[xc.dataset.cons]=!xc.checked;render();}; /* 18/11/2026 : consignes au patient depuis l'Express */
-  document.querySelectorAll("#xp_cem,#xp_cas").forEach(ce=>{ce.onchange=()=>{const i=+ce.dataset.cem;let cur=selIdx().filter(x=>x!==i);if(ce.checked)cur.push(i);state.sel=cur.length===1?cur[0]:cur;render();};});
+  document.querySelectorAll("#xp_cem,#xp_cas").forEach(ce=>{ce.onchange=()=>{const i=+ce.dataset.cem;if(ce.checked)selAdd(i);else selRemove(i);render();};}); /* 18/12/2026 : selAdd / selRemove : les lignes décochées de la fiche restent décochées */
   const at=q("xp_at");if(at)at.onchange=()=>{state.at=state.at||atDefault();state.at.on=at.checked;render();};
   const aj=q("xp_atj");if(aj)aj.oninput=()=>{state.at.jours=aj.value.replace(/\D/g,"");draftSaveSoon();};
   const dc=q("xp_docs");if(dc)dc.onclick=()=>{XP.auto=false;printPack();};

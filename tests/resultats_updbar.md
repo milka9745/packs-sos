@@ -1,4 +1,4 @@
-# Bandeau « Nouvelle version » — iPhone 375 px (jour, nuit, grand texte) et SE paysage — 18/12/2026 13:44
+# Bandeau « Nouvelle version » — iPhone 375 px (jour, nuit, grand texte) et SE paysage — 18/12/2026 19:36
 
 - OK 375 × 812 · day · texte normal : bandeau en haut, hauteur ≤ 40 % de l'écran, rien ne déborde en largeur, jaune-orange
 - OK 375 × 812 · day · texte normal : « Mettre à jour maintenant » et « Plus tard » en tête du bandeau, entièrement dans l'écran et dans le bandeau, au-dessus de la liste

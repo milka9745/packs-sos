@@ -1,10 +1,10 @@
 {
-  "version": "42j",
+  "version": "42k",
   "date": "2026-12-18",
   "notes": [
-    "Tournée : l'ordre des visites part de votre position et donne l'enchaînement le plus court ; une nouvelle visite prend sa place toute seule ; appui long pour déplacer une visite, « ↺ Ordre automatique » pour revenir.",
-    "Antibiotiques : la première intention est cochée, les autres propositions restent visibles dessous, bascule automatique si allergie ou grossesse est cochée. Consignes au patient : à cocher pour les imprimer.",
-    "Navigation en un toucher (Waze, Plans ou Google Maps, au choix dans ⋯), arrivée enregistrée seule, « Annuler » 30 secondes ; audit de garde en fin de garde (carte Fin de garde et menu ⋯)."
+    "Plusieurs motifs pour un même patient : « + motif » sous le nom de la fiche réunit une seconde fiche ; les lignes des deux fiches sont réunies sans doublon, ce que vous avez coché, décoché ou ajouté est gardé ; × sur une fiche retire ses lignes seules.",
+    "Ordonnance : plusieurs lignes libres d'affilée (ceinture lombaire, canne…), chacune cochée ; Entrée garde votre texte tel quel, bouton « Ajouter tel quel » quand une proposition s'affiche.",
+    "Mode complet : cliquer une seconde fiche du catalogue la réunit à la première au lieu de tout remettre à zéro ; courrier et arrêt de travail portent les deux motifs."
   ],
-  "label": "42j · 18/12 10:49"
+  "label": "42k · 18/12 19:23"
 }

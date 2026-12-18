@@ -4,7 +4,7 @@
 
 49/49 OK — tous les tests passent
 
-Temps mesurés : {"scan page": 0.17, "OCR + analyse (2 pages)": 0.54, "OCR page (ms)": 468, "traitement page (ms)": 72, "import 3 images + PDF": 1.66}
+Temps mesurés : {"scan page": 0.15, "OCR + analyse (2 pages)": 0.5, "OCR page (ms)": 419, "traitement page (ms)": 70, "import 3 images + PDF": 1.76}
 
 - OK fixtures : 8 images et 1 PDF fictifs générés sur place (aucune donnée réelle)
 - OK IV.15 / IX.38 : « Scanner » et « Documents » à côté de la dictée, mêmes boutons au même endroit en consultation, en visite et sur une fiche

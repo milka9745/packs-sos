@@ -197,37 +197,37 @@
 
 ## Temps mesurés (ms)
 
-- iPhone jour : 1 → 2 Lancer la tournée : 25
+- iPhone jour : 1 → 2 Lancer la tournée : 20
 - iPhone jour : 2 → 3 Je suis arrivé : 13
-- iPhone jour : 3 → 4 fiche choisie : 67
-- iPhone jour : 4 → aperçu Imprimer : 75
-- iPhone jour : aperçu → 5 retour : 8
-- iPhone jour : 5 → visite suivante (un toucher) : 118
-- iPhone jour : → demande intégrée : 490
-- iPhone nuit : 1 → 2 Lancer la tournée : 19
+- iPhone jour : 3 → 4 fiche choisie : 73
+- iPhone jour : 4 → aperçu Imprimer : 66
+- iPhone jour : aperçu → 5 retour : 10
+- iPhone jour : 5 → visite suivante (un toucher) : 157
+- iPhone jour : → demande intégrée : 488
+- iPhone nuit : 1 → 2 Lancer la tournée : 18
 - iPhone nuit : 2 → 3 Je suis arrivé : 11
-- iPhone nuit : 3 → 4 fiche choisie : 63
+- iPhone nuit : 3 → 4 fiche choisie : 65
 - iPhone nuit : 4 → aperçu Imprimer : 66
 - iPhone nuit : aperçu → 5 retour : 7
-- iPhone nuit : 5 → visite suivante (un toucher) : 114
-- iPhone nuit : → demande intégrée : 479
-- iPhone grand texte : 1 → 2 Lancer la tournée : 20
-- iPhone grand texte : 2 → 3 Je suis arrivé : 11
+- iPhone nuit : 5 → visite suivante (un toucher) : 125
+- iPhone nuit : → demande intégrée : 387
+- iPhone grand texte : 1 → 2 Lancer la tournée : 19
+- iPhone grand texte : 2 → 3 Je suis arrivé : 10
 - iPhone grand texte : 3 → 4 fiche choisie : 65
-- iPhone grand texte : 4 → aperçu Imprimer : 67
+- iPhone grand texte : 4 → aperçu Imprimer : 71
 - iPhone grand texte : aperçu → 5 retour : 7
-- iPhone grand texte : 5 → visite suivante (un toucher) : 117
-- iPhone grand texte : → demande intégrée : 365
-- iPhone Express : 1 → 2 Lancer la tournée : 41
+- iPhone grand texte : 5 → visite suivante (un toucher) : 102
+- iPhone grand texte : → demande intégrée : 393
+- iPhone Express : 1 → 2 Lancer la tournée : 31
 - iPhone Express : 2 → 3 Je suis arrivé : 12
-- iPhone Express : 3 → 4 fiche choisie : 83
-- ordinateur : 1 → 2 Lancer la tournée : 17
+- iPhone Express : 3 → 4 fiche choisie : 77
+- ordinateur : 1 → 2 Lancer la tournée : 19
 - ordinateur : 2 → 3 Je suis arrivé : 11
-- ordinateur : 3 → 4 fiche choisie : 72
-- ordinateur : 4 → aperçu Imprimer : 75
+- ordinateur : 3 → 4 fiche choisie : 64
+- ordinateur : 4 → aperçu Imprimer : 79
 - ordinateur : aperçu → 5 retour : 10
-- ordinateur : 5 → visite suivante (un toucher) : 105
-- ordinateur : → demande intégrée : 387
+- ordinateur : 5 → visite suivante (un toucher) : 103
+- ordinateur : → demande intégrée : 376
 
 ## Boutons visibles par état
 
