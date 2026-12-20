@@ -51,7 +51,9 @@
 - OK — iphone bloc 5 : 22 packs chargés
 - OK — iphone fiches : chaque champ {f:…} a sa case de saisie
 - OK — iphone durée AT cervicalgie CNAM
-- OK — iphone goutte : colchicine cochée, prednisone en alternative, pas de doublon
+- OK — iphone goutte : colchicine de la crise cochée, décroissance écrite jour par jour, plus de « selon l'évolution », prednisone en alternative
+- OK — iphone goutte : dose réduite, COLCHIMAX, traitement de fond (allopurinol 100 mg coché, dose réduite et ADENURIC visibles) et prévention (½ par jour cochée, un jour sur deux visible)
+- OK — iphone goutte : ordonnance imprimée sans note du médecin, schéma jour par jour, traitement de fond et prévention présents
 - OK — iphone bloc 6 : 22 packs chargés
 - OK — iphone tous les packs : aucun produit retiré du marché prescrit
 - OK — iphone érysipèle 70 kg : amoxicilline 1 g 3 fois par jour, 7 jours
@@ -208,7 +210,9 @@
 - OK — pc bloc 5 : 22 packs chargés
 - OK — pc fiches : chaque champ {f:…} a sa case de saisie
 - OK — pc durée AT cervicalgie CNAM
-- OK — pc goutte : colchicine cochée, prednisone en alternative, pas de doublon
+- OK — pc goutte : colchicine de la crise cochée, décroissance écrite jour par jour, plus de « selon l'évolution », prednisone en alternative
+- OK — pc goutte : dose réduite, COLCHIMAX, traitement de fond (allopurinol 100 mg coché, dose réduite et ADENURIC visibles) et prévention (½ par jour cochée, un jour sur deux visible)
+- OK — pc goutte : ordonnance imprimée sans note du médecin, schéma jour par jour, traitement de fond et prévention présents
 - OK — pc bloc 6 : 22 packs chargés
 - OK — pc tous les packs : aucun produit retiré du marché prescrit
 - OK — pc érysipèle 70 kg : amoxicilline 1 g 3 fois par jour, 7 jours
@@ -307,4 +311,4 @@
 - OK — pc bronchiolite nuit : feuilles rendues
 - OK — pc aucune erreur JS
 
-306/306 tests OK
+310/310 tests OK

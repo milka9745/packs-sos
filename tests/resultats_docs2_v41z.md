@@ -1,6 +1,6 @@
 # Résultats — retours documents v41z (blocs, scanner, noms, résumé)
 
-2026-12-18
+2026-12-20
 
 25/25 OK
 

@@ -1,9 +1,9 @@
-# Corrections v41z — fiches et courriers (18/12/2026 19:25)
+# Corrections v41z — fiches et courriers (20/12/2026 11:04)
 
 37/37 tests.
 
-- desktop — documents de la fiche onychomycose (courrier compris) : 8 ms
-- 375 nuit — documents de la fiche onychomycose (courrier compris) : 8 ms
+- desktop — documents de la fiche onychomycose (courrier compris) : 7 ms
+- 375 nuit — documents de la fiche onychomycose (courrier compris) : 11 ms
 
 - OK source : FILLER_RE défini, DOC_FALLBACK (« sont à votre disposition sur simple demande ») retiré
 - OK source : « sur simple demande » n'apparaît plus que dans la règle et la consigne IA
@@ -19,7 +19,7 @@
 - OK desktop : catalogue : aucun gabarit de courrier, de consignes ou de certificat ne contient de formule de remplissage
 - OK desktop : règle : les formules creuses sont reconnues
 - OK desktop : règle : une phrase clinique ou de politesse n'est pas prise pour une formule creuse
-- OK desktop : 1241 lignes de courrier du catalogue sans observation (157 renvoyaient au compte rendu) : aucune formule creuse, aucun renvoi, motif conservé, parenthèses fermées
+- OK desktop : 1248 lignes de courrier du catalogue sans observation (157 renvoyaient au compte rendu) : aucune formule creuse, aucun renvoi, motif conservé, parenthèses fermées
 - OK desktop : onychomycose sans observation : le courrier garde le motif, sans « ongles » inventés ni formule creuse ni renvoi au compte rendu
 - OK desktop : écran avant impression : « courrier : ajoute le nombre d'ongles atteints, l'extension, l'atteinte matricielle »
 - OK desktop : l'alerte est « à documenter » (jamais bloquante) et visible aussi en Express
@@ -32,7 +32,7 @@
 - OK 375 nuit : catalogue : aucun gabarit de courrier, de consignes ou de certificat ne contient de formule de remplissage
 - OK 375 nuit : règle : les formules creuses sont reconnues
 - OK 375 nuit : règle : une phrase clinique ou de politesse n'est pas prise pour une formule creuse
-- OK 375 nuit : 1241 lignes de courrier du catalogue sans observation (157 renvoyaient au compte rendu) : aucune formule creuse, aucun renvoi, motif conservé, parenthèses fermées
+- OK 375 nuit : 1248 lignes de courrier du catalogue sans observation (157 renvoyaient au compte rendu) : aucune formule creuse, aucun renvoi, motif conservé, parenthèses fermées
 - OK 375 nuit : onychomycose sans observation : le courrier garde le motif, sans « ongles » inventés ni formule creuse ni renvoi au compte rendu
 - OK 375 nuit : écran avant impression : « courrier : ajoute le nombre d'ongles atteints, l'extension, l'atteinte matricielle »
 - OK 375 nuit : l'alerte est « à documenter » (jamais bloquante) et visible aussi en Express

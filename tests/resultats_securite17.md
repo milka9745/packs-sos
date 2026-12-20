@@ -1,9 +1,9 @@
 # Tests sécurité du 17/10/2026 (B1 à B4), toutes les fiches
 
-- OK — B3 courriers (133 fiches avec courrier et examens sur 401, réglage par défaut puis cases inversées) : « J'ai prescrit » cite tous les examens cochés
-- OK — B3 courriers (133 fiches avec courrier et examens sur 401, réglage par défaut puis cases inversées) : « J'ai prescrit » ne cite aucun examen non coché
-- OK — B3 courriers (133 fiches avec courrier et examens sur 401, réglage par défaut puis cases inversées) : phrases contrôlées
-- OK — B3 courriers (133 fiches avec courrier et examens sur 401, réglage par défaut puis cases inversées) : aucune erreur JS
+- OK — B3 courriers (134 fiches avec courrier et examens sur 401, réglage par défaut puis cases inversées) : « J'ai prescrit » cite tous les examens cochés
+- OK — B3 courriers (134 fiches avec courrier et examens sur 401, réglage par défaut puis cases inversées) : « J'ai prescrit » ne cite aucun examen non coché
+- OK — B3 courriers (134 fiches avec courrier et examens sur 401, réglage par défaut puis cases inversées) : phrases contrôlées
+- OK — B3 courriers (134 fiches avec courrier et examens sur 401, réglage par défaut puis cases inversées) : aucune erreur JS
 - OK — ordinateur : identité fictive avec cachet (en mémoire)
 - OK — ordinateur (401 fiches) : B2 aucune fiche bloquée à l'impression (alertes : maintien possible)
 - OK — ordinateur (401 fiches) : B2 aucune fenêtre système bloquante pendant l'impression

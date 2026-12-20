@@ -18,7 +18,7 @@
 - OK — iPhone : W attend depuis 4 h mais à 12 km : les 3 visites proches passent d'abord, W en dernier (l'attente pèse 0,3 min par minute au-delà du seuil, sans imposer 25 min de détour)
 - OK — iPhone : alerte « 1 patient attend depuis plus de 2 h » avec un bouton « ★ Priorité » et l'explication
 - OK — iPhone : ★ Priorité sur W depuis l'alerte : W passe devant tout, la suite au plus court
-- OK — iPhone : V à voir avant 19:48 (dans 12 min) : V en premier malgré 1,9 km de détour, pas de dépassement prévu
+- OK — iPhone : V à voir avant 11:27 (dans 12 min) : V en premier malgré 1,9 km de détour, pas de dépassement prévu
 - OK — iPhone : aucune erreur JS (iPhone)
 - OK — hors connexion : OSRM muet : même calcul à vol d'oiseau depuis ma position (D → B → C → A → E), signalé « estimation »
 - OK — hors connexion : réglages : case « Suivre ma position pendant la tournée » cochée par défaut, suivi actif

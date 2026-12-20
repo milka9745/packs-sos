@@ -1,6 +1,6 @@
 # Plusieurs fiches pour un même patient et lignes libres multiples (18/12/2026)
 
-Résultat : 39/39 tests OK — chromium, iPhone 375 × 812 (Express) et ordinateur 1280 × 900 (mode complet).
+Résultat : 40/40 tests OK — chromium, iPhone 375 × 812 (Express) et ordinateur 1280 × 900 (mode complet).
 
 - OK — iPhone Express : fiches de l'essai présentes : Diverticulite, Lombalgie aiguë
 - OK — iPhone Express : fiche seule : nom affiché, bouton « + motif », « changer », aucune chip ×
@@ -38,6 +38,7 @@ Résultat : 39/39 tests OK — chromium, iPhone 375 × 812 (Express) et ordinate
 - OK — ordinateur complet : clic sur « Lombalgie aiguë » : fiche réunie « Diverticulite + Lombalgie aiguë », bloc « Sélection (2) »
 - OK — ordinateur complet : après l'union : DOLIPRANE toujours décoché, 3 lignes libres toujours dans l'ordonnance, aucun doublon
 - OK — ordinateur complet : × sur Lombalgie dans le bloc Sélection : Diverticulite seule, DOLIPRANE décoché et lignes libres gardés
+- OK — ordinateur complet : Crise de goutte + Lombalgie aiguë : les 4 lignes de colchicine gardées (crise, dose réduite, prévention, prévention réduite), 2 cochées, DOLIPRANE et ACUPAN une seule fois, aucune note « en double »
 - OK — ordinateur complet : deux fiches à courrier (Asthme aigu — adulte + Piqûres d'insectes) : une feuille Courrier par fiche, un seul aide-mémoire réuni
 - OK — ordinateur complet : ordre des feuilles conservé (aide-mémoire en dernier, courriers côte à côte)
 - OK — ordinateur complet : aucune erreur de page
