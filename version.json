@@ -1,10 +1,10 @@
 {
-  "version": "42k",
-  "date": "2026-12-18",
+  "version": "42l",
+  "date": "2026-12-20",
   "notes": [
-    "Plusieurs motifs pour un même patient : « + motif » sous le nom de la fiche réunit une seconde fiche ; les lignes des deux fiches sont réunies sans doublon, ce que vous avez coché, décoché ou ajouté est gardé ; × sur une fiche retire ses lignes seules.",
-    "Ordonnance : plusieurs lignes libres d'affilée (ceinture lombaire, canne…), chacune cochée ; Entrée garde votre texte tel quel, bouton « Ajouter tel quel » quand une proposition s'affiche.",
-    "Mode complet : cliquer une seconde fiche du catalogue la réunit à la première au lieu de tout remettre à zéro ; courrier et arrêt de travail portent les deux motifs."
+    "Crise de goutte : la colchicine est prescrite avec une décroissance écrite jour par jour (jour 1, jours 2 et 3, jours 4 et 5, jours 6 et 7, puis arrêt), sans « selon l'évolution » ; une dose réduite (75 ans et plus, rein) et le Colchimax restent visibles au choix.",
+    "Même fiche : traitement de fond (allopurinol à commencer une fois la crise passée, variantes selon le rein, fébuxostat), colchicine de prévention pendant 6 mois, antalgiques, prise de sang et courrier au médecin traitant.",
+    "Une fiche peut garder deux schémas d'un même médicament (crise et prévention) sans les prendre pour un doublon ; ils sont aussi gardés quand plusieurs fiches sont réunies."
   ],
-  "label": "42k · 18/12 19:23"
+  "label": "42l · 20/12 11:02"
 }
