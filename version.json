@@ -1,10 +1,10 @@
 {
-  "version": "42l",
-  "date": "2026-12-20",
+  "version": "42m",
+  "date": "2026-12-21",
   "notes": [
-    "Crise de goutte : la colchicine est prescrite avec une décroissance écrite jour par jour (jour 1, jours 2 et 3, jours 4 et 5, jours 6 et 7, puis arrêt), sans « selon l'évolution » ; une dose réduite (75 ans et plus, rein) et le Colchimax restent visibles au choix.",
-    "Même fiche : traitement de fond (allopurinol à commencer une fois la crise passée, variantes selon le rein, fébuxostat), colchicine de prévention pendant 6 mois, antalgiques, prise de sang et courrier au médecin traitant.",
-    "Une fiche peut garder deux schémas d'un même médicament (crise et prévention) sans les prendre pour un doublon ; ils sont aussi gardés quand plusieurs fiches sont réunies."
+    "Crise de goutte : le Colchimax est coché en premier choix, avec la décroissance écrite jour par jour (jour 1, jours 2 et 3, jours 4 et 5, jours 6 et 7, puis arrêt) ; sa dose réduite (75 ans et plus, rein) reste visible.",
+    "La colchicine seule, au même schéma, est le deuxième choix : si la pharmacie n'a pas de Colchimax (tension d'approvisionnement signalée par l'ANSM), en cas d'allaitement, de glaucome ou de prostate.",
+    "Si la case allaitement est cochée, la fiche bascule d'elle-même du Colchimax vers la colchicine seule et l'indique à l'écran."
   ],
-  "label": "42l · 20/12 11:02"
+  "label": "42m · 21/12 20:42"
 }
