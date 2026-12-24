@@ -102,7 +102,7 @@ async def main():
             ok("nouvelle version : « v41z · main · JJ/MM HH:MM » affiché",re.match(r"^v"+re.escape(NEWV)+r" · main · \d\d/\d\d \d\d:\d\d$",av) is not None,av)
             await page.wait_for_timeout(1500)
             Bs=await page.evaluate(SNAP)
-            ok("profil (identité) identique : nom, Adeli, association, cachet, profil actif",Bs["on"] and A["ident"]==Bs["ident"] and A["ident"].get("nom")=="Docteur ESSAI Spécimen",(A["ident"],Bs["ident"],Bs["on"]))
+            ok("profil (identité) identique : nom, Adeli, association, cachet, profil actif (24/12/2026 : le champ RPPS, nouveau, reste vide pour un profil ancien)",Bs["on"] and A["ident"]=={k:v for k,v in Bs["ident"].items() if k in A["ident"]} and Bs["ident"].get("rpps","")=="" and A["ident"].get("nom")=="Docteur ESSAI Spécimen",(A["ident"],Bs["ident"],Bs["on"]))
             di=jd(A["identStore"],Bs["identStore"])
             ok("profil (stockage chiffré) identique, champ par champ",A["identStore"] and not di,di[:10])
             dj=jd(A["journal"],Bs["journal"])
