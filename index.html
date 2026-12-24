@@ -2249,7 +2249,8 @@ body.phone .jhead>span:empty{display:none}
 </script>
 <script>
 /* ============ DONNÉES ============ */
-const DOCTOR_KIT_DEFAULT = {nom:"Docteur Mickaël DEIE", adeli:"Adeli 45 1 05287 2",
+/* rpps : n° RPPS du prescripteur (11 chiffres), donnée publique de l'en-tête papier comme le nom et l'Adeli (24/12/2026) ; adopté à l'activation d'un profil qui porte ce nom et n'a pas encore de RPPS */
+const DOCTOR_KIT_DEFAULT = {rpps:"", nom:"Docteur Mickaël DEIE", adeli:"Adeli 45 1 05287 2",
  assoc:["Docteur Grégory BRAMI","Docteur Betty GALTIER","Docteur François CHAMPOMIER","Docteur Jean Baptiste DOIZY","Docteur Arslan BEKHECHI","Docteur Barbara PICART","Docteur Christelle NOUBOUG"]}; /* pré-remplissage du kit d'identité : données publiques de l'en-tête papier (v39) */
 const DOCTOR_DEMO = {nom:"Docteur SPÉCIMEN", adeli:"", rpps:"", assoc:[]};
 const DOCTOR = {nom:DOCTOR_DEMO.nom, adeli:"", rpps:"", assoc:[]}; /* rempli par le kit d'identité chiffré après activation (v39) */
@@ -20380,7 +20381,7 @@ const BK_SALT="packs-sos-sauvegarde-v39";
 async function bakKeyRaw(phrase){const km=await crypto.subtle.importKey("raw",new TextEncoder().encode(String(phrase).normalize("NFKC")),"PBKDF2",false,["deriveBits"]);return b64(new Uint8Array(await crypto.subtle.deriveBits({name:"PBKDF2",salt:new TextEncoder().encode(BK_SALT),iterations:KIT_ITER,hash:"SHA-256"},km,256)));}
 function identApply(id){
   if(id&&id.nom&&typeof id.stamp==="string"&&/^data:image\//.test(id.stamp)){
-    IDENT.on=true;IDENT.nom=String(id.nom);IDENT.adeli=String(id.adeli||"");IDENT.rpps=rppsNorm(id.rpps||"");IDENT.assoc=Array.isArray(id.assoc)?id.assoc.map(String):[];IDENT.stamp=id.stamp;IDENT.kitId=id.kitId||"";IDENT.created=+id.created||0;IDENT.since=+id.since||0;IDENT.bk=id.bk||"";
+    IDENT.on=true;IDENT.nom=String(id.nom);IDENT.adeli=String(id.adeli||"");IDENT.rpps=rppsNorm(id.rpps||"")||(String(id.nom)===DOCTOR_KIT_DEFAULT.nom?rppsNorm(DOCTOR_KIT_DEFAULT.rpps||""):"");IDENT.assoc=Array.isArray(id.assoc)?id.assoc.map(String):[];IDENT.stamp=id.stamp;IDENT.kitId=id.kitId||"";IDENT.created=+id.created||0;IDENT.since=+id.since||0;IDENT.bk=id.bk||"";
     DOCTOR.nom=IDENT.nom;DOCTOR.adeli=IDENT.adeli;DOCTOR.rpps=IDENT.rpps;DOCTOR.assoc=IDENT.assoc.slice();STAMP=IDENT.stamp;
   }else{
     IDENT.on=false;IDENT.nom="";IDENT.adeli="";IDENT.rpps="";IDENT.assoc=[];IDENT.stamp="";IDENT.kitId="";IDENT.created=0;IDENT.since=0;IDENT.bk="";
@@ -20509,7 +20510,8 @@ function pageHead(){
 function pageSign(){if(!IDENT.on)return `<div class="sig specimen">SPÉCIMEN — NON SIGNÉ</div>`;return (state.cachet&&STAMP)?`<img class="stamp" src="${STAMP}" alt="">`:`<div class="sig">${esc(DOCTOR.nom)}</div>`;}
 const SPEC_NAME_RE=new RegExp(DOCTOR_KIT_DEFAULT.nom.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"g");
 const SPEC_ADELI_RE=new RegExp(DOCTOR_KIT_DEFAULT.adeli.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"g");
-function specimenText(t){if(IDENT.on){return (IDENT.nom!==DOCTOR_KIT_DEFAULT.nom)?String(t).replace(SPEC_NAME_RE,IDENT.nom):t;}return String(t).replace(SPEC_NAME_RE,"Docteur SPÉCIMEN").replace(SPEC_ADELI_RE,"").replace(/IBAN [A-Z0-9 ]+ — BIC [A-Z0-9]+/g,"(coordonnées bancaires retirées du spécimen)");}
+const SPEC_RPPS_RE=new RegExp(("RPPS "+(DOCTOR_KIT_DEFAULT.rpps||"\u2205")).replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"g"); /* « RPPS ∅ » ne correspond à rien tant que le numéro n'est pas renseigné */
+function specimenText(t){if(IDENT.on){return (IDENT.nom!==DOCTOR_KIT_DEFAULT.nom)?String(t).replace(SPEC_NAME_RE,IDENT.nom):t;}return String(t).replace(SPEC_NAME_RE,"Docteur SPÉCIMEN").replace(SPEC_ADELI_RE,"").replace(SPEC_RPPS_RE,"").replace(/IBAN [A-Z0-9 ]+ — BIC [A-Z0-9]+/g,"(coordonnées bancaires retirées du spécimen)");}
 function specimenScrub(html){if(IDENT.on)return specimenText(html);return specimenText(html).replace(/<div class="page( [^"]*)?">/g,m=>m.replace('class="page','class="page specimen')).replace(/<div class="frame">/g,'<div class="frame"><div class="specwm" aria-hidden="true">SPÉCIMEN — NON SIGNÉ</div>');}
 function specBarHTML(){if(IDENT.on)return "";return `<div class="specbar"><b>SPÉCIMEN</b><span>profil non activé : feuilles sans signature, cachet, nom ni Adeli</span>${hasCrypto&&SEC.key?`<button type="button" class="btn p" id="spec_act">Activer</button>`:""}</div>`;}
 /* Réglages (Journal → Sécurité) */
