@@ -1991,8 +1991,16 @@ body.phone .tmap{height:300px}
 .mk.cur{background:#C8A75E;color:#1A1400;width:38px;height:38px;animation:mkpulse 1.6s ease-in-out infinite}
 .mk.done{background:#9AA0AD;color:#fff;opacity:.9}
 .mk.base{background:#fff;color:#1E2A5C;border-color:#1E2A5C;font-size:18px}
+/* 29/12/2026 : ma position réelle sur la carte : point bleu « Moi », halo animé, étiquette ; gris quand le relevé a plus de 2 min */
+.mk.me{width:24px;height:24px;background:#1E88E5;border:3px solid #fff;box-shadow:0 0 0 2px #1E88E5,0 2px 8px rgba(0,0,0,.4);position:relative;overflow:visible}
+.mk.me .mepulse{position:absolute;left:50%;top:50%;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;background:rgba(30,136,229,.45);animation:mepulse 2s ease-out infinite;pointer-events:none}
+.mk.me .melbl{position:absolute;top:26px;left:50%;transform:translateX(-50%);font:800 11px/1 var(--font),system-ui,sans-serif;color:#1E88E5;background:#fff;border-radius:6px;padding:2px 6px;box-shadow:0 1px 3px rgba(0,0,0,.35);white-space:nowrap;pointer-events:none}
+.mk.me.old{background:#9AA0AD;box-shadow:0 0 0 2px #9AA0AD,0 2px 8px rgba(0,0,0,.3)}.mk.me.old .mepulse{display:none}.mk.me.old .melbl{color:#5b6472}
+.tmap-leg .mk.me{width:14px;height:14px;border-width:2px;box-shadow:0 0 0 1.5px #1E88E5}.tmap-leg .mk.me .mepulse,.tmap-leg .mk.me .melbl{display:none}
+.tmap-me a{font-size:22px;line-height:28px;font-weight:800;color:#1E88E5}
+@keyframes mepulse{0%{transform:scale(1);opacity:.8}100%{transform:scale(3.2);opacity:0}}
 @keyframes mkpulse{0%,100%{box-shadow:0 0 0 0 rgba(200,167,94,.55)}50%{box-shadow:0 0 0 10px rgba(200,167,94,0)}}
-@media (prefers-reduced-motion:reduce){.mk.cur{animation:none}}
+@media (prefers-reduced-motion:reduce){.mk.cur,.mk.me .mepulse{animation:none}}
 .mpop{min-width:180px;font-size:13.5px;color:#1B1F2A}
 .mpop .mpa{color:#444;margin-top:2px}
 .mpop .mpb{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
@@ -19999,7 +20007,7 @@ function renderTour(){const m=$("#main");const ordered=tourOrdered().filter(s=>s
    <div class="gbar"><label>Arrivée <select id="tr_dest"><option value="" ${!TOUR.dest?"selected":""}>Aucune</option><option value="cabinet" ${TOUR.dest==="cabinet"?"selected":""}>Cabinet</option><option value="adresse" ${TOUR.dest==="adresse"?"selected":""}>Autre adresse (consultation suivante, domicile, point choisi)</option></select></label>${TOUR.dest==="adresse"?`<span class="aiset" style="position:relative;display:inline-block"><input id="tr_dest_addr" value="${esc(TOUR.destAddr||"")}" placeholder="Adresse d'arrivée" autocomplete="off" style="max-width:260px"><span class="sugg" id="tr_dest_sugg"></span></span>`:""}<label>Départ <select id="tr_orig"><option value="position" ${TOUR.origin==="position"?"selected":""}>Ma position (suivie pendant la tournée)</option><option value="cabinet" ${TOUR.origin==="cabinet"?"selected":""}>Cabinet (44 rue Chanzy)</option><option value="dernier" ${TOUR.origin==="dernier"?"selected":""}>Dernier arrêt fait</option></select></label><button type="button" class="btn p sm" id="tr_begin" title="Ordre optimal si besoin, puis première visite en cours">▶ Commencer la tournée</button>${n>=2?`<button type="button" class="btn s sm" id="tr_opt" title="Recalcule l'ordre depuis ma position (prioritaires ★ d'abord, puis le trajet total le plus court) ; en ordre manuel, vos prioritaires ★ restent en tête dans votre ordre puis la suite est calculée au plus court">⟳ Optimiser la tournée</button>`:""}<span class="hint tc-help" style="flex-basis:100%">${TOUR_BEGIN_HELP}</span><label class="btn s sm" for="tr_shots" title="Captures d'écran des fiches de régulation (MccMissionSG) : lecture sur l'appareil">📷 Fiches</label><input type="file" id="tr_shots" accept="image/*" multiple hidden><button type="button" class="btn s sm" data-fpaste title="Texte copié par le raccourci iOS « Fiches Packs » ou depuis Android">📋 Coller les fiches</button><span class="hint tr-auto">${esc([tourAutoMsg(),tourChgMsg()].filter(Boolean).join(" · "))}</span>${TOUR.manual?`<button type="button" class="btn s sm" id="tr_auto" title="Reprendre le recalcul automatique depuis ma position">↺ Ordre automatique</button>`:""}${full?`<button type="button" class="btn s sm nav" id="tr_full" data-navopen="${esc(full)}">Trajet complet (Google Maps${n>10?", 10 premiers":""})</button>`:""}<span class="hint" id="tr_st">${esc(TOUR.status||(TOUR.total&&n?`${n} arrêt${n>1?"s":""} · ${String(TOUR.total.km).replace(".",",")} km · ${TOUR.total.min} min · calculé à ${new Date(TOUR.computed).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})}`:""))}</span></div>
    ${unreadHTML()}${consultsHTML()}${tpBannerHTML()}${tpSettingsHTML()}
    <details class="opt"><summary><span class="ot">Coller le texte d'une fiche</span><span class="os">si la lecture des captures est indisponible</span></summary><div class="ob"><div class="hint">iPhone : raccourci « Fiches Packs » (partager les captures depuis Photos ; le texte est lu sur l'iPhone et copié), puis « 📋 Coller les fiches ». Android : ouvrir la capture, sélectionner le texte, Copier. Ou coller ici (fiches séparées par une ligne « ----- »).</div><textarea id="tr_paste" rows="4" placeholder="Texte de la fiche"></textarea><div class="lesbtn"><button type="button" class="btn s" id="tr_paste_ok">Ajouter à la tournée</button></div></div></details>
-   <div class="tmapwrap"><div id="tmap_slot"></div><div class="tmap-off" id="tmap_off" hidden>Fond de carte indisponible hors connexion — la liste reste utilisable.</div><div class="tmap-leg"><span><span class="mk cur">●</span>en cours</span><span><span class="mk cur">◉</span>sur place</span><span><span class="mk todo">1</span>à faire, dans l'ordre</span><span><span class="mk todo prio">!</span>prioritaire</span><span><span class="mk done">✓</span>fait</span><span><span class="mk base">⌂</span>cabinet</span><span><span class="mk" style="background:#1E88E5;color:#fff;border-color:#fff">●</span>ma position</span></div></div>
+   <div class="tmapwrap"><div id="tmap_slot"></div><div class="tmap-off" id="tmap_off" hidden>Fond de carte indisponible hors connexion — la liste reste utilisable.</div><div class="tmap-leg"><span><span class="mk cur">●</span>en cours</span><span><span class="mk cur">◉</span>sur place</span><span><span class="mk todo">1</span>à faire, dans l'ordre</span><span><span class="mk todo prio">!</span>prioritaire</span><span><span class="mk done">✓</span>fait</span><span><span class="mk base">⌂</span>cabinet</span><span><span class="mk me"></span>ma position, en direct</span></div></div>
    <div class="aiset" style="position:relative"><input id="tr_addr" placeholder="Adresse (ex. 12 rue de la Gare, Saint-Jean-de-Braye) — des propositions apparaissent en tapant" autocomplete="off"><div class="sugg" id="tr_sugg"></div><input id="tr_lbl" placeholder="Repère (code patient, Mme D.)" style="max-width:220px" autocomplete="off"><label class="hint" style="white-space:nowrap"><input type="checkbox" id="tr_prio"> prioritaire</label><button type="button" class="btn p" id="tr_add">Ajouter</button></div><div class="hint tp-impact" id="tr_impact"></div>
    ${n>=2?`<div class="hint tr-drag">L'ordre se recalcule seul depuis ta position (visite ajoutée, validée ou retirée, déplacement de plus de 500 m) : prioritaires ★ d'abord, puis le trajet total le plus court ; une nouvelle visite prend sa place dans l'enchaînement. Appui long sur une visite pour la déplacer (l'ordre devient manuel) ; « Optimiser la tournée » garde alors vos prioritaires ★ en tête et calcule la suite au plus court.</div>`:""}<div class="jlist">${curRow}${rows||'<div class="hint">Aucun arrêt. Ajoute les adresses au fil de la régulation ; l\'ordre est recalculé à chaque ajout.</div>'}</div>
    ${done.length?`<details class="opt"><summary><span class="ot">Arrêts faits (${done.length})</span></summary><div class="ob">${done.map(s=>`<div class="hint pat-off">✓ ${esc(stopName(s))} — ${esc(s.label||s.addr)}${s.km!=null?" · "+String(s.km).replace(".",",")+" km":""}</div>`).join("")}</div></details>`:""}
@@ -20749,7 +20757,7 @@ function renderValid(){
 
 /* ===================== v39 — CARTE DE LA TOURNÉE (Leaflet embarqué, fonds OpenStreetMap, tracé OSRM) =====================
    Seules des coordonnées partent (tuiles : x/y/zoom ; tracé : latitude/longitude) — jamais le nom, le repère ni le motif. */
-const MAP={el:null,m:null,layer:null,route:null,marks:[],routeKey:"",offline:false,tileFails:0};
+const MAP={el:null,m:null,layer:null,route:null,marks:[],routeKey:"",offline:false,tileFails:0,me:null,meAcc:null,meOld:false,meRouteKey:"",ctl:null,pts:[],userTs:0,fitting:false};
 const MAP_HOME=[47.9029,1.9093];
 function mapIcon(kind,txt){return L.divIcon({className:"mkwrap",html:`<div class="mk ${kind}">${txt}</div>`,iconSize:[34,34],iconAnchor:[17,17],popupAnchor:[0,-18]});}
 function mapPopup(s,status){
@@ -20767,6 +20775,8 @@ function mapEnsure(){
     MAP.layer.on("tileerror",()=>{MAP.tileFails++;if(MAP.tileFails>=2||navigator.onLine===false)mapOffline(true);});
     MAP.layer.on("tileload",()=>{MAP.tileFails=0;mapOffline(false);});
     MAP.m.setView(MAP_HOME,12);
+    MAP.m.on("dragstart",()=>{MAP.userTs=Date.now();});MAP.m.on("zoomstart",()=>{if(!MAP.fitting)MAP.userTs=Date.now();}); /* 29/12/2026 : un cadrage fait à la main n'est pas défait pendant 60 s */
+    try{const Me=L.Control.extend({onAdd(){const d=L.DomUtil.create("div","leaflet-bar tmap-me");d.innerHTML='<a href="#" role="button" title="Me cadrer avec toutes les visites" aria-label="Me cadrer avec toutes les visites">⌖</a>';L.DomEvent.disableClickPropagation(d);L.DomEvent.on(d.firstChild,"click",ev=>{L.DomEvent.preventDefault(ev);mapMeFocus();});return d;}});MAP.ctl=new Me({position:"topleft"});MAP.ctl.addTo(MAP.m);}catch(e){}
   }
   return MAP.m;
 }
@@ -20775,17 +20785,36 @@ function mapRender(){
   MAP.marks.forEach(x=>{try{x.remove();}catch(e){}});MAP.marks=[];
   const pts=[];const base=TOUR.base;
   if(base&&base.lat){MAP.marks.push(L.marker([base.lat,base.lon],{icon:mapIcon("base","⌂"),zIndexOffset:-100}).addTo(m).bindPopup(mapPopup({lbl:"Cabinet",label:TOUR_BASE_ADDR,lat:base.lat,lon:base.lon,id:"base"},"base")));pts.push([base.lat,base.lon]);}
-  try{const mp=tpPosFresh(TP_POS_OLD);if(mp){MAP.marks.push(L.circleMarker([mp.lat,mp.lon],{radius:8,color:"#fff",weight:2,fillColor:"#1E88E5",fillOpacity:1}).addTo(m).bindPopup("Ma position ("+fmtH(mp.ts)+")"));pts.push([mp.lat,mp.lon]);}}catch(e){} /* 10/12/2026 */
+  /* 29/12/2026 : ma position = marqueur « Moi » suivi en direct (mapMe), hors de MAP.marks ; comptée dans le cadrage par mapFit */
   TOUR.stops.filter(s=>s.done&&s.lat).forEach(s=>{MAP.marks.push(L.marker([s.lat,s.lon],{icon:mapIcon("done","✓"),zIndexOffset:-50}).addTo(m).bindPopup(mapPopup(s,"done")));pts.push([s.lat,s.lon]);});
   const cur=TOUR.current?tourStop(TOUR.current):null;
   if(cur&&cur.lat&&!cur.done){MAP.marks.push(L.marker([cur.lat,cur.lon],{icon:mapIcon("cur",cur.tArr?"◉":"●"),zIndexOffset:500}).addTo(m).bindPopup(mapPopup(cur,"cur")));pts.push([cur.lat,cur.lon]);}
   const ordered=tourOrdered().filter(s=>s.id!==TOUR.current);
   ordered.forEach((s,i)=>{if(!s.lat)return;const n=TOUR.order.includes(s.id)?String(i+1):"·";MAP.marks.push(L.marker([s.lat,s.lon],{icon:mapIcon("todo"+(s.prio?" prio":""),n),zIndexOffset:100}).addTo(m).bindPopup(mapPopup(s,"todo")));pts.push([s.lat,s.lon]);});
-  try{if(pts.length>1)m.fitBounds(pts,{padding:[30,30],maxZoom:15});else if(pts.length===1)m.setView(pts[0],14);}catch(e){}
-  setTimeout(()=>{try{m.invalidateSize();if(pts.length>1)m.fitBounds(pts,{padding:[30,30],maxZoom:15});}catch(e){}},60);
+  MAP.pts=pts;MAP.userTs=0;mapMe(false);mapFit();
+  setTimeout(()=>{try{m.invalidateSize();}catch(e){}mapFit();},60);
+  if(!tpPosFresh(TP_POS_OLD)&&tpPosWanted())tpPosRead(6000).then(p=>{if(p)mapMe(true);}).catch(()=>{}); /* 29/12/2026 : position réelle lue dès l'ouverture de la carte */
+  tpPosWatch(); /* carte affichée : suivi en haute précision */
   mapRoute(cur&&cur.lat&&!cur.done?cur:(tpPosRound()||(base&&base.lat?base:null)),ordered.filter(s=>s.lat)); /* 10/12/2026 : depuis ma position (arrondie à 200 m : pas de nouvel itinéraire à chaque relevé) */
+  {const rk=tpPosRound();MAP.meRouteKey=rk?rk.lat+","+rk.lon:"";}
   mapOffline(navigator.onLine===false);
 }
+/* 29/12/2026 : ma position réelle, clairement visible et suivie en direct (demande du médecin) : point bleu « Moi » avec halo et cercle de précision, déplacé à chaque relevé
+   sans redessiner la carte ; cadrage = toutes les visites (et le cabinet) + moi, refait quand je sors du cadre sauf si j'ai bougé la carte à la main depuis moins de 60 s ;
+   bouton ⌖ pour me recadrer ; gris « dernière position connue » au-delà de 2 min, retiré au-delà de 20 min. Position calculée sur l'appareil, jamais enregistrée ni envoyée. */
+function mapMeIcon(old){return L.divIcon({className:"mkwrap",html:`<div class="mk me${old?" old":""}"><span class="mepulse"></span><span class="melbl">${old?"Moi (ancienne)":"Moi"}</span></div>`,iconSize:[24,24],iconAnchor:[12,12],popupAnchor:[0,-14]});}
+function mapMe(fit){try{const m=MAP.m;if(!m||!MAP.el||!MAP.el.isConnected)return;const p=tpPosFresh(TP_POS_OLD);
+  if(!p){if(MAP.me){MAP.me.remove();MAP.me=null;}if(MAP.meAcc){MAP.meAcc.remove();MAP.meAcc=null;}return;}
+  const ll=[p.lat,p.lon],old=Date.now()-p.ts>TP_POS_FRESH;
+  if(!MAP.me){MAP.me=L.marker(ll,{icon:mapMeIcon(old),zIndexOffset:1000,keyboard:false}).addTo(m);MAP.meOld=old;}else{MAP.me.setLatLng(ll);if(MAP.meOld!==old){MAP.me.setIcon(mapMeIcon(old));MAP.meOld=old;}}
+  MAP.me.bindPopup((old?"Dernière position connue (":"Ma position (")+fmtH(p.ts)+(p.acc?", à "+Math.round(p.acc)+" m près":"")+")");
+  if(p.acc&&p.acc<=1500){if(!MAP.meAcc)MAP.meAcc=L.circle(ll,{radius:p.acc,color:"#1E88E5",weight:1,opacity:.45,fillColor:"#1E88E5",fillOpacity:.08,interactive:false}).addTo(m);else{MAP.meAcc.setLatLng(ll);MAP.meAcc.setRadius(p.acc);}}else if(MAP.meAcc){MAP.meAcc.remove();MAP.meAcc=null;}
+  if(fit||(!m.getBounds().pad(-0.08).contains(ll)&&Date.now()-(MAP.userTs||0)>60000))mapFit();
+  if(!old){const rk=tpPosRound(),k=rk?rk.lat+","+rk.lon:"";if(k&&k!==MAP.meRouteKey){MAP.meRouteKey=k;const cur=TOUR.current?tourStop(TOUR.current):null;if(!(cur&&cur.lat&&!cur.done))mapRoute(rk,tourOrdered().filter(s=>s.id!==TOUR.current&&s.lat));}} /* l'itinéraire repart de ma position réelle (au plus un tracé par 200 m) */
+}catch(e){}}
+function mapFit(){try{const m=MAP.m;if(!m)return;const pts=(MAP.pts||[]).slice();const p=tpPosFresh(TP_POS_OLD);if(p)pts.push([p.lat,p.lon]);if(!pts.length)return;
+  MAP.fitting=true;if(pts.length>1)m.fitBounds(pts,{padding:[30,30],maxZoom:15});else m.setView(pts[0],14);setTimeout(()=>{MAP.fitting=false;},900);}catch(e){}}
+function mapMeFocus(){try{MAP.userTs=0;if(tpPosFresh(TP_POS_FRESH)){mapMe(true);return;}toast("Lecture de la position…");tpPosRead(8000).then(p=>{if(p)mapMe(true);else{mapFit();toast("Position indisponible : vérifie l'autorisation de localisation.");}});}catch(e){}}
 async function mapRoute(start,stops){
   const m=MAP.m;if(!m)return;
   const seq=(start?[start]:[]).concat(stops);
@@ -21121,20 +21150,20 @@ function tpArrive(){const s=TOUR.current?tourStop(TOUR.current):null;if(!s)retur
 /* option : à moins de 100 m de l'adresse, proposer « Tu es arrivé ? » (position calculée sur l'appareil, jamais envoyée, jamais de validation seule) */
 /* 10/12/2026 : position suivie pendant la tournée (réglage « posSuivi », activé par défaut) : précision basse, calcul sur l'appareil, jamais enregistrée ;
    l'ordre est recalculé sans question quand je me suis déplacé de plus de 500 m depuis le point de départ du dernier calcul (au plus toutes les 90 s), sans patient en cours, hors ordre manuel. */
-let TP_PWATCH=null;const TP_MOVE_KM=0.5,TP_MOVE_MS=90000;
+let TP_PWATCH=null,TP_PWATCH_HI=false;const TP_MOVE_KM=0.5,TP_MOVE_MS=90000;
 function tpPosSet(p){try{TOUR.pos={lat:p.coords.latitude,lon:p.coords.longitude,acc:p.coords.accuracy||null,ts:Date.now()};}catch(e){}}
 function tpPosRound(){const p=tpPosFresh(TP_POS_OLD);return p?{lat:Math.round(p.lat*500)/500,lon:Math.round(p.lon*500)/500}:null;}
 function tpPosWanted(){try{const c=tpCfg();return c.posSuivi!==false&&!(TOUR.origin==="cabinet"&&TOUR.originSet)&&("geolocation" in navigator)&&document.visibilityState==="visible"&&(tourRemaining().length>0||!!TOUR.current);}catch(e){return false;}}
 function tpPosStop(){if(TP_PWATCH!=null){try{navigator.geolocation.clearWatch(TP_PWATCH);}catch(e){}TP_PWATCH=null;}}
-function tpPosWatch(){if(!tpPosWanted()){tpPosStop();return;}if(TP_PWATCH!=null)return;
-  try{TP_PWATCH=navigator.geolocation.watchPosition(p=>{tpPosSet(p);tpPosMoved();},()=>{},{enableHighAccuracy:false,maximumAge:30000,timeout:60000});}catch(e){TP_PWATCH=null;}}
+function tpPosWatch(){if(!tpPosWanted()){tpPosStop();return;}const hi=!!document.getElementById("tmap_slot");if(TP_PWATCH!=null&&TP_PWATCH_HI===hi)return;tpPosStop();TP_PWATCH_HI=hi; /* 29/12/2026 : haute précision tant que la carte est affichée */
+  try{TP_PWATCH=navigator.geolocation.watchPosition(p=>{tpPosSet(p);mapMe(false);if(TP_PWATCH_HI&&!document.getElementById("tmap_slot"))tpPosWatch();tpPosMoved();},()=>{},hi?{enableHighAccuracy:true,maximumAge:10000,timeout:60000}:{enableHighAccuracy:false,maximumAge:30000,timeout:60000});}catch(e){TP_PWATCH=null;}}
 function tpPosMoved(){try{if(TOUR.manual||TOUR.busy||TOUR.current||navigator.onLine===false)return;if(tourRemaining().filter(s=>s.lat).length<2)return;const p=TOUR.pos,o=TOUR.optPos;if(!p)return;
   if(o&&tpHav(p,o)<TP_MOVE_KM)return;if(Date.now()-(TOUR.computed||0)<TP_MOVE_MS)return;TOUR.posOnce=true;tourOptimize().catch(()=>{});}catch(e){}}
 document.addEventListener("visibilitychange",()=>{try{tpPosWatch();}catch(e){}});setTimeout(()=>{try{tpPosWatch();}catch(e){}},3000);
 let TP_WATCH=null;
 function tpGeoStop(){if(TP_WATCH!=null){try{navigator.geolocation.clearWatch(TP_WATCH);}catch(e){}TP_WATCH=null;}}
 function tpGeoWatch(){const c=tpCfg();const s=TOUR.current?tourStop(TOUR.current):null;if(!c.geo||!s||s.tArr||!s.lat||!("geolocation" in navigator)){tpGeoStop();return;}if(TP_WATCH!=null)return;
-  try{TP_WATCH=navigator.geolocation.watchPosition(p=>{tpPosSet(p);const cur=TOUR.current?tourStop(TOUR.current):null;if(!cur||cur.tArr){tpGeoStop();return;}const d=tpHav({lat:p.coords.latitude,lon:p.coords.longitude},cur)*1000;if(d<100&&xpOn()){xpArriveQuiet();render();toast("Arrivée enregistrée à "+fmtH(Date.now()));return;}if(d<100&&TOUR.near!==cur.id){TOUR.near=cur.id;render();}},()=>{},{enableHighAccuracy:true,maximumAge:15000,timeout:20000});}catch(e){}}
+  try{TP_WATCH=navigator.geolocation.watchPosition(p=>{tpPosSet(p);mapMe(false);const cur=TOUR.current?tourStop(TOUR.current):null;if(!cur||cur.tArr){tpGeoStop();return;}const d=tpHav({lat:p.coords.latitude,lon:p.coords.longitude},cur)*1000;if(d<100&&xpOn()){xpArriveQuiet();render();toast("Arrivée enregistrée à "+fmtH(Date.now()));return;}if(d<100&&TOUR.near!==cur.id){TOUR.near=cur.id;render();}},()=>{},{enableHighAccuracy:true,maximumAge:15000,timeout:20000});}catch(e){}}
 /* point 10 : appel adapté à la conduite — appel masqué à l'arrêt, mémo fixe, heure d'appel et heure annoncée au journal, jamais de SMS */
 function tpIsIOS(){return /iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);}
 function tpAnnonce(s){const p=tpPlan();const t=p.eta[s.id]||(s.id===TOUR.current?Date.now()+20*60000:null);if(!t)return "";const d=new Date(t+5*60000);d.setMinutes(Math.ceil(d.getMinutes()/5)*5,0,0);return fmtH(d.getTime());}

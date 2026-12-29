@@ -104,8 +104,8 @@ async def iphone(b):
     await page.evaluate("()=>{state.view='tour';render();}"); await page.wait_for_timeout(900)
     msg=await page.locator(".tr-auto").inner_text(); sel=await page.evaluate("[document.querySelector('#tr_orig').value,document.querySelector('#tr_orig option').value]")
     ok(L+"écran Tournée : « Ordre automatique · depuis ma position », pas de bouton Ordre automatique, Départ = « Ma position » en premier",("depuis ma position" in msg) and await page.locator("#tr_auto").count()==0 and sel==["position","position"],(msg,sel))
-    leg=await page.evaluate("()=>{const l=document.querySelector('.tmap-leg');return l?l.textContent:'';}"); mk=await page.evaluate("()=>{try{return MAP.marks.filter(x=>x instanceof L.CircleMarker).length;}catch(e){return -1;}}")
-    ok(L+"carte : point « ma position » et légende",("ma position" in leg) and mk==1,(leg,mk))
+    leg=await page.evaluate("()=>{const l=document.querySelector('.tmap-leg');return l?l.textContent:'';}"); mk=await page.evaluate("()=>{try{return (MAP.me&&MAP.el&&MAP.el.contains(MAP.me.getElement()))?1:0;}catch(e){return -1;}}")
+    ok(L+"carte : point « Moi » (ma position réelle, 29/12/2026) et légende",("ma position" in leg) and mk==1,(leg,mk))
     hint=await page.locator(".hint.tr-drag").inner_text()
     ok(L+"aide sous la liste : recalcul depuis ta position, nouvelle visite intégrée, appui long",("depuis ta position" in hint) and ("Appui long" in hint) and ("enchaînement" in hint),hint)
     ok(L+"suivi de position actif (watchPosition) tant qu'il reste des visites",await page.evaluate("TP_PWATCH!=null"))
@@ -119,6 +119,14 @@ async def iphone(b):
     await page.evaluate("TOUR.computed=Date.now()-120000;"); t_auto=await page.evaluate("TOUR.autoTs")
     await ctx.set_geolocation({"latitude":POS2["latitude"]+0.002,"longitude":POS2["longitude"]}); await page.wait_for_timeout(1500)
     ok(L+"déplacement de 220 m : aucun recalcul",await page.evaluate("TOUR.autoTs")==t_auto)
+    # 29/12/2026 — le point « Moi » suit la position réelle sans redessiner la carte, reste cadré avec les visites ; bouton ⌖ ; cercle de précision
+    me=await page.evaluate("()=>{const l=MAP.me&&MAP.me.getLatLng();const b=MAP.m.getBounds();return {me:l?[l.lat,l.lng]:null,inside:!!(l&&b.contains(l)),ctl:!!document.querySelector('.tmap-me a'),leg:(document.querySelector('.tmap-leg')||{}).textContent||'',old:!!(MAP.me&&MAP.me.getElement().querySelector('.mk.me.old')),marks:MAP.marks.filter(x=>x instanceof L.CircleMarker).length,hi:TP_PWATCH_HI};}")
+    ok(L+"carte : le point « Moi » suit ma position réelle sans redessiner la carte (220 m plus loin), reste dans le cadre, bouton ⌖ « me cadrer », légende « ma position », suivi en haute précision",me["me"] is not None and abs(me["me"][0]-(POS2["latitude"]+0.002))<1e-4 and abs(me["me"][1]-POS2["longitude"])<1e-4 and me["inside"] and me["ctl"] and ("ma position" in me["leg"]) and not me["old"] and me["marks"]==0 and me["hi"] is True,me)
+    await ctx.set_geolocation({"latitude":POS2["latitude"]+0.002,"longitude":POS2["longitude"],"accuracy":40}); await page.wait_for_timeout(1200)
+    acc=await page.evaluate("()=>MAP.meAcc?Math.round(MAP.meAcc.getRadius()):null")
+    ok(L+"carte : cercle de précision (40 m) autour de « Moi »",acc==40,acc)
+    rt=await page.evaluate("()=>{const r=MAP.route&&MAP.route.getLatLngs();const a=r&&r.length?r[0]:null;const l=MAP.me&&MAP.me.getLatLng();return a&&l?Math.round(tpHav({lat:a.lat,lon:a.lng},{lat:l.lat,lon:l.lng})*1000):null;}")
+    ok(L+"carte : l'itinéraire en pointillé repart de ma position réelle (à moins de 300 m, arrondi à 200 m)",rt is not None and rt<300,rt)
     # ---- 3. nouvelle visite pendant la tournée (patient en cours) : tout l'enchaînement recalculé, F à sa place
     first=order[0]; fid=[i for (l,i) in ids if l==first][0]
     await page.evaluate(f"tourUse('{fid}')"); await page.wait_for_timeout(300); n0=OSRM["n"]
