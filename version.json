@@ -1,10 +1,10 @@
 {
-  "version": "42m",
-  "date": "2026-12-21",
+  "version": "42n",
+  "date": "2026-12-29",
   "notes": [
-    "Crise de goutte : le Colchimax est coché en premier choix, avec la décroissance écrite jour par jour (jour 1, jours 2 et 3, jours 4 et 5, jours 6 et 7, puis arrêt) ; sa dose réduite (75 ans et plus, rein) reste visible.",
-    "La colchicine seule, au même schéma, est le deuxième choix : si la pharmacie n'a pas de Colchimax (tension d'approvisionnement signalée par l'ANSM), en cas d'allaitement, de glaucome ou de prostate.",
-    "Si la case allaitement est cochée, la fiche bascule d'elle-même du Colchimax vers la colchicine seule et l'indique à l'écran."
+    "Carte de la tournée : votre position réelle est un point bleu « Moi » (halo, cercle de précision), suivi en direct et cadré avec toutes les visites ; au-delà de 2 min sans relevé il devient gris, puis disparaît après 20 min.",
+    "Bouton ⌖ en haut à gauche de la carte : vous recadrer avec toutes les visites ; l'itinéraire en pointillé repart de là où vous êtes. Avec un départ « Cabinet » choisi explicitement, la position n'est jamais lue : pas de point « Moi ».",
+    "Profil : le n° RPPS s'imprime à côté de l'Adeli sur chaque feuille dès qu'il est saisi dans Journal → Sécurité → « Modifier nom, Adeli, RPPS, associés » (profil rechiffré, image de signature gardée, nouveau profil.json à déposer)."
   ],
-  "label": "42m · 21/12 20:42"
+  "label": "42n · 29/12 10:44"
 }
