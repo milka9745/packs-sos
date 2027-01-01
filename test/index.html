@@ -2224,7 +2224,7 @@ body{padding-top:calc(var(--updh,0px) + var(--testh))!important}
 #updbar{top:var(--testh)!important}.printbar.top:not(.phone){top:var(--testh)!important}
 #main:has(>.drive){max-height:calc(100vh / var(--appz,1) - var(--testh))!important;max-height:calc(100dvh / var(--appz,1) - var(--testh))!important}
 @media print{#testbadge{display:none!important}body{padding-top:0!important}@page{margin:0}}</style></head>
-<body><div id="testbadge" aria-hidden="true">TEST · 42o.1 · 01/01 11:08</div><div id="webnoprint">Packs SOS : cette page ne s'imprime pas. Revenez dans Packs SOS et touchez « 🖨 Imprimer » (barre du bas) : les documents préparés s'impriment, une page A4 par feuille, sans adresse ni date du navigateur.</div>
+<body><div id="testbadge" aria-hidden="true">TEST · 42o.2 · 01/01 13:28</div><div id="webnoprint">Packs SOS : cette page ne s'imprime pas. Revenez dans Packs SOS et touchez « 🖨 Imprimer » (barre du bas) : les documents préparés s'impriment, une page A4 par feuille, sans adresse ni date du navigateur.</div>
 <div class="app">
 <aside>
   <div class="brand"><span>Packs SOS<small id="brand_sub">SOS Médecins Orléans — hors ligne</small></span></div>
@@ -7831,7 +7831,7 @@ const TARIFS_DEF={G:30,VG:30,CRN:42.5,CRM:51.5,CRD:26.5,VRN:46,VRM:59.5,VRD:30,M
 const EXO_CODES=["CRN","CRM","CRD","VRN","VRM","VRD"];
 const TLBL={G:"Consultation",VG:"Visite à domicile (généraliste)",CRN:"Nuit 20h-0h / 6h-8h (régulée)",CRM:"Milieu de nuit 0h-6h (régulée)",CRD:"Dimanche, férié ou pont, samedi après-midi (régulée)",VRN:"Visite nuit (régulée)",VRM:"Visite milieu de nuit (régulée)",VRD:"Visite dimanche / férié ou pont (régulée)",MU:"Majoration d'urgence visite régulée en journée (hors horaires PDS)",MD:"Majoration de déplacement (rare, à cocher)",MEG:"Enfant de moins de 6 ans",MOP:"Patient de 80 ans et plus",DEQP003:"ECG",YYYY490:"Supplément ECG réalisé au domicile (visite seulement)",IK:"Indemnité kilométrique (par km)",PROV:"Provision charges et impôts (% des honoraires, indicatif)"};
 function lsGet(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}}
-function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}try{if(window.__syncReady&&SYNC_LS[k]&&syncMarkStore(SYNC_LS[k],v))syncSoon();}catch(e){}} /* 01/01/2027 : gardes, astreintes, rapprochements, planning manuel et tarifs suivis par la synchronisation */
 /* Correctif 10 (15/10/2026) : option « 2 documents par feuille A4 » — certificats, courriers, consignes ; jamais les ordonnances */
 let PRINT2UP=lsGet("sos_2up",false);
 const PRINT2UP_OK=["Certificat médical","Courrier","Consignes"];
@@ -8040,61 +8040,180 @@ function cotCompute(e){
   const total=lines.reduce((a,l)=>a+l.v,0); const exo=lines.filter(l=>EXO_CODES.includes(l.c)).reduce((a,l)=>a+l.v,0);
   return {codes:lines,total:Math.round(total*100)/100,exo:Math.round(exo*100)/100};
 }
-function journalSave(){secSet("sos_journal",JOURNAL);try{syncSoon();}catch(e){}}
-/* ===== Synchronisation du journal entre appareils via un Google Sheet (Apps Script) — sans nom de patient ===== */
-const SYNC={url:"",secret:"",device:"",pass:"",k:null,last:0,busy:false,status:""};
-async function syncLoad(){try{const c=await secGet("sos_sync",null);if(c){Object.assign(SYNC,{url:c.url||"",secret:c.secret||"",device:c.device||"",pass:c.pass||"",k:null,last:c.last||0});}}catch(e){}}
-function syncSave(){secSet("sos_sync",{url:SYNC.url,secret:SYNC.secret,device:SYNC.device,pass:SYNC.pass,last:SYNC.last});}
+function journalSave(){secSet("sos_journal",JOURNAL);try{syncMarkJournal();syncSoon();}catch(e){}}
+/* ===== 01/01/2027 — Synchronisation complète entre appareils (journal, gardes, astreintes, rapprochements, tarifs) par le Google Sheet du médecin (Apps Script),
+   chiffrée de bout en bout. Chaque élément part chiffré (AES-256-GCM, clé dérivée de la phrase maître du profil : IDENT.bk, la même sur tous ses appareils) ;
+   le tableau ne contient que des identifiants, des horodatages, le nom de l'appareil et des blocs illisibles — ni nom, ni motif, ni cotation en clair.
+   Fusion élément par élément : la dernière modification gagne (mt, horloge de l'appareil) ; les suppressions sont propagées (tombes).
+   Remplace la synchronisation v36 (lignes sans nom, ajouts seulement, noms chiffrés par une phrase à part). */
+const SYNC_V=2,SYNC_CHUNK=120,SYNC_PAGE=300;
+const SYNC={url:"",secret:"",device:"",devId:"",last:0,since:0,inited:false,shadow:{},mts:{},tomb:{},dirty:{},log:[],k:null,kbk:"",busy:false,status:"",err:"",applying:false,stat:null};
+/* magasins de réglages synchronisés : lettre → clé localStorage ; whole = un seul élément (objet entier), sinon un élément par sous-clé (garde, mois…) */
+const SYNC_STORES={g:{key:"sos_gardes",get:()=>GARDES},a:{key:"sos_astreintes",get:()=>ASTR},r:{key:"sos_rappro",get:()=>RAPPRO},p:{key:"sos_planning",get:()=>PLANNING,filter:v=>!!(v&&v.src==="manuel")},
+  t:{key:"sos_tarifs",get:()=>TARIFS,whole:true,def:()=>TARIFS_DEF,norm:v=>{const o=Object.assign({},v);delete o._v;return o;}},T:{key:"sos_astr_tarifs",get:()=>ASTR_T,whole:true,def:()=>ASTR_DEF}};
+const SYNC_LS={};Object.keys(SYNC_STORES).forEach(c=>SYNC_LS[SYNC_STORES[c].key]=c);
+window.__syncReady=true;
+function syncHash(s){let a=0x811c9dc5,b=0x9747b28c;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=Math.imul(a^c,16777619)>>>0;b=Math.imul((b^c)>>>0,2246822519)>>>0;b=(b^(b>>>15))>>>0;}return a.toString(16)+"-"+b.toString(16);}
+function syncNorm(st,v){return st.norm?st.norm(v):v;}
+function syncJHash(e){const o=Object.assign({},e);delete o.mt;delete o.encok;delete o.remote;return syncHash(JSON.stringify(o));}
+async function syncLoad(){try{const c=await secGet("sos_sync",null);if(!c)return;
+  if(+c.v===SYNC_V){Object.assign(SYNC,{url:c.url||"",secret:c.secret||"",device:c.device||"",devId:c.devId||"",last:+c.last||0,since:+c.since||0,inited:!!c.inited,shadow:c.shadow||{},mts:c.mts||{},tomb:c.tomb||{},dirty:c.dirty||{},log:Array.isArray(c.log)?c.log:[]});}
+  else{Object.assign(SYNC,{url:c.url||"",secret:c.secret||"",device:c.device||""});} /* ancienne synchronisation (v36) : adresse, mot de passe et nom gardés ; tout le reste repart de zéro */
+  const lim=Date.now()-400*864e5;for(const k of Object.keys(SYNC.tomb)){if(+SYNC.tomb[k]<lim&&!SYNC.dirty[k])delete SYNC.tomb[k];}
+}catch(e){}}
+function syncSave(){secSet("sos_sync",{v:SYNC_V,url:SYNC.url,secret:SYNC.secret,device:SYNC.device,devId:SYNC.devId,last:SYNC.last,since:SYNC.since,inited:SYNC.inited,shadow:SYNC.shadow,mts:SYNC.mts,tomb:SYNC.tomb,dirty:SYNC.dirty,log:SYNC.log.slice(-12)});}
 function syncOn(){return !!(SYNC.url&&SYNC.secret);}
-function syncRow(e){const c=cotCompute(e);const d=new Date(e.ts);return {id:e.id,ts:e.ts,date:calKey(e.ts),heure:String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0"),garde:gardeKey(e.ts),age:e.age==null?"":e.age,pack:e.pack||"",lieu:e.lieu||"",commune:e.commune||"",km:e.km||"",ecg:e.ecg?1:0,codes:c.codes.map(x=>x.c).join("+"),extra:(e.extra||[]).join("+"),minus:(e.minus||[]).join("+"),total:c.total,exo:c.exo,impaye:e.impaye||0,dur:e.dur==null?"":e.dur,device:e.device||SYNC.device||"appareil"};}
-function syncFromRow(r){return {id:String(r.id),ts:+r.ts,num:+r.num||null,patient:(r.pcode?r.pcode+" ":"")+"— "+(r.device||"autre appareil"),ddn:"",age:(r.age===""||r.age==null)?null:+r.age,pack:r.pack||"",lieu:r.lieu||"cabinet",commune:r.commune||"",km:r.km||"",ecg:!!(+r.ecg),extra:r.extra?String(r.extra).split("+").filter(Boolean):[],minus:r.minus?String(r.minus).split("+").filter(Boolean):[],impaye:+r.impaye||0,dur:(r.dur===""||r.dur==null)?null:+r.dur,remote:true,device:r.device||""};}
+function syncDevId(){if(!SYNC.devId){SYNC.devId=hexRand(6);syncSave();}return SYNC.devId;}
+function syncLog(msg){SYNC.log.push(new Date().toLocaleString("fr-FR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})+" — "+msg);if(SYNC.log.length>12)SYNC.log=SYNC.log.slice(-12);}
+/* clé de chiffrement des éléments : SHA-256(clé de sauvegarde du profil ‖ « packs-sos-sync-v2 ») — jamais envoyée, identique sur tous les appareils du même profil */
+async function syncKey(){if(!hasCrypto||!IDENT.bk)return null;if(SYNC.k&&SYNC.kbk===IDENT.bk)return SYNC.k;
+  try{const raw=unb64(IDENT.bk),info=new TextEncoder().encode("packs-sos-sync-v2");const buf=new Uint8Array(raw.length+info.length);buf.set(raw);buf.set(info,raw.length);
+    const d=await crypto.subtle.digest("SHA-256",buf);SYNC.k=await crypto.subtle.importKey("raw",d,{name:"AES-GCM"},false,["encrypt","decrypt"]);SYNC.kbk=IDENT.bk;}catch(e){SYNC.k=null;}
+  return SYNC.k;}
+async function syncEnc(id,obj){const k=await syncKey();if(!k)throw new Error("profil non actif");const iv=crypto.getRandomValues(new Uint8Array(12));
+  const ct=await crypto.subtle.encrypt({name:"AES-GCM",iv,additionalData:new TextEncoder().encode(id)},k,new TextEncoder().encode(JSON.stringify(obj)));return b64(iv)+"."+b64(new Uint8Array(ct));}
+async function syncDec(id,blob){const k=await syncKey();if(!k||!blob)return null;try{const [iv,ct]=String(blob).split(".");if(!iv||!ct)return null;
+  const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:unb64(iv),additionalData:new TextEncoder().encode(id)},k,unb64(ct));return JSON.parse(new TextDecoder().decode(pt));}catch(e){return null;}}
+/* repérage des changements : empreinte de chaque élément (journal, sous-clés des réglages) comparée à la dernière vue ; changé → mt = maintenant et « à envoyer » ;
+   disparu → tombe. Première synchronisation d'un appareil : une ligne de journal jamais vue garde l'heure de l'acte comme mt (toute correction ultérieure gagne),
+   un réglage jamais vu reçoit mt 0 (valeur par défaut) ou 1 (valeur personnalisée), pour que la personnalisation d'un appareil l'emporte sur les défauts d'un autre. */
+function syncMarkJournal(first){if(!syncOn()||SYNC.applying)return 0;const now=Date.now();const seen=new Set();let n=0;
+  for(const e of JOURNAL){if(!e||!e.id)continue;const k="j:"+e.id;seen.add(k);const h=syncJHash(e);const old=SYNC.shadow[k];if(old===h)continue;
+    if(old===undefined){if(e.remote&&!e.mt){SYNC.shadow[k]=h;continue;} /* ligne partielle de l'ancienne synchronisation : jamais poussée telle quelle, remplacée par la version complète de l'appareil d'origine */
+      if(!e.mt)e.mt=first?(+e.ts||now):now;}
+    else e.mt=now;
+    SYNC.shadow[k]=h;SYNC.dirty[k]=1;delete SYNC.tomb[k];n++;}
+  for(const k of Object.keys(SYNC.shadow)){if(k.startsWith("j:")&&!seen.has(k)){delete SYNC.shadow[k];SYNC.tomb[k]=now;SYNC.dirty[k]=1;n++;}}
+  if(n)syncSave();return n;}
+function syncIsDefault(st,v){try{if(!st.def)return false;const a=syncNorm(st,v),d=st.def();const ka=Object.keys(a).sort(),kd=Object.keys(d).sort();if(ka.join("|")!==kd.join("|"))return false;return ka.every(k=>a[k]===d[k]);}catch(e){return false;}}
+function syncMarkStore(c,v,first){if(!syncOn()||SYNC.applying)return 0;const st=SYNC_STORES[c];if(!st)return 0;const now=Date.now();const seen=new Set();let n=0;
+  const items=st.whole?{"_":syncNorm(st,v||{})}:(v||{});
+  for(const sub of Object.keys(items)){const val=items[sub];if(st.filter&&!st.filter(val))continue;const k="s:"+c+":"+sub;seen.add(k);const h=syncHash(JSON.stringify(val));const old=SYNC.shadow[k];if(old===h)continue;
+    SYNC.shadow[k]=h;SYNC.mts[k]=(old===undefined&&first)?(st.whole&&!syncIsDefault(st,val)?1:0):now;SYNC.dirty[k]=1;delete SYNC.tomb[k];n++;}
+  for(const k of Object.keys(SYNC.shadow)){if(k.startsWith("s:"+c+":")&&!seen.has(k)){delete SYNC.shadow[k];delete SYNC.mts[k];SYNC.tomb[k]=now;SYNC.dirty[k]=1;n++;}}
+  if(n)syncSave();return n;}
+function syncMarkAll(){const first=!SYNC.inited;let n=syncMarkJournal(first);for(const c of Object.keys(SYNC_STORES)){try{n+=syncMarkStore(c,SYNC_STORES[c].get(),first);}catch(e){}}if(!SYNC.inited){SYNC.inited=true;syncSave();}return n;}
+async function syncOutItems(){const out=[];for(const k of Object.keys(SYNC.dirty)){
+  if(SYNC.tomb[k]!==undefined){out.push({id:k,mt:+SYNC.tomb[k]||0,del:1,blob:""});continue;}
+  if(k.startsWith("j:")){const e=JOURNAL.find(x=>x.id===k.slice(2));if(!e){delete SYNC.dirty[k];continue;}const o=Object.assign({},e);delete o.encok;delete o.remote;out.push({id:k,mt:+e.mt||0,del:0,blob:await syncEnc(k,{k:"j",v:o})});continue;}
+  const m=/^s:([a-zA-Z]):(.*)$/.exec(k);if(!m){delete SYNC.dirty[k];continue;}const st=SYNC_STORES[m[1]];if(!st){delete SYNC.dirty[k];continue;}const cur=st.get();const val=st.whole?syncNorm(st,cur||{}):(cur||{})[m[2]];
+  if(val===undefined){delete SYNC.dirty[k];continue;}out.push({id:k,mt:+SYNC.mts[k]||0,del:0,blob:await syncEnc(k,{k:"s",c:m[1],sub:m[2],v:val})});}
+  return out;}
+/* fusion de ce que renvoie le tableau : plus récent que la version locale → appliqué (remplacement entier de la ligne, ou suppression) ; sinon ignoré */
+async function syncMergeRows(rows){let applied=0,older=0,unread=0,jch=false;const stCh=new Set();SYNC.applying=true;
+  try{for(const r of (rows||[])){if(!r||!r.id)continue;const k=String(r.id),mt=+r.mt||0,del=!!(+r.del);
+    if(k.startsWith("j:")){const id=k.slice(2);const i=JOURNAL.findIndex(e=>e&&e.id===id);const cur=i>=0?JOURNAL[i]:null;const known=!!cur||SYNC.tomb[k]!==undefined;const curMt=cur?(+cur.mt||0):(SYNC.tomb[k]!==undefined?+SYNC.tomb[k]:-1);
+      if(known&&mt<=curMt){older++;continue;}
+      if(del){if(cur)JOURNAL.splice(i,1);SYNC.tomb[k]=mt;delete SYNC.shadow[k];delete SYNC.dirty[k];jch=true;applied++;continue;}
+      const p=await syncDec(k,r.blob);if(!p||p.k!=="j"||!p.v||!p.v.id){unread++;continue;}const e=p.v;e.mt=mt;delete e.remote;delete e.encok;
+      if(cur)JOURNAL[i]=e;else JOURNAL.push(e);SYNC.shadow[k]=syncJHash(e);delete SYNC.tomb[k];delete SYNC.dirty[k];jch=true;applied++;continue;}
+    const m=/^s:([a-zA-Z]):(.*)$/.exec(k);if(!m)continue;const st=SYNC_STORES[m[1]];if(!st)continue;const known=SYNC.shadow[k]!==undefined||SYNC.tomb[k]!==undefined;const curMt=SYNC.tomb[k]!==undefined?+SYNC.tomb[k]:(+SYNC.mts[k]||0);
+    if(known&&mt<=curMt){older++;continue;}
+    const cur=st.get();
+    if(del){if(!st.whole&&cur&&Object.prototype.hasOwnProperty.call(cur,m[2])){delete cur[m[2]];stCh.add(m[1]);}SYNC.tomb[k]=mt;delete SYNC.shadow[k];delete SYNC.mts[k];delete SYNC.dirty[k];applied++;continue;}
+    const p=await syncDec(k,r.blob);if(!p||p.k!=="s"||p.v===undefined){unread++;continue;}
+    if(st.whole){const nv=syncNorm(st,p.v||{});for(const x of Object.keys(cur))delete cur[x];Object.assign(cur,nv);SYNC.shadow[k]=syncHash(JSON.stringify(syncNorm(st,cur)));}
+    else{cur[m[2]]=p.v;SYNC.shadow[k]=syncHash(JSON.stringify(p.v));}
+    stCh.add(m[1]);SYNC.mts[k]=mt;delete SYNC.tomb[k];delete SYNC.dirty[k];applied++;}
+   if(jch)secSet("sos_journal",JOURNAL);
+   for(const c of stCh){const st=SYNC_STORES[c];try{lsSet(st.key,c==="t"?Object.assign({},st.get(),{_v:17}):st.get());}catch(e){}}
+  }finally{SYNC.applying=false;}
+  return {applied,older,unread,jch,stores:stCh.size};}
+async function syncPost(body){const r=await fetch(SYNC.url,{method:"POST",body:JSON.stringify(body)});let j=null;try{j=await r.json();}catch(e){throw new Error("réponse illisible du script (HTTP "+r.status+") : vérifiez l'adresse …/exec et le déploiement « Tout le monde »");}
+  if(!j||!j.ok)throw new Error((j&&j.error)||"réponse invalide");if(+j.v!==SYNC_V)throw new Error("le script du tableau est l'ancienne version : recopiez le script (bouton « Copier le script ») et redéployez une nouvelle version");return j;}
 let _syncT=null;
-function syncSoon(){if(!syncOn())return;clearTimeout(_syncT);_syncT=setTimeout(()=>syncNow(true),4000);}
-async function syncNow(silent){if(!syncOn()||SYNC.busy)return;if(navigator.onLine===false){SYNC.status="hors connexion — en attente";syncStatusUI();return;}
-  SYNC.busy=true;SYNC.status="synchronisation…";syncStatusUI();
-  try{const rows=await syncRowsOut();
-    const pr=planningRange();const r=await fetch(SYNC.url,{method:"POST",body:JSON.stringify({secret:SYNC.secret,device:SYNC.device,rows,since:0,planning_from:pr.from,planning_to:pr.to})});
-    const j=await r.json();if(!j||!j.ok)throw new Error(j&&j.error||"réponse invalide");
-    const ids=new Set(JOURNAL.map(e=>e.id));let added=0,named=0;for(const x of (j.rows||[])){if(!x||!x.id)continue;const sid=String(x.id);if(ids.has(sid)){const e=JOURNAL.find(z=>z.id===sid);if(e&&e.remote&&!e.encok&&x.enc&&await syncApplyIdentity(e,x))named++;continue;}const o=syncFromRow(x);await syncApplyIdentity(o,x);JOURNAL.push(o);ids.add(sid);added++;}
-    if(named)journalSave();
-    let pl=0;if(j.planning&&typeof j.planning==="object"){pl=planningMerge(j.planning,pr.from,pr.to);}
-    if(added)journalSave();SYNC.last=Date.now();syncSave();if(named)SYNC.status="";SYNC.status="à jour · "+new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})+(added?" · "+added+" ligne(s) reçue(s)":"")+(j.added?" · "+j.added+" envoyée(s)":"")+(pl?" · planning : "+pl+" garde(s)":(j.planning_error?" · agenda : "+j.planning_error:""))+(named?" · "+named+" nom(s) déchiffré(s)":"")+(SYNC.pass?"":" · noms non envoyés (pas de phrase secrète)");
-    if(added&&state.view==="journal")render();
-  }catch(e){SYNC.status="échec : "+(e.message||e);if(!silent)alert("Synchronisation impossible : "+(e.message||e)+"\n\nVérifie l'adresse du script, le mot de passe, et que le script est déployé pour « Tout le monde ».");}
-  SYNC.busy=false;syncStatusUI();}
-function syncStatusUI(){const el=document.getElementById("sy_st");if(el)el.textContent=SYNC.status;const b=document.getElementById("sy_btn");if(b)b.disabled=SYNC.busy;}
-function syncScript(secret){return `// Packs SOS — script de synchronisation du journal (à coller dans Extensions > Apps Script du Google Sheet)
+function syncSoon(){if(!syncOn()||!Object.keys(SYNC.dirty).length)return;clearTimeout(_syncT);_syncT=setTimeout(()=>syncNow(true),4000);}
+async function syncNow(silent){if(!syncOn()||SYNC.busy)return;
+  if(!IDENT.bk){SYNC.status="profil non actif : la synchronisation chiffre avec la phrase maître du profil";syncStatusUI();if(!silent)alert("Activez d'abord votre profil (phrase maître) : c'est lui qui chiffre les données envoyées au tableau.");return;}
+  if(navigator.onLine===false){SYNC.status="hors connexion — en attente";syncStatusUI();return;}
+  SYNC.busy=true;SYNC.err="";SYNC.status="synchronisation…";syncStatusUI();const t0=Date.now();let sent=0,skipped=0,recv=0,older=0,unread=0,pl=0,plErr="",changed=false,count=0;
+  try{syncMarkAll();const items=await syncOutItems();const pr=planningRange();const dev=syncDevId();let i=0,first=true,more=false,since=+SYNC.since||0,guard=0;
+    do{if(++guard>400)throw new Error("trop de pages : synchronisation interrompue");const chunk=items.slice(i,i+SYNC_CHUNK);i+=SYNC_CHUNK;
+      const body={v:SYNC_V,secret:SYNC.secret,dev,device:SYNC.device||"appareil",rows:chunk,since,limit:SYNC_PAGE};if(first){body.planning_from=pr.from;body.planning_to=pr.to;}
+      const j=await syncPost(body);
+      sent+=+j.saved||0;skipped+=+j.skipped||0;count=+j.count||count;
+      for(const r of chunk){const same=r.del?(SYNC.tomb[r.id]===r.mt):(r.id.startsWith("j:")?(()=>{const e=JOURNAL.find(x=>x.id===r.id.slice(2));return !!e&&(+e.mt||0)===r.mt;})():((+SYNC.mts[r.id]||0)===r.mt));if(same)delete SYNC.dirty[r.id];} /* acquitté, sauf si modifié pendant l'envoi */
+      const m=await syncMergeRows(j.rows);recv+=m.applied;older+=m.older;unread+=m.unread;if(m.applied)changed=true;
+      if(first&&j.planning&&typeof j.planning==="object"){try{pl=planningMerge(j.planning,pr.from,pr.to);}catch(e){}}if(first&&j.planning_error)plErr=String(j.planning_error);
+      more=!!j.more;since=+j.next||since;first=false;
+    }while(i<items.length||more);
+    SYNC.since=since;SYNC.last=Date.now();SYNC.stat={sent,recv,count,ms:Date.now()-t0};
+    const hm=new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});
+    SYNC.status="à jour · "+hm+(sent?" · "+sent+" envoyé(s)":"")+(recv?" · "+recv+" reçu(s)":"")+(count?" · "+count+" élément(s) dans le tableau":"")+(unread?" · "+unread+" illisible(s) (autre phrase maître ?)":"")+(pl?" · planning : "+pl+" garde(s)":(plErr?" · agenda : "+plErr:""));
+    if(sent||recv||unread)syncLog((sent?sent+" envoyé(s) ":"")+(recv?recv+" reçu(s) ":"")+(unread?unread+" illisible(s) ":"")+(older?"("+older+" plus ancien(s) ignoré(s))":""));
+    syncSave();
+  }catch(e){SYNC.err=String((e&&e.message)||e);SYNC.status="échec : "+SYNC.err;syncLog("échec : "+SYNC.err);syncSave();if(!silent)alert("Synchronisation impossible : "+SYNC.err);}
+  SYNC.busy=false;syncStatusUI();
+  if(changed&&(state.view==="journal"||state.view==="fin")){try{render();}catch(e){}}}
+function syncStatusUI(){const el=document.getElementById("sy_st");if(el)el.textContent=SYNC.status||(syncOn()?"configurée"+(SYNC.last?" · dernière synchro "+new Date(SYNC.last).toLocaleString("fr-FR"):""):"non configurée");const b=document.getElementById("sy_btn");if(b)b.disabled=SYNC.busy;const lg=document.getElementById("sy_log");if(lg)lg.innerHTML=SYNC.log.slice().reverse().map(x=>`<div>${esc(x)}</div>`).join("");}
+/* profil (kit) : adresse et mot de passe du tableau voyagent chiffrés avec le profil → un nouvel appareil est synchronisé dès l'activation, sans rien recopier */
+function syncAdoptKit(sy){try{if(sy&&sy.url&&sy.secret&&!SYNC.url){SYNC.url=String(sy.url);SYNC.secret=String(sy.secret);syncSave();syncLog("réglages de synchronisation reçus du profil");setTimeout(()=>syncNow(true),2500);}}catch(e){}}
+setInterval(()=>{try{if(document.hidden||!SEC.unlocked||!syncOn()||SYNC.busy)return;if(Date.now()-(SYNC.last||0)>=3*60*1000)syncNow(true);}catch(e){}},30000);
+document.addEventListener("visibilitychange",()=>{try{if(!document.hidden&&SEC.unlocked&&syncOn()&&!SYNC.busy&&Date.now()-(SYNC.last||0)>60*1000)syncNow(true);}catch(e){}});
+window.addEventListener("online",()=>{if(syncOn())setTimeout(()=>syncNow(true),1500);});
+/* script Apps Script (version 2) à coller dans le Google Sheet du médecin : il ne voit que des blocs chiffrés ; il garde le planning des gardes lu dans l'agenda (v36) */
+function syncScript(secret){return `// Packs SOS — synchronisation chiffrée de bout en bout entre appareils (version 2, 01/01/2027)
+// À coller dans Extensions > Apps Script du Google Sheet (remplace l'ancien script), puis Déployer > Nouveau déploiement : Application web, Exécuter en tant que Moi, Qui a accès : Tout le monde.
+// Ce script ne voit que des blocs chiffrés sur vos appareils (clé dérivée de votre phrase maître) : aucun nom, aucun motif, aucune cotation lisible ici.
 const SECRET = "${secret}";
 const CAL_ID = "drmdeie@sos45.com"; // agenda des gardes (événements jour entier « B md », « EN md », « N md », « A+N md ») ; "" = agenda principal du compte
-const HEAD = ["id","ts","date","heure","garde","age","pack","lieu","commune","km","ecg","codes","extra","minus","total","exo","impaye","dur","device","num","pcode","enc"];
-function sheet_(){ const ss = SpreadsheetApp.getActiveSpreadsheet(); let sh = ss.getSheetByName("journal"); if(!sh){ sh = ss.insertSheet("journal"); } if(sh.getLastRow()===0){ sh.appendRow(HEAD); sh.setFrozenRows(1); } else if(sh.getLastColumn()<HEAD.length){ sh.getRange(1,1,1,HEAD.length).setValues([HEAD]); } return sh; }
+const HEAD = ["id","mt","del","srv","dev","appareil","blob"];
 function out_(o){ return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
-function all_(sh){ const n = sh.getLastRow(); if(n<2) return []; const v = sh.getRange(2,1,n-1,HEAD.length).getValues(); return v.filter(r=>r[0]!==\"\").map(r=>{ const o={}; HEAD.forEach((h,i)=>o[h]=r[i]); return o; }); }
+function sheet_(){ const ss = SpreadsheetApp.getActiveSpreadsheet(); let sh = ss.getSheetByName("sync"); if(!sh){ sh = ss.insertSheet("sync"); } if(sh.getLastRow()===0){ sh.appendRow(HEAD); sh.setFrozenRows(1); } return sh; }
+function index_(sh){ const n = sh.getLastRow(); const idx = {}; let max = 0, count = 0; if(n>=2){ const v = sh.getRange(2,1,n-1,6).getValues(); for(let i=0;i<v.length;i++){ const id = String(v[i][0]||""); if(!id) continue; const srv = Number(v[i][3])||0; idx[id] = {row:i+2, mt:Number(v[i][1])||0, del:Number(v[i][2])||0, srv:srv, dev:String(v[i][4]||""), name:String(v[i][5]||"")}; if(srv>max) max = srv; count++; } } return {idx:idx, max:max, count:count, n:n}; }
 function cal_(){ let c = null; try{ if(CAL_ID) c = CalendarApp.getCalendarById(CAL_ID); }catch(x){} if(!c){ try{ c = CalendarApp.getCalendarsByName(CAL_ID)[0]; }catch(x){} } if(!c) c = CalendarApp.getDefaultCalendar(); return c; }
-function planning_(from,to){ const c = cal_(); const a = new Date(from+"T00:00:00"), b = new Date(to+"T23:59:59"); const out = {}; c.getEvents(a,b).forEach(ev=>{ const t = String(ev.getTitle()||"").trim(); const m = t.match(/^([A-Za-z]{1,2}(?:\\s*\\+\\s*[A-Za-z]{1,2})*)\\s+md$/i); if(!m) return; const code = m[1].toUpperCase().replace(/\\s/g,""); const d = ev.isAllDayEvent() ? ev.getAllDayStartDate() : ev.getStartTime(); const k = Utilities.formatDate(d, Session.getScriptTimeZone(), "yyyy-MM-dd"); out[k] = out[k] ? Array.from(new Set(out[k].split("+").concat(code.split("+")))).join("+") : code; }); return out; }
-function doPost(e){ try{ const d = JSON.parse(e.postData.contents||"{}"); if(d.secret!==SECRET) return out_({ok:false,error:"mot de passe incorrect"}); if(d.action==="planning"){ return out_({ok:true,planning:planning_(d.planning_from||d.from,d.planning_to||d.to)}); } const lock = LockService.getScriptLock(); lock.waitLock(20000); const sh = sheet_(); const cur = all_(sh); const idx = {}; cur.forEach((r,i)=>{ idx[String(r.id)] = i; }); let added=0, updated=0; const encCol = HEAD.indexOf("enc")+1; (d.rows||[]).forEach(r=>{ if(!r||!r.id) return; const sid = String(r.id); if(sid in idx){ if(r.enc && !cur[idx[sid]].enc){ sh.getRange(idx[sid]+2, encCol).setValue(r.enc); cur[idx[sid]].enc = r.enc; updated++; } return; } sh.appendRow(HEAD.map(h=>r[h]===undefined?"":r[h])); idx[sid] = cur.length; cur.push(r); added++; }); const rows = all_(sh); lock.releaseLock(); const res = {ok:true,added,updated,rows}; if(d.planning_from && d.planning_to){ try{ res.planning = planning_(d.planning_from,d.planning_to); }catch(x){ res.planning_error = String(x); } } return out_(res); }catch(err){ return out_({ok:false,error:String(err)}); } }
-function doGet(e){ const p = (e&&e.parameter)||{}; if(p.secret!==SECRET) return out_({ok:false,error:"mot de passe incorrect"}); if(p.action==="planning") return out_({ok:true,planning:planning_(p.from,p.to)}); return out_({ok:true,rows:all_(sheet_())}); }`;}
-function syncHTML(){const sec=SYNC.secret||Array.from(crypto.getRandomValues(new Uint8Array(12))).map(b=>"abcdefghjkmnpqrstuvwxyz23456789"[b%31]).join("");
-  return `<h2 class="jsec">Synchronisation entre appareils (Google Sheet)</h2>
-  <div class="hint">Chaque patient enregistré sur n'importe quel appareil est envoyé dans un tableau Google à vous, et les lignes des autres appareils sont rapatriées ici : un seul journal, sans trou. <b>Le nom et la date de naissance ne partent qu'après chiffrement sur cet appareil</b> avec votre phrase secrète : le tableau Google ne contient qu'une suite illisible, vos autres appareils (même phrase) les lisent en clair. Sans phrase secrète, seul le code patient (ex. B-12/10-03) est envoyé avec date, heure, âge, pack, lieu, km, codes, montants, durée et nom de l'appareil. Hors connexion, l'envoi attend le retour du réseau.</div>
-  <details class="opt" ${syncOn()?"":"open"}><summary><span class="ot">Mise en place (une fois, 10 minutes)</span></summary><div class="dcard">
-   <ol class="syol"><li>Sur sheets.google.com, créez un tableau vide nommé par exemple « Journal Packs SOS ».</li>
-   <li>Menu <b>Extensions → Apps Script</b>. Effacez le contenu, puis collez le script : <button type="button" class="btn s sm" id="sy_copy">Copier le script</button> (il contient déjà votre mot de passe).</li>
-   <li>En haut à droite : <b>Déployer → Nouveau déploiement</b> → type <b>Application web</b> → Exécuter en tant que : <b>Moi</b> → Qui a accès : <b>Tout le monde</b> → Déployer. Autorisez l'accès quand Google le demande (c'est votre propre script).</li>
-   <li>Copiez l'<b>URL de l'application web</b> (elle se termine par <code>/exec</code>) et collez-la ci-dessous, puis « Enregistrer » et « Tester ».</li>
-   <li>Sur chaque autre appareil : même adresse, même mot de passe, même <b>phrase secrète</b>, un nom d'appareil différent. La phrase secrète ne quitte jamais vos appareils ; si vous la perdez, les noms déjà envoyés restent illisibles dans le tableau (votre journal local n'est pas touché). Notez-la avec votre clé de secours.</li>
-   <li><b>Planning des gardes (agenda)</b> : le script lit l'agenda <code>drmdeie@sos45.com</code> (événements jour entier « B md », « EN md », « N md », « A+N md »). Créez le tableau <b>avec ce compte sos45</b> ; sinon, depuis le compte sos45, partagez l'agenda des gardes avec le compte qui possède le tableau (Paramètres de l'agenda → Partager avec des personnes → « Afficher tous les détails de l'événement ») et laissez <code>CAL_ID</code> tel quel dans le script. À la première lecture, Google demande une autorisation « Agenda » supplémentaire : redéployez (Déployer → Gérer les déploiements → Modifier → Nouvelle version).</li></ol></div></details>
+function planning_(from,to){ const c = cal_(); const a = new Date(from+"T00:00:00"), b = new Date(to+"T23:59:59"); const out = {}; c.getEvents(a,b).forEach(function(ev){ const t = String(ev.getTitle()||"").trim(); const m = t.match(/^([A-Za-z]{1,2}(?:\\s*\\+\\s*[A-Za-z]{1,2})*)\\s+md$/i); if(!m) return; const code = m[1].toUpperCase().replace(/\\s/g,""); const d = ev.isAllDayEvent() ? ev.getAllDayStartDate() : ev.getStartTime(); const k = Utilities.formatDate(d, Session.getScriptTimeZone(), "yyyy-MM-dd"); out[k] = out[k] ? Array.from(new Set(out[k].split("+").concat(code.split("+")))).join("+") : code; }); return out; }
+function doPost(e){
+  let d; try{ d = JSON.parse((e && e.postData && e.postData.contents) || "{}"); }catch(x){ return out_({ok:false,error:"requête illisible"}); }
+  if(d.secret!==SECRET) return out_({ok:false,error:"mot de passe incorrect"});
+  if(Number(d.v)!==2) return out_({ok:false,error:"script de synchronisation en version 2 : mettez l'application à jour sur cet appareil (rien n'a été envoyé ni modifié)"});
+  if(d.action==="planning"){ try{ return out_({ok:true,v:2,planning:planning_(d.planning_from||d.from,d.planning_to||d.to)}); }catch(x){ return out_({ok:false,error:String(x&&x.message||x)}); } }
+  const lock = LockService.getScriptLock(); lock.waitLock(25000);
+  try{
+    const sh = sheet_(); const ix = index_(sh); const idx = ix.idx; let srv = Math.max(Date.now(), ix.max+1);
+    const dev = String(d.dev||""), name = String(d.device||""); const rows = Array.isArray(d.rows) ? d.rows : []; let saved = 0, skipped = 0; const app = [];
+    for(let i=0;i<rows.length;i++){ const r = rows[i]; if(!r || !r.id) continue; const id = String(r.id); const mt = Number(r.mt)||0; const del = r.del ? 1 : 0; const blob = del ? "" : String(r.blob||""); if(!del && !blob) continue; if(blob.length>45000){ skipped++; continue; }
+      const cur = idx[id]; if(cur && cur.mt>=mt){ skipped++; continue; }
+      const line = [id, mt, del, srv, dev, name, blob];
+      if(cur){ sh.getRange(cur.row,1,1,HEAD.length).setValues([line]); cur.mt = mt; cur.del = del; cur.srv = srv; cur.dev = dev; cur.name = name; }
+      else { app.push(line); idx[id] = {row:0, mt:mt, del:del, srv:srv, dev:dev, name:name}; }
+      srv++; saved++; }
+    if(app.length){ const r0 = sh.getLastRow()+1; sh.getRange(r0,1,app.length,HEAD.length).setValues(app); for(let i=0;i<app.length;i++){ idx[String(app[i][0])].row = r0+i; } }
+    const since = Number(d.since)||0; const limit = Math.max(0, Math.min(500, Number(d.limit)||300));
+    let out = []; let hwm = 0; for(const id in idx){ const x = idx[id]; if(x.srv>hwm) hwm = x.srv; if(limit && x.srv>since && x.dev!==dev) out.push({id:id, mt:x.mt, del:x.del, srv:x.srv, appareil:x.name, row:x.row}); }
+    out.sort(function(a,b){ return a.srv-b.srv; }); const more = out.length>limit; out = out.slice(0,limit);
+    if(out.length>25){ const n = sh.getLastRow(); const blobs = sh.getRange(2,7,n-1,1).getValues(); out.forEach(function(o){ o.blob = o.del ? "" : String(blobs[o.row-2][0]||""); }); }
+    else { out.forEach(function(o){ o.blob = o.del ? "" : String(sh.getRange(o.row,7).getValue()||""); }); }
+    out.forEach(function(o){ delete o.row; });
+    const res = {ok:true, v:2, saved:saved, skipped:skipped, rows:out, more:more, next:(more ? out[out.length-1].srv : hwm), count:ix.count+app.length, now:Date.now()};
+    if(d.planning_from && d.planning_to){ try{ res.planning = planning_(d.planning_from, d.planning_to); }catch(x){ res.planning_error = String(x&&x.message||x); } }
+    return out_(res);
+  }catch(x){ return out_({ok:false,error:String(x&&x.message||x)}); }
+  finally{ try{ lock.releaseLock(); }catch(x){} }
+}
+function doGet(e){ const p = (e && e.parameter) || {}; if(p.secret!==SECRET) return out_({ok:false,error:"mot de passe incorrect"}); if(p.action==="planning"){ try{ return out_({ok:true,v:2,planning:planning_(p.from,p.to)}); }catch(x){ return out_({ok:false,error:String(x&&x.message||x)}); } } return out_({ok:true,v:2,count:index_(sheet_()).count}); }`;}
+function syncHTML(){const sec=SYNC.secret||Array.from(crypto.getRandomValues(new Uint8Array(12))).map(b=>"abcdefghjkmnpqrstuvwxyz23456789"[b%31]).join("");const on=syncOn();
+  return `<h2 class="jsec">Synchronisation entre appareils (Google Sheet, chiffrée de bout en bout)</h2>
+  <div class="hint">Un seul journal sur le téléphone et l'ordinateur : chaque patient enregistré, chaque correction (cotation, heure, lieu, impayé) et chaque suppression faite sur un appareil se retrouve sur les autres, avec les gardes, astreintes, rapprochements du mois et tarifs. <b>Tout part chiffré depuis cet appareil</b> avec la clé de votre profil (phrase maître) : votre tableau Google ne contient que des blocs illisibles, des identifiants et des horodatages — ni nom, ni motif, ni cotation. Vos autres appareils, avec le même profil, les lisent en clair ; il n'y a rien d'autre à saisir. Hors connexion, l'envoi attend le retour du réseau. En cas de correction de la même ligne sur deux appareils, la plus récente l'emporte.</div>
+  <details class="opt" ${on?"":"open"}><summary><span class="ot">Mise en place (une fois, 10 minutes) — ou remise à jour du script</span></summary><div class="dcard">
+   <ol class="syol"><li>Sur sheets.google.com, créez un tableau vide nommé par exemple « Journal Packs SOS » (ou reprenez celui de l'ancienne synchronisation).</li>
+   <li>Menu <b>Extensions → Apps Script</b>. Effacez le contenu, puis collez le script : <button type="button" class="btn s sm" id="sy_copy">Copier le script</button> (il contient déjà votre mot de passe). Si un ancien script était en place, remplacez-le entièrement.</li>
+   <li>En haut à droite : <b>Déployer → Nouveau déploiement</b> → type <b>Application web</b> → Exécuter en tant que : <b>Moi</b> → Qui a accès : <b>Tout le monde</b> → Déployer. Autorisez l'accès quand Google le demande (c'est votre propre script). Ancien script déjà déployé : <b>Déployer → Gérer les déploiements → ✎ → Nouvelle version</b> → Déployer, l'adresse ne change pas ; un appareil resté sur l'ancienne version de l'application affiche alors « script en version 2 : mettez l'application à jour » et n'envoie plus rien jusqu'à sa mise à jour (son journal n'est pas touché).</li>
+   <li>Copiez l'<b>URL de l'application web</b> (elle se termine par <code>/exec</code>) et collez-la ci-dessous, puis « Enregistrer » et « Synchroniser maintenant ».</li>
+   <li>Sur chaque autre appareil : même profil activé (phrase maître), même adresse, même mot de passe, un nom d'appareil différent. Si vous refaites votre profil (« Modifier mon profil »), l'adresse et le mot de passe voyagent dans le profil : un nouvel appareil est synchronisé dès l'activation.</li>
+   <li><b>Planning des gardes (agenda)</b> : le script lit l'agenda <code>drmdeie@sos45.com</code> (événements jour entier « B md », « EN md », « N md », « A+N md »). Créez le tableau <b>avec ce compte sos45</b>, ou partagez l'agenda des gardes avec le compte qui possède le tableau. À la première lecture, Google demande une autorisation « Agenda » : redéployez (Gérer les déploiements → Nouvelle version).</li></ol></div></details>
   <div class="aiset"><input id="sy_url" placeholder="https://script.google.com/macros/s/…/exec" value="${esc(SYNC.url)}" autocomplete="off"></div>
-  <div class="aiset"><input id="sy_sec" placeholder="Mot de passe du script" value="${esc(sec)}" autocomplete="off" style="max-width:260px"><input id="sy_dev" placeholder="Nom de cet appareil (ex. PC cabinet)" value="${esc(SYNC.device)}" autocomplete="off" style="max-width:260px"></div>
-  <div class="aiset"><input id="sy_pass" type="password" placeholder="Phrase secrète (la même sur tous vos appareils) — chiffre les noms envoyés" value="${esc(SYNC.pass||"")}" autocomplete="off"><button type="button" class="btn p" id="sy_save">Enregistrer</button><button type="button" class="btn s" id="sy_btn">Tester / synchroniser maintenant</button>${syncOn()?'<button type="button" class="btn s" id="sy_off" style="color:var(--bad)">Désactiver</button>':""}</div>
-  <div class="hint" id="sy_st">${esc(SYNC.status||(syncOn()?"configurée"+(SYNC.last?" · dernière synchro "+new Date(SYNC.last).toLocaleString("fr-FR"):""):"non configurée"))}</div>`;}
+  <div class="aiset"><input id="sy_sec" placeholder="Mot de passe du script" value="${esc(sec)}" autocomplete="off" style="max-width:260px"><input id="sy_dev" placeholder="Nom de cet appareil (ex. iPhone, PC cabinet)" value="${esc(SYNC.device)}" autocomplete="off" style="max-width:260px"></div>
+  <div class="aiset"><button type="button" class="btn p" id="sy_save">Enregistrer</button><button type="button" class="btn s" id="sy_btn">Synchroniser maintenant</button>${on?'<button type="button" class="btn s" id="sy_off" style="color:var(--bad)">Désactiver sur cet appareil</button>':""}</div>
+  <div class="hint" id="sy_st">${esc(SYNC.status||(on?"configurée"+(SYNC.last?" · dernière synchro "+new Date(SYNC.last).toLocaleString("fr-FR"):""):"non configurée"))}</div>
+  ${IDENT.on?"":'<div class="hint" style="color:var(--bad)">Profil non activé sur cet appareil : la synchronisation attend l\'activation du profil (c\'est lui qui porte la clé de chiffrement).</div>'}
+  <div class="hint" id="sy_log">${SYNC.log.slice().reverse().map(x=>`<div>${esc(x)}</div>`).join("")}</div>`;}
 function syncBind(){const u=$("#sy_url");if(!u)return;const sec=$("#sy_sec"),dev=$("#sy_dev");
   $("#sy_copy").onclick=()=>{copyText(syncScript(sec.value.trim()));$("#sy_copy").textContent="Script copié ✓";};
-  const pw=$("#sy_pass");const take=()=>{SYNC.url=u.value.trim();SYNC.secret=sec.value.trim();SYNC.device=dev.value.trim()||"appareil";const np=(pw?pw.value:"").trim();if(np!==SYNC.pass){SYNC.pass=np;SYNC.k=null;JOURNAL.forEach(e=>{if(e.remote)e.encok=false;});}syncSave();};
+  const take=()=>{const nu=u.value.trim(),ns=sec.value.trim();if(nu!==SYNC.url||ns!==SYNC.secret){SYNC.since=0;for(const k of Object.keys(SYNC.shadow))SYNC.dirty[k]=1;for(const k of Object.keys(SYNC.tomb))SYNC.dirty[k]=1;} /* autre tableau ou autre mot de passe : tout renvoyer et tout relire */SYNC.url=nu;SYNC.secret=ns;SYNC.device=dev.value.trim()||"appareil";syncSave();};
   $("#sy_save").onclick=()=>{take();SYNC.status="enregistrée";render();};
   $("#sy_btn").onclick=()=>{take();syncNow(false);};
-  const off=$("#sy_off");if(off)off.onclick=()=>{if(!confirm("Désactiver la synchronisation sur cet appareil ? (le tableau Google n'est pas touché)"))return;SYNC.url="";SYNC.secret="";syncSave();render();};}
-window.addEventListener("online",()=>{if(syncOn())syncSoon();});
+  const off=$("#sy_off");if(off)off.onclick=()=>{if(!confirm("Désactiver la synchronisation sur cet appareil ? (le tableau Google et les autres appareils ne sont pas touchés)"))return;SYNC.url="";SYNC.secret="";SYNC.status="";syncSave();render();};}
 
 function journalUpsert(p){
   if(TESTMODE) return;
@@ -8212,7 +8331,7 @@ function renderJournal(){
    <div class="jtarifs">${Object.keys(TARIFS_DEF).map(k=>`<label>${k} <span class="hint">${TLBL[k]||""}</span><input data-tarif="${k}" inputmode="decimal" value="${String(TARIFS[k]).replace(".",",")}"></label>`).join("")}</div>
    ${astrTarifsHTML()}
    <div class="lesbtn"><button class="btn s" id="j_purge">Supprimer les gardes de plus de 13 mois</button><button class="btn s" id="j_wipe">Tout effacer</button></div>
-   <div class="hint">Les noms des patients sont stockés uniquement dans la mémoire de ce navigateur, sur cet appareil ; exportez et purgez régulièrement.</div>`;
+   <div class="hint">${syncOn()?"Les noms des patients sont chiffrés sur cet appareil et, dans votre tableau Google de synchronisation, illisibles sans votre phrase maître ; exportez et purgez régulièrement.":"Les noms des patients sont stockés uniquement dans la mémoire de ce navigateur, sur cet appareil ; exportez et purgez régulièrement."}</div>`;
   $("#j_back").onclick=()=>{state.view="";render();};themeApply();gardeEditorBind(cur);planningBind();astrBindTarifs();
   $("#j_garde").onchange=ev=>{state.jg=ev.target.value;render();};
   $("#j_add").onclick=journalAddManual;
@@ -8228,9 +8347,9 @@ function renderJournal(){
   const rm=$("#r_m"); if(rm) rm.onchange=()=>{state.rm=rm.value;render();};
   document.querySelectorAll("[data-rp]").forEach(i=>i.onchange=()=>{const mk=state.rm||monthKey(Date.now());RAPPRO[mk]=RAPPRO[mk]||{};RAPPRO[mk][i.dataset.rp]=i.value.replace(",",".");lsSet("sos_rappro",RAPPRO);render();});
   $("#j_csvcopy").onclick=async()=>{await copyText(journalCSV(year));$("#j_csvcopy").textContent="CSV copié ✓";};
-  $("#j_purge").onclick=()=>{if(!confirm("Supprimer les lignes de plus de 13 mois ?"))return;const lim=Date.now()-13*31*24*3600*1000;JOURNAL=JOURNAL.filter(e=>e.ts>=lim);journalSave();render();};
-  $("#j_wipe").onclick=()=>{if(!confirm("Effacer tout le journal de garde ? Cette action est définitive."))return;JOURNAL=[];journalSave();render();};
-  document.querySelectorAll("[data-jdel]").forEach(b=>b.onclick=()=>{const e=JOURNAL.find(x=>x.id===b.dataset.jdel);if(!e)return;if(!confirm("Supprimer cette ligne du journal ?\n\n"+(e.patient||"(sans nom)")+" — "+(e.pack||"")+"\n\nSeule cette ligne est retirée, le reste de la garde est conservé."))return;JOURNAL=JOURNAL.filter(x=>x.id!==b.dataset.jdel);journalSave();render();});
+  $("#j_purge").onclick=()=>{if(!confirm("Supprimer les lignes de plus de 13 mois ?"+(syncOn()?"\n\nLa suppression sera reportée sur vos autres appareils synchronisés.":"")))return;const lim=Date.now()-13*31*24*3600*1000;JOURNAL=JOURNAL.filter(e=>e.ts>=lim);journalSave();render();};
+  $("#j_wipe").onclick=()=>{if(!confirm("Effacer tout le journal de garde ? Cette action est définitive."+(syncOn()?"\n\nLa suppression sera reportée sur vos autres appareils synchronisés.":"")))return;JOURNAL=[];journalSave();render();};
+  document.querySelectorAll("[data-jdel]").forEach(b=>b.onclick=()=>{const e=JOURNAL.find(x=>x.id===b.dataset.jdel);if(!e)return;if(!confirm("Supprimer cette ligne du journal ?\n\n"+(e.patient||"(sans nom)")+" — "+(e.pack||"")+"\n\nSeule cette ligne est retirée, le reste de la garde est conservé."+(syncOn()?" Elle sera aussi retirée de vos autres appareils synchronisés.":"")))return;JOURNAL=JOURNAL.filter(x=>x.id!==b.dataset.jdel);journalSave();render();});
   document.querySelectorAll("[data-jt]").forEach(b=>b.onclick=()=>{const e=JOURNAL.find(x=>x.id===b.dataset.jt);if(!e)return;const k=b.dataset.code;e.extra=e.extra||[];e.minus=e.minus||[];const has=cotCompute(e).codes.some(x=>x.c===k);if(has){e.extra=e.extra.filter(x=>x!==k);if(!e.minus.includes(k))e.minus.push(k);}else{e.minus=e.minus.filter(x=>x!==k);if(!e.extra.includes(k))e.extra.push(k);}if(k==="DEQP003")e.ecg=!has;journalSave();render();});
   document.querySelectorAll("[data-jh]").forEach(b=>b.onclick=()=>{const e=JOURNAL.find(x=>x.id===b.dataset.jh);if(!e)return;const hh=prompt("Heure de l'acte (HH:MM) — détermine la cotation :",fmtHM(e.tActe||e.ts));if(hh===null)return;const ts=hhmmToTs(hh.trim(),e.ts);if(!ts){alert("Heure invalide (format HH:MM).");return;}e.tActe=ts;journalSave();render();});
   document.querySelectorAll("[data-jl]").forEach(b=>b.onclick=()=>{const e=JOURNAL.find(x=>x.id===b.dataset.jl);if(!e)return;e.lieu=e.lieu==="visite"?"cabinet":"visite";if(e.lieu==="visite"&&!e.km){const km=prompt("Kilomètres aller (vide si pas d'IK) :","");e.km=km||"";}journalSave();render();});
@@ -16859,7 +16978,7 @@ try{PACKS.forEach(P=>{const meds=P.s.filter(sh=>sh.k==="med").flatMap(sh=>sh.l.m
 const APP_VERSION="41";
 /* 17/10/2026 : livraison affichée à l'écran (barre du haut, menu ⋯), jamais sur un document imprimé, un PDF ou le compte rendu ;
    « test » pour le dossier /test/ (tools/build_test.py), « main » pour l'outil de garde */
-const APP_BUILD={v:"42o.1",branch:"test",date:"01/01 11:08"};
+const APP_BUILD={v:"42o.2",branch:"test",date:"01/01 13:28"};
 function appVer(){return "v"+APP_BUILD.v;}
 function appVerFull(){return "v"+APP_BUILD.v+" · "+APP_BUILD.branch+" · "+APP_BUILD.date;}
 if(location.protocol.startsWith("http")&&"serviceWorker" in navigator){
@@ -19853,17 +19972,11 @@ function planningHTML(){const mk=state.pm||monthKey(Date.now());const months=[];
 function planningBind(){const m=$("#pl_m");if(!m)return;m.onchange=()=>{state.pm=m.value;render();};$("#pl_save").onclick=()=>{const n=planningSetMonth(m.value,$("#pl_txt").value);$("#pl_st").textContent=n+" jour(s) enregistré(s)";render();};
   const c=$("#pl_cal");if(c)c.onclick=async()=>{$("#pl_st").textContent="lecture de l'agenda…";await syncNow(false);const n=Object.keys(PLANNING).filter(k=>PLANNING[k].src==="agenda").length;$("#pl_st").textContent=n?n+" garde(s) lue(s) dans l'agenda":"aucun événement « code md » trouvé — vérifiez le partage de l'agenda avec le compte du tableau";render();};}
 
-/* ===================== v36 — CODE PATIENT + NOM CHIFFRÉ DE BOUT EN BOUT (synchronisation) ===================== */
-const SYNC_SALT="packs-sos-sync-v36";
-async function syncKey(){if(SYNC.k)return SYNC.k;if(!SYNC.pass||!hasCrypto)return null;try{SYNC.k=await kdf(SYNC.pass,new TextEncoder().encode(SYNC_SALT));}catch(e){SYNC.k=null;}return SYNC.k;}
-async function syncEncId(e){const k=await syncKey();if(!k)return "";try{const o=await aesEnc(k,new TextEncoder().encode(JSON.stringify({p:e.patient||"",d:e.ddn||""})));return o.iv+"."+o.ct;}catch(x){return "";}}
-async function syncDecId(s){const k=await syncKey();if(!k||!s)return null;try{const [iv,ct]=String(s).split(".");if(!iv||!ct)return null;return JSON.parse(new TextDecoder().decode(await aesDec(k,{iv,ct})));}catch(x){return null;}}
+/* ===================== v36 — CODE PATIENT (numéro par garde) ; 01/01/2027 : le chiffrement de la synchronisation est dans le bloc « Synchronisation complète » ===================== */
 function patNum(e){if(e.num)return +e.num;const gk=gardeKey(e.ts);const list=JOURNAL.filter(x=>gardeKey(x.ts)===gk&&!x.test).sort((a,b)=>a.ts-b.ts);return list.indexOf(e)+1;}
 function patNextNum(ts){const gk=gardeKey(ts);return JOURNAL.filter(x=>gardeKey(x.ts)===gk&&!x.test).reduce((m,x)=>Math.max(m,+x.num||0),0)+1;}
 function patCode(e){const gk=gardeKey(e.ts);const [y,m,d]=gk.split("-");const c=(GARDES[gk]||{}).code||"G";return c+"-"+d+"/"+m+"-"+String(patNum(e)||1).padStart(2,"0");}
 function patIsRemoteAnon(e){return !!e.remote&&!e.encok;}
-async function syncRowsOut(){const out=[];for(const e of JOURNAL.filter(x=>!x.remote&&!x.test)){const r=syncRow(e);r.num=e.num||patNum(e)||"";r.pcode=patCode(e);r.enc=await syncEncId(e);out.push(r);}return out;}
-async function syncApplyIdentity(e,row){if(!row||!row.enc)return false;const id=await syncDecId(row.enc);if(!id)return false;e.patient=id.p||e.patient;e.ddn=id.d||"";e.encok=true;return true;}
 
 /* ===================== v36 — TOURNÉE : ordre des visites, navigation, km pour les IK ===================== */
 const TOUR_BASE_ADDR="44 rue Chanzy, 45000 Orléans";
@@ -20422,6 +20535,7 @@ async function kitEncrypt(identity,phrase,keep){
   /* n° 11 : clé API Claude chiffrée avec le profil (même phrase maître que la signature) */
   const ai=identity.ai!==undefined?identity.ai:kitAiNow();if(ai&&ai.key)payload.ai={key:String(ai.key),at:+ai.at||Date.now()};
   try{if(FAV.keys)payload.fav=FAV.keys.slice();}catch(e){} /* 17/10/2026 (h) : favoris Express du médecin */
+  try{const sy=identity.sync!==undefined?identity.sync:(typeof SYNC!=="undefined"&&SYNC.url&&SYNC.secret?{url:SYNC.url,secret:SYNC.secret}:null);if(sy&&sy.url&&sy.secret)payload.sync={url:String(sy.url),secret:String(sy.secret)};}catch(e){} /* 01/01/2027 : tableau de synchronisation, pour les autres appareils */
   const o=await aesEnc(key,new TextEncoder().encode(JSON.stringify(payload)));
   return {app:"Packs SOS",kind:"kit",v:1,id,created,iter:KIT_ITER,salt,iv:o.iv,ct:o.ct};
 }
@@ -20437,7 +20551,7 @@ async function kitDecrypt(kit,phrase){
 }
 async function secPut(name,obj){if(!SEC.key)throw new Error("chiffrement indisponible sur cet appareil");clearTimeout(_secQ[name]);_secP[name]={str:JSON.stringify(obj),key:SEC.key,ts:Date.now()};return secWriteNow(name);}
 async function identLoad(){try{if(!SEC.key){identApply(null);return;}const id=await secGet("sos_ident",null);identApply(id);}catch(e){identApply(null);}}
-async function identActivate(kit,phrase){const id=await kitDecrypt(kit,phrase);const ai=id.ai;delete id.ai;const fav=id.fav;delete id.fav;id.since=Date.now();id.bk=await bakKeyRaw(phrase);await secPut("sos_ident",id);identApply(id);lsSet("sos_ident_demo_ack",false);id.aiOk=await identAiInstall(ai);try{if(Array.isArray(fav)){FAV.keys=fav;favSave();}else await favLoad();}catch(e){}try{await ordoLoad();}catch(e){}try{await rnwLoad();}catch(e){}return id;}
+async function identActivate(kit,phrase){const id=await kitDecrypt(kit,phrase);const ai=id.ai;delete id.ai;const fav=id.fav;delete id.fav;const sy=id.sync;delete id.sync;id.since=Date.now();id.bk=await bakKeyRaw(phrase);await secPut("sos_ident",id);identApply(id);try{syncAdoptKit(sy);}catch(e){}lsSet("sos_ident_demo_ack",false);id.aiOk=await identAiInstall(ai);try{if(Array.isArray(fav)){FAV.keys=fav;favSave();}else await favLoad();}catch(e){}try{await ordoLoad();}catch(e){}try{await rnwLoad();}catch(e){}return id;}
 function identForget(){secRemove("sos_ident");identApply(null);}
 const AI_KIT_WARN="Clé API Claude incluse, chiffrée avec la phrase maître : sur tout appareil, la phrase suffit à la retrouver. Le fichier étant public, <b>la sécurité de la clé dépend de la solidité de la phrase maître</b> (6 mots proposés : solide).";
 function kitAiNow(){try{return AI&&AI.key?{key:AI.key,at:Date.now()}:null;}catch(e){return null;}}
@@ -20513,7 +20627,7 @@ function identScreen(mode,msg){
       const identity=rekey?identSnapshot():{nom:$("#kt_nom").value.trim(),adeli:$("#kt_adeli").value.trim(),rpps:rppsNorm($("#kt_rpps").value),assoc:$("#kt_assoc").value.split("\n").map(s=>s.trim()).filter(Boolean),stamp};
       if(!identity.nom){m.textContent="Nom requis.";return;}if(identity.rpps&&!/^\d{11}$/.test(identity.rpps)){m.textContent="N° RPPS : 11 chiffres attendus (carte CPS), ou champ vide.";return;}if(!identity.stamp){m.textContent="Image de signature et cachet requise.";return;}
       m.textContent="Chiffrement…";$("#kt_ok").disabled=true;
-      try{const kit=await kitEncrypt(identity,p1,edit?{kitId:IDENT.kitId,created:IDENT.created}:undefined);const id=await kitDecrypt(kit,p1);delete id.ai;delete id.fav;id.since=Date.now();id.bk=await bakKeyRaw(p1);await secPut("sos_ident",id);identApply(id);lsSet("sos_ident_demo_ack",false);
+      try{const kit=await kitEncrypt(identity,p1,edit?{kitId:IDENT.kitId,created:IDENT.created}:undefined);const id=await kitDecrypt(kit,p1);delete id.ai;delete id.fav;delete id.sync;id.since=Date.now();id.bk=await bakKeyRaw(p1);await secPut("sos_ident",id);identApply(id);lsSet("sos_ident_demo_ack",false);
         profileFileScreen(kit,`Profil ${esc(id.nom)} activé sur cet appareil (n° <b>${esc(kit.id)}</b>). ${rekey?"Une fois le nouveau profil.json en ligne, l'ancienne phrase n'active plus aucun appareil. ":""}`);
       }catch(e){m.textContent=(e&&e.message)||"échec";$("#kt_ok").disabled=false;}};
   }
@@ -20595,11 +20709,12 @@ async function backupApply(payload,mode){
     for(const k of ["sos_gardes","sos_planning","sos_astreintes","sos_rappro","sos_recon"]){if(plain[k]!=null){try{const cur=lsGet(k,{}),add=JSON.parse(plain[k]);lsSet(k,Object.assign({},add,cur));}catch(e){}}}
     for(const k of ["sos_tarifs","sos_astr_tarifs","sos_nav"]){if(plain[k]!=null&&localStorage.getItem(k)==null)localStorage.setItem(k,plain[k]);}
     for(const k of KV_BIG){if(plain[k]!=null&&(await bigGet(k))==null){try{await bigSave(k,JSON.parse(plain[k]));}catch(e){}}}
-    if(enc.sos_sync&&SEC.key){try{const cur=await secGet("sos_sync",null);if(!cur||!cur.url)await secPut("sos_sync",enc.sos_sync);}catch(e){}}
+    if(enc.sos_sync&&SEC.key){try{const cur=await secGet("sos_sync",null);if(!cur||!cur.url)await secPut("sos_sync",{v:2,url:enc.sos_sync.url||"",secret:enc.sos_sync.secret||"",device:enc.sos_sync.device||""});}catch(e){}} /* 01/01/2027 : jamais l'état de synchronisation d'un autre appareil */
     return n+" ligne(s) de journal ajoutée(s), tournée et réglages fusionnés.";
   }
   for(const [k,v] of Object.entries(enc)){if(k==="sos_ident"&&!SEC.key)continue;if(k==="sos_ai")continue; /* v41 : la clé API ne vient jamais d'un fichier */if(SEC.key)await secPut(k,v);else{try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}}
   for(const [k,v] of Object.entries(plain)){if(!BAK_PLAIN.includes(k))continue;try{if(KV_BIG.includes(k))await bigSave(k,JSON.parse(v));else localStorage.setItem(k,v);}catch(e){storeFail(k,e);}}
+  try{if(SEC.key){const sy=await secGet("sos_sync",null);if(sy&&sy.url){delete sy.since;delete sy.devId;await secPut("sos_sync",sy);}}}catch(e){} /* 01/01/2027 : après un remplacement, tout est relu du tableau (nouvel identifiant d'appareil) */
   return "Données remplacées par la sauvegarde.";
 }
 function backupMarkDone(){try{localStorage.setItem("sos_lastbackup",String(Date.now()));localStorage.removeItem("sos_backup_snooze");}catch(e){}}
