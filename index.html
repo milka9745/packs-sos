@@ -8155,6 +8155,7 @@ function planning_(from,to){ const c = cal_(); const a = new Date(from+"T00:00:0
 function doPost(e){
   let d; try{ d = JSON.parse((e && e.postData && e.postData.contents) || "{}"); }catch(x){ return out_({ok:false,error:"requête illisible"}); }
   if(d.secret!==SECRET) return out_({ok:false,error:"mot de passe incorrect"});
+  if(Number(d.v)!==2) return out_({ok:false,error:"script de synchronisation en version 2 : mettez l'application à jour sur cet appareil (rien n'a été envoyé ni modifié)"});
   if(d.action==="planning"){ try{ return out_({ok:true,v:2,planning:planning_(d.planning_from||d.from,d.planning_to||d.to)}); }catch(x){ return out_({ok:false,error:String(x&&x.message||x)}); } }
   const lock = LockService.getScriptLock(); lock.waitLock(25000);
   try{
@@ -8186,7 +8187,7 @@ function syncHTML(){const sec=SYNC.secret||Array.from(crypto.getRandomValues(new
   <details class="opt" ${on?"":"open"}><summary><span class="ot">Mise en place (une fois, 10 minutes) — ou remise à jour du script</span></summary><div class="dcard">
    <ol class="syol"><li>Sur sheets.google.com, créez un tableau vide nommé par exemple « Journal Packs SOS » (ou reprenez celui de l'ancienne synchronisation).</li>
    <li>Menu <b>Extensions → Apps Script</b>. Effacez le contenu, puis collez le script : <button type="button" class="btn s sm" id="sy_copy">Copier le script</button> (il contient déjà votre mot de passe). Si un ancien script était en place, remplacez-le entièrement.</li>
-   <li>En haut à droite : <b>Déployer → Nouveau déploiement</b> → type <b>Application web</b> → Exécuter en tant que : <b>Moi</b> → Qui a accès : <b>Tout le monde</b> → Déployer. Autorisez l'accès quand Google le demande (c'est votre propre script). Ancien script déjà déployé : <b>Déployer → Gérer les déploiements → ✎ → Nouvelle version</b> → Déployer, l'adresse ne change pas.</li>
+   <li>En haut à droite : <b>Déployer → Nouveau déploiement</b> → type <b>Application web</b> → Exécuter en tant que : <b>Moi</b> → Qui a accès : <b>Tout le monde</b> → Déployer. Autorisez l'accès quand Google le demande (c'est votre propre script). Ancien script déjà déployé : <b>Déployer → Gérer les déploiements → ✎ → Nouvelle version</b> → Déployer, l'adresse ne change pas ; un appareil resté sur l'ancienne version de l'application affiche alors « script en version 2 : mettez l'application à jour » et n'envoie plus rien jusqu'à sa mise à jour (son journal n'est pas touché).</li>
    <li>Copiez l'<b>URL de l'application web</b> (elle se termine par <code>/exec</code>) et collez-la ci-dessous, puis « Enregistrer » et « Synchroniser maintenant ».</li>
    <li>Sur chaque autre appareil : même profil activé (phrase maître), même adresse, même mot de passe, un nom d'appareil différent. Si vous refaites votre profil (« Modifier mon profil »), l'adresse et le mot de passe voyagent dans le profil : un nouvel appareil est synchronisé dès l'activation.</li>
    <li><b>Planning des gardes (agenda)</b> : le script lit l'agenda <code>drmdeie@sos45.com</code> (événements jour entier « B md », « EN md », « N md », « A+N md »). Créez le tableau <b>avec ce compte sos45</b>, ou partagez l'agenda des gardes avec le compte qui possède le tableau. À la première lecture, Google demande une autorisation « Agenda » : redéployez (Gérer les déploiements → Nouvelle version).</li></ol></div></details>

@@ -4,10 +4,11 @@ Demande du médecin : « que sur mon téléphone ou sur ordinateur tous les jour
 consultation, peu importe où, soient synchronisés, pour faire la comptabilité de façon juste et corriger peu importe l'ordi ou le téléphone ».
 Deux (puis trois) appareils = contextes de navigateur séparés, même profil fictif (même clé bk) ; le script Apps Script est simulé en Python (même logique :
 la version la plus récente gagne, srv croissant, pages, lignes de l'appareil demandeur exclues). Patients fictifs. Lancer : python tests/test_sync_v2.py"""
-import asyncio, os, sys, json, subprocess, time, base64
+import asyncio, os, sys, json, subprocess, time, base64, io, tempfile
 from playwright.async_api import async_playwright
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PORT=8890; B=f"http://localhost:{PORT}/"
+PORT=8890; SITE=(sys.argv[1].strip("/")+"/") if len(sys.argv)>1 and sys.argv[1].strip("/") else ""  # sous-dossier facultatif : « test » pour le canal de test
+B=f"http://localhost:{PORT}/{SITE}"
 URL="https://script.google.com/macros/s/TESTSYNC/exec"; SECRET="motdepasse-essai"
 BK=base64.b64encode(bytes(range(32))).decode()
 STAMP="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="
@@ -23,6 +24,7 @@ class FakeSheet:
     def handle(self,body):
         self.calls+=1; self.last_body=body
         if body.get("secret")!=self.secret: return {"ok":False,"error":"mot de passe incorrect"}
+        if body.get("v")!=2: return {"ok":False,"error":"script de synchronisation en version 2 : mettez l'application à jour sur cet appareil (rien n'a été envoyé ni modifié)"}
         if self.version!=2: return {"ok":True,"v":1,"rows":[]}
         mx=max([x["srv"] for x in self.rows.values()]+[0]); srv=max(int(time.time()*1000),mx+1)
         dev=str(body.get("dev") or ""); name=str(body.get("device") or ""); saved=skipped=0
@@ -86,7 +88,9 @@ async def device(ctx,uid,name,profile=True,dialogs=None):
     on=await page.evaluate(CONFIG,{"url":URL,"secret":SECRET,"name":name}); assert on,"synchronisation non configurée"
     return page,errors
 async def sync(page):
-    await page.evaluate("()=>syncNow(false)"); return await page.evaluate("()=>({status:SYNC.status,err:SYNC.err,stat:SYNC.stat,since:SYNC.since,dirty:Object.keys(SYNC.dirty).length})")
+    # une synchronisation automatique (4 s après une écriture, période) peut être en cours : on attend sa fin dans la page, puis on lance la nôtre
+    # dans le même tour JavaScript (syncNow pose busy avant son premier await : aucun croisement possible)
+    return await page.evaluate("async()=>{for(let i=0;i<300&&SYNC.busy;i++)await new Promise(r=>setTimeout(r,50));await syncNow(false);return {status:SYNC.status,err:SYNC.err,stat:SYNC.stat,since:SYNC.since,dirty:Object.keys(SYNC.dirty).length};}")
 def mt_of(rows,rid): return rows[rid]["mt"] if rid in rows else None
 
 async def main():
@@ -196,6 +200,14 @@ async def main():
             await C.fill("#sy_url","https://script.google.com/macros/s/NOUVEAU/exec"); await C.click("#sy_save"); await C.wait_for_timeout(300)
             rc=await C.evaluate("()=>({since:SYNC.since,dirty:Object.keys(SYNC.dirty).length,shadow:Object.keys(SYNC.shadow).length,url:SYNC.url})")
             ok("C change l'adresse du tableau : point de reprise à zéro et toutes les empreintes repassent « à envoyer » (le nouveau tableau recevra tout)",rc["since"]==0 and rc["dirty"]>=rc["shadow"]>=1 and rc["url"].endswith("NOUVEAU/exec"),rc)
+            # ---- 15. le script Apps Script v2 lui-même (texte du bouton « Copier le script ») : banc d'essai Node, tableau Google simulé (tests/sync_script_harness.js)
+            script=await A.evaluate("()=>syncScript('secret-essai')")
+            td=tempfile.mkdtemp(prefix="sync_script_"); sp=os.path.join(td,"script.gs.js"); io.open(sp,"w",encoding="utf-8",newline="").write(script)
+            pr=subprocess.run(["node",os.path.join(ROOT,"tests","sync_script_harness.js"),sp],capture_output=True,text=True,encoding="utf-8",timeout=60)
+            try: pts=json.loads(pr.stdout.strip().splitlines()[-1])
+            except Exception: pts=[]; ok("script v2 : banc d'essai Node exécutable",False,(pr.returncode,pr.stdout[-400:],pr.stderr[-800:]))
+            ok("script v2 : le texte généré contient le mot de passe, l'onglet « sync », doPost et doGet, aucun gabarit ${ } non remplacé","secret-essai" in script and '"sync"' in script and "function doPost" in script and "function doGet" in script and "${" not in script)
+            for nm,cond,info in pts: ok("script v2 : "+nm,cond,info)
             ok("aucune erreur JavaScript sur les appareils",not errA and not errB and not errC and not errD,(errA[:2],errB[:2],errC[:2],errD[:2]))
             await b.close()
     finally: srv.terminate()
