@@ -223,7 +223,15 @@ async def run(width,height,label):
         ok(label+" RPPS : présent dans l'en-tête de chaque page imprimée de la fiche (goutte)",hd["heads"]>=1 and hd["withRpps"]==hd["heads"] and hd["heads"]==hd["pages"],(hd["pages"],hd["heads"],hd["withRpps"]))
         ok(label+" RPPS : sans numéro, l'en-tête ne montre que l'Adeli ; « N° RPPS : 10 000 000 000 » est normalisé en 11 chiffres",hd["none"]=="Adeli 00 0 00000 0" and hd["norm"]==["10000000000","10000000000",""],(hd["none"],hd["norm"]))
         fb=await page.evaluate("()=>{const r=[];const st='data:image/png;base64,iVBORw0KGgo=';identApply({nom:DOCTOR_KIT_DEFAULT.nom,adeli:'Adeli 00 0 00000 0',assoc:[],stamp:st});r.push(IDENT.on,IDENT.rpps===rppsNorm(DOCTOR_KIT_DEFAULT.rpps||''),identLine()==='Adeli 00 0 00000 0'+(DOCTOR_KIT_DEFAULT.rpps?' · RPPS '+rppsNorm(DOCTOR_KIT_DEFAULT.rpps):''));identApply({nom:'Docteur AUTRE',adeli:'Adeli 00 0 00000 0',assoc:[],stamp:st});r.push(IDENT.rpps);identApply(null);r.push(IDENT.on,DOCTOR.rpps,DOCTOR.nom);return r;}")
-        ok(label+" RPPS : un profil ancien au nom de l'en-tête adopte le RPPS de l'en-tête (vide tant qu'il n'est pas renseigné), un autre nom n'en reçoit aucun, état SPÉCIMEN restauré",fb[0] is True and fb[1] is True and fb[2] is True and fb[3]=="" and fb[4] is False and fb[5]=="" and fb[6]=="Docteur SPÉCIMEN",fb)
+        ok(label+" RPPS : un profil ancien au nom de l'en-tête adopte le RPPS de l'en-tête (renseigné le 01/01/2027), un autre nom n'en reçoit aucun, état SPÉCIMEN restauré",fb[0] is True and fb[1] is True and fb[2] is True and fb[3]=="" and fb[4] is False and fb[5]=="" and fb[6]=="Docteur SPÉCIMEN",fb)
+        # 01/01/2027 — valeur d'en-tête renseignée : garde-fou contre une faute de frappe (11 chiffres, 10… = médecin, clé de Luhn du RPPS)
+        def luhn_ok(s):
+            t=0
+            for i,c in enumerate(reversed(s)):
+                d=int(c)*(2 if i%2 else 1); t+=d-9 if d>9 else d
+            return s.isdigit() and t%10==0
+        kr=await page.evaluate("()=>String(DOCTOR_KIT_DEFAULT.rpps||'')")
+        ok(label+" RPPS de l'en-tête : renseigné, 11 chiffres, commence par 10 (médecin), clé de Luhn valide, adopté tel quel par le profil à ce nom",len(kr)==11 and kr.startswith("10") and luhn_ok(kr) and fb[1] is True and fb[2] is True,kr)
         # Bloc 6 — Dermatologie
         nb6=await page.evaluate("PACKS_V40_B6.filter(np=>PACKS.some(p=>p===np)).length"); ok(label+" bloc 6 : 22 packs chargés",nb6==22,nb6)
         old=await page.evaluate("PACKS.flatMap(p=>p.s.filter(sh=>sh.k!=='memo'&&sh.k!=='interp').flatMap(sh=>sh.l.filter(l=>!(l&&l.jr)).map(l=>typeof l==='string'?l:(l.t||'')))).filter(t=>/FUCIDINE 2 % crème|TRANSVERCID|LAMISIL 250|EMERADE|PRIODERM|JOSACINE \d|PÉDIAZOLE|MOTILIUM 10|BUCCOLAM|ALOPLASTINE|CALMOSINE|MOVICOL enfant|KÉTODERM 2 % gel moussant|gel en récipient unidose/.test(t))")

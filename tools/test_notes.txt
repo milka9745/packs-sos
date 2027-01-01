@@ -1,3 +1,4 @@
+Profil (01/01) : le n° RPPS de l'en-tête est renseigné : il s'imprime à côté de l'Adeli sur chaque feuille sans rien saisir, dès que votre profil est actif.
 Tournée (29/12) : votre position réelle est clairement visible sur la carte (point bleu « Moi » avec halo et cercle de précision), suivie en direct et cadrée avec toutes les visites ; bouton ⌖ pour vous recadrer ; l'itinéraire repart de là où vous êtes.
 Profil (24/12) : le n° RPPS s'imprime à côté de l'Adeli sur chaque feuille ; saisie dans Journal → Sécurité → « Modifier nom, Adeli, RPPS, associés » (profil rechiffré, image de signature gardée), puis nouveau profil.json à déposer.
 Crise de goutte (21/12) : COLCHIMAX coché en premier choix avec la décroissance écrite jour par jour (dose réduite visible) ; colchicine seule au même schéma en deuxième choix si la pharmacie n'en a pas, allaitement, glaucome ou prostate.

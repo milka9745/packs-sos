@@ -10,7 +10,9 @@ def ok(name,cond,info=""):
 PORT=8772
 DICT="Vient pour fièvre depuis hier, toux sèche. Pas de dyspnée. TA 12/7, pouls 90, température 38,6. Gorge rouge. Diagnostic rhinopharyngite."
 
+HORLOGE="(function(){const R=window.__RealDate||window.Date;window.__RealDate=R;const b=new R(2026,9,16,14,0,0,0);const T0=b.getTime(),t0=R.now();function FD(...a){if(!(this instanceof FD))return String(new R(T0+(R.now()-t0)));return Reflect.construct(R,a.length?a:[T0+(R.now()-t0)],FD);}FD.prototype=R.prototype;Object.setPrototypeOf(FD,R);FD.now=()=>T0+(R.now()-t0);window.Date=FD;})();"  # 01/01/2027 : jour du scénario (16/10/2026, 14:00), quelle que soit la date réelle : les patients fictifs sont nés un 1er janvier et changeaient d'âge au nouvel an
 async def unlock(page,first=True):
+    await page.add_init_script(HORLOGE)
     await page.add_init_script("try{localStorage.setItem('sos_xpsug','true');if(localStorage.getItem('sos_xp')===null)localStorage.setItem('sos_xp','false')}catch(e){}")  # écran complet (l'Express a sa suite : test_express.py)
     await page.goto(f"http://localhost:{PORT}/index.html")
     if first:

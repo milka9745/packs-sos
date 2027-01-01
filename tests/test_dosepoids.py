@@ -10,7 +10,9 @@ results=[]
 def ok(name,cond,info=""):
     results.append((name,bool(cond),info)); print(("OK  " if cond else "FAIL"),name,"" if cond else str(info)[:600])
 PORT=8806
+HORLOGE="(function(){const R=window.__RealDate||window.Date;window.__RealDate=R;const b=new R(2026,9,18,14,0,0,0);const T0=b.getTime(),t0=R.now();function FD(...a){if(!(this instanceof FD))return String(new R(T0+(R.now()-t0)));return Reflect.construct(R,a.length?a:[T0+(R.now()-t0)],FD);}FD.prototype=R.prototype;Object.setPrototypeOf(FD,R);FD.now=()=>T0+(R.now()-t0);window.Date=FD;})();"  # 01/01/2027 : jour du scénario (18/10/2026, 14:00), quelle que soit la date réelle : les patients fictifs sont nés un 1er janvier et changeaient d'âge au nouvel an
 async def unlock(page,uid,xp):
+    await page.add_init_script(HORLOGE)
     await page.add_init_script(f"try{{localStorage.setItem('sos_xpsug','true');localStorage.setItem('sos_xp','{'true' if xp else 'false'}')}}catch(e){{}}")
     await page.goto(f"http://localhost:{PORT}/index.html"); await page.wait_for_selector("#uid",timeout=15000)
     await page.fill("#uid",uid); await page.fill("#pin1","1234"); await page.fill("#pin2","1234")

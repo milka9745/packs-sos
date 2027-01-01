@@ -2257,8 +2257,8 @@ body.phone .jhead>span:empty{display:none}
 </script>
 <script>
 /* ============ DONNÉES ============ */
-/* rpps : n° RPPS du prescripteur (11 chiffres), donnée publique de l'en-tête papier comme le nom et l'Adeli (24/12/2026) ; adopté à l'activation d'un profil qui porte ce nom et n'a pas encore de RPPS */
-const DOCTOR_KIT_DEFAULT = {rpps:"", nom:"Docteur Mickaël DEIE", adeli:"Adeli 45 1 05287 2",
+/* rpps : n° RPPS du prescripteur (11 chiffres), donnée publique de l'en-tête papier comme le nom et l'Adeli (24/12/2026) ; adopté à l'activation d'un profil qui porte ce nom et n'a pas encore de RPPS. Renseigné le 01/01/2027 à la demande du médecin (« saisis-le toi-même ») : 11 derniers chiffres de l'identifiant national de sa carte CPS (préfixe 8 = RPPS, FAQ ANS « Où trouver mon identifiant national »), clé de Luhn valide */
+const DOCTOR_KIT_DEFAULT = {rpps:"10101870896", nom:"Docteur Mickaël DEIE", adeli:"Adeli 45 1 05287 2",
  assoc:["Docteur Grégory BRAMI","Docteur Betty GALTIER","Docteur François CHAMPOMIER","Docteur Jean Baptiste DOIZY","Docteur Arslan BEKHECHI","Docteur Barbara PICART","Docteur Christelle NOUBOUG"]}; /* pré-remplissage du kit d'identité : données publiques de l'en-tête papier (v39) */
 const DOCTOR_DEMO = {nom:"Docteur SPÉCIMEN", adeli:"", rpps:"", assoc:[]};
 const DOCTOR = {nom:DOCTOR_DEMO.nom, adeli:"", rpps:"", assoc:[]}; /* rempli par le kit d'identité chiffré après activation (v39) */
