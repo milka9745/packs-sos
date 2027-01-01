@@ -1,6 +1,6 @@
 # Fiches MccMissionSG et tournée sans question (09/11/2026)
 
-34/34 tests OK
+40/40 tests OK
 
 - OK source : « Intégrer au mieux » et « En fin de tournée » retirés des nouvelles demandes
 - OK source : état « Entre deux » retiré du fil, intégration automatique et lecture par intitulés présentes
@@ -15,6 +15,12 @@
 - OK fiches : ancienne présentation (texte collé, nom en tête) : « DUPONT » / « MARIE », « Née le » → F, motif après « N° INTERVENTION », note
 - OK fiches : ancienne présentation Android (intitulés en minuscules) : « DUBOIS » / « CLAIRE », téléphone patient, motif, accès
 - OK fiches : fiche d'un autre jour : « MARTIN » / « PAUL », motif « GARDE A VUE », mention « repositionnée par » ignorée, heure d'appel trop ancienne → attente affichée (1h40m) utilisée
+- OK fiches : 01/01/2027 : intitulé « INFORMATIONS PATIENT » mal lu par l'OCR (« INFURIVIAIIUINOD FATIEINI L ») → reconnu comme intitulé, nom = la ligne suivante (« DURAND » / « MARIE »), rien de l'en-tête ni de l'intitulé, aucune alerte
+- OK fiches : second mot de l'intitulé déformé (« INFORMATIONS PATIEINI ») ou l lu pour I (« lNFORMATlONS PATlENT ») → même lecture
+- OK fiches : intitulé illisible (symboles) et en-tête « CH G » : sans intitulé, le nom est la ligne en capitales la plus proche au-dessus de la date de naissance (« DURAND » / « MARIE »), jamais « CH G »
+- OK fiches : intitulé mal lu et ligne du nom illisible → nom vide et « nom non lu » : l'intitulé mal lu n'est jamais pris pour le nom
+- OK fiches : vrais noms proches de l'intitulé (« INFANTINO PATRICK », « INFANTINO FATIMA ») lus comme noms sous un intitulé net ; « WILLIAMSON LILIAN » sans intitulé : lu, sans alerte
+- OK fiches : nom lu avec quatre voyelles de suite (« DURAIIUIAND ») : gardé mais signalé « nom peut-être mal lu » ; intitulé mal lu et nom sur la même ligne → nom = le reste de la ligne
 - OK tournée 375 : départ : visite en cours, barre « En route »
 - OK tournée 375 : 1re demande (fiche collée) : intégrée d'elle-même, sans question — dans l'ordre, plus « nouvelle », information d'intégration
 - OK tournée 375 : 1re demande : carte « Nouvelle demande » = une ligne « intégrée en Ne position, + N min sur la fin de tournée », rang conforme à l'ordre

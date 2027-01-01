@@ -1,10 +1,10 @@
 {
-  "version": "42o",
+  "version": "42p",
   "date": "2027-01-01",
   "notes": [
-    "Profil : votre n° RPPS est maintenant renseigné dans l'application. Il s'imprime à côté de l'Adeli sur chaque feuille (ordonnances, certificats, courriers) dès que votre profil est actif, sans rien saisir.",
-    "Le numéro inscrit est celui de votre carte CPS (les 11 chiffres qui suivent le 8 de la première ligne), contrôlé par sa clé. Un RPPS déjà saisi dans « Modifier nom, Adeli, RPPS, associés » garde la priorité.",
-    "En mode SPÉCIMEN (profil non activé) ou avec un profil à un autre nom, rien ne change : aucun RPPS n'est imprimé."
+    "Synchronisation entre appareils : le téléphone et l'ordinateur partagent un seul journal par votre tableau Google, chiffré de bout en bout (rien de lisible chez Google) : patients vus, gardes, astreintes, rapprochements, planning manuel et tarifs ; une correction faite sur l'un arrive sur l'autre.",
+    "Réglage : Journal → « Synchronisation entre appareils » : collez l'adresse du script et son mot de passe (les mêmes que sur le canal test), nommez l'appareil, « Enregistrer » puis « Synchroniser maintenant ». Les patients déjà envoyés depuis le canal test rejoignent ce journal.",
+    "Fiches de régulation : sur une capture dont l'intitulé « INFORMATIONS PATIENT » est mal lu, ce texte déformé n'est plus pris pour le nom du patient (le nom est la ligne qui suit) ; un nom douteux est signalé « à vérifier »."
   ],
-  "label": "42o · 01/01 11:07"
+  "label": "42p · 01/01 15:50"
 }

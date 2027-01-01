@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """09/11/2026 — fiches MccMissionSG (nouvelle et ancienne présentation) et tournée sans question.
 1. parseFiche : nom = ligne sous « INFORMATIONS PATIENT » (noms composés, prénoms multiples, ligne illisible → vide et signalée), zones repérées par leurs intitulés,
+   01/01/2027 : intitulé mal lu par l'OCR (« INFURIVIAIIUINOD FATIEINI ») reconnu quand même, sans intitulé nom = ligne la plus proche au-dessus de la date, nom douteux signalé,
    heure d'appel et attente lues dans « INTERVENTION » (alerte « attend depuis plus de 2 h », rang dans la tournée).
 2. Tournée (iPhone 375 px) : trois demandes successives intégrées d'elles-mêmes, carte à une ligne (Appeler, Priorité), « Rendre à la régulation » dans « Plus »,
    recalcul silencieux au retrait et à la validation, ligne discrète quand l'ordre change.
@@ -69,6 +70,7 @@ async def net(ctx):
 # Fiches fictives, construites dans la page (dates relatives à l'heure courante) : nouvelle présentation (n1 à n4), ancienne (o1 à o3)
 FICHES_JS=r"""()=>{const pad=n=>String(n).padStart(2,"0");const dt=ts=>{const d=new Date(ts);return pad(d.getDate())+"/"+pad(d.getMonth()+1)+"/"+d.getFullYear()+" "+pad(d.getHours())+":"+pad(d.getMinutes());};
  const now=Date.now();const t127=now-127*60000,t45=now-45*60000,t150=now-150*60000;
+ const gt="\nTél patient 06 11 22 33 44\nINTERVENTION\n"+dt(t45)+" 0h45m\nTOUX / GENE RESP ADULTE\nPARTICULIER\nADRESSE PATIENT\n3 RUE DES CARMES\n45000 ORLEANS";
  const T={
   n1:"Auto-Régulation / Visite\nCH G\nINFORMATIONS PATIENT\nDUPONT-MARTIN Jean-Pierre Marie\nNé(e) le 03/04/1958 – 68 A\nTél patient 06 12 34 56 78\nINTERVENTION\n"+dt(t127)+" 2h7m\nDL TETE / FIEVRE\nfièvre depuis hier soir, céphalées, pas de raideur de nuque\nPARTICULIER\nADRESSE PATIENT\n3 RUE DES CARMES\n45000 ORLEANS\nEtg / Por",
   n2:"CH G\nINFORMATIONS PATIENT\nLE GOFF LOUIS GABRIEL\nNé(e) le 12/05/2019 – 7 A\nTél patient\n06 98 76 54 32\nINTERVENTION\n"+dt(t45)+"\n0h45m\nOTITE\nenfant fébrile, pleure la nuit\nPARTICULIER\nADRESSE PATIENT\n8 RUE CHARLES BEAUHAIRE\n45140 SAINT-JEAN-DE-LA-RUELLE\nBat : C Etg : 4 Por : 12",
@@ -76,7 +78,17 @@ FICHES_JS=r"""()=>{const pad=n=>String(n).padStart(2,"0");const dt=ts=>{const d=
   n4:"INFORMATIONS PATIENT\nDUPONT Jean ♂\nNé(e) le 05/06/1970 – 56 A\nTél patient 06 00 11 22 33\nINTERVENTION\n"+dt(t45)+" 0h45m\nTOUX\nPARTICULIER\nADRESSE PATIENT\n10 RUE DE BOURGOGNE\n45000 ORLEANS",
   o1:"DUPONT MARIE\nNée le 05/06/1990 - 36 A\nTél patient 06 12 34 56 78\nAdresse patient : 3 rue de la Gare\n45000 ORLEANS\nN° INTERVENTION 26110300123\nDL CHEVILLE\nchute dans l'escalier hier soir",
   o2:"Mission en cours\nInformations patient\nDUBOIS CLAIRE\nNée le 12/05/1958 - 68 A\nTél. patient\n02 38 00 11 22\nTél. appelant\n06 12 34 56 78\nIntervention\nDOULEUR ABDOMINALE\nCommentaire : sonner au 2e\nAdresse :\n14 AVENUE DES PINS\n45100 ORLÉANS-LA-SOURCE\nBat : C Etg : 4 Por : 12",
-  o3:"INFORMATIONS PATIENT\nMARTIN PAUL\nNé(e) le 03/04/1990 - 36 A\nTél patient Tél appelant\n06 11 22 33 44 06 11 22 33 44\nINTERVENTION\n15/10/2026 19:51 1h40m\nGARDE A VUE\nATTENTION, ADRESSE REPOSITIONNEE PAR\nDURAND ALAIN LE 01/02/2025 10:11:12\nOPJ EXEMPLE\nPOLICE\nADRESSE PATIENT\n12 RUE DES LILAS,\n45000, ORLÉANS"};
+  o3:"INFORMATIONS PATIENT\nMARTIN PAUL\nNé(e) le 03/04/1990 - 36 A\nTél patient Tél appelant\n06 11 22 33 44 06 11 22 33 44\nINTERVENTION\n15/10/2026 19:51 1h40m\nGARDE A VUE\nATTENTION, ADRESSE REPOSITIONNEE PAR\nDURAND ALAIN LE 01/02/2025 10:11:12\nOPJ EXEMPLE\nPOLICE\nADRESSE PATIENT\n12 RUE DES LILAS,\n45000, ORLÉANS",
+  g1:"Auto-Régulation / Visite\nCH G\nINFURIVIAIIUINOD FATIEINI L\nDURAND MARIE\nNé(e) le 03/04/1939 – 87 A"+gt,
+  g2:"CH G\nINFORMATIONS PATIEINI\nDURAND MARIE\nNé(e) le 03/04/1939 – 87 A"+gt,
+  g3:"Auto-Régulation / Visite\nCH G\n▮▮▮▮▮▮ ▮▮▮▮\nDURAND MARIE\nNé(e) le 03/04/1939 – 87 A"+gt,
+  g4:"CH G\nINFURIVIAIIUINOD FATIEINI\n▮▮▮▮ ▮▮\nNé(e) le 03/04/1939 – 87 A"+gt,
+  g5a:"INFORMATIONS PATIENT\nINFANTINO PATRICK\nNé(e) le 03/04/1960 – 66 A"+gt,
+  g5b:"INFORMATIONS PATIENT\nINFANTINO FATIMA\nNé(e) le 03/04/1960 – 66 A"+gt,
+  g6:"WILLIAMSON LILIAN\nNée le 05/06/1990 - 36 A\nTél patient 06 12 34 56 78\nAdresse patient : 3 rue de la Gare\n45000 ORLEANS\nN° INTERVENTION 26110300123\nDL CHEVILLE",
+  g7:"INFORMATIONS PATIENT\nDURAIIUIAND MARIE\nNé(e) le 03/04/1939 – 87 A"+gt,
+  g9:"INFURIVIAIIUINOD FATIEINI DURAND MARIE\nNé(e) le 03/04/1939 – 87 A"+gt,
+  g10:"CH G\nlNFORMATlONS PATlENT\nDURAND MARIE\nNé(e) le 03/04/1939 – 87 A"+gt};
  const out={now,t127,t45,t150,T};for(const k in T){const f=parseFiche(T[k]);out[k]={nom:f.nom,prenom:f.prenom,ddn:f.ddn,age:f.ageAff,tel:f.tel,tel2:f.tel2,motif:f.motif,note:f.note,addr:f.addr,bat:f.bat,regTs:f.regTs,att:f.attente,W:ficheCheck(f),sexe:f.sexe};}
  return out;}"""
 
@@ -130,6 +142,14 @@ async def run():
             ok(L+"ancienne présentation (texte collé, nom en tête) : « DUPONT » / « MARIE », « Née le » → F, motif après « N° INTERVENTION », note",o1["nom"]=="DUPONT" and o1["prenom"]=="MARIE" and o1["sexe"]=="f" and o1["motif"]=="DL CHEVILLE" and "escalier" in o1["note"] and "INTERVENTION" not in o1["note"],{k:o1[k] for k in ("nom","prenom","sexe","motif","note")})
             ok(L+"ancienne présentation Android (intitulés en minuscules) : « DUBOIS » / « CLAIRE », téléphone patient, motif, accès",o2["nom"]=="DUBOIS" and o2["prenom"]=="CLAIRE" and o2["tel"]=="0238001122" and o2["motif"]=="DOULEUR ABDOMINALE" and o2["bat"]=="Bât. C · Étage 4 · Porte 12" and "PINS" in o2["addr"],{k:o2[k] for k in ("nom","prenom","tel","motif","bat","addr")})
             ok(L+"fiche d'un autre jour : « MARTIN » / « PAUL », motif « GARDE A VUE », mention « repositionnée par » ignorée, heure d'appel trop ancienne → attente affichée (1h40m) utilisée",o3["nom"]=="MARTIN" and o3["prenom"]=="PAUL" and o3["motif"]=="GARDE A VUE" and "DURAND" not in o3["note"] and o3["att"]==100 and o3["regTs"] is not None and abs(o3["regTs"]-(F["now"]-100*60000))<60000,{k:o3[k] for k in ("nom","prenom","motif","note","att","regTs")})
+            g1,g2,g3,g4=F["g1"],F["g2"],F["g3"],F["g4"]
+            ok(L+"01/01/2027 : intitulé « INFORMATIONS PATIENT » mal lu par l'OCR (« INFURIVIAIIUINOD FATIEINI L ») → reconnu comme intitulé, nom = la ligne suivante (« DURAND » / « MARIE »), rien de l'en-tête ni de l'intitulé, aucune alerte",g1["nom"]=="DURAND" and g1["prenom"]=="MARIE" and g1["ddn"]=="03/04/1939" and g1["age"]==87 and g1["W"]==[] and g1["motif"].startswith("TOUX"),{k:g1[k] for k in ("nom","prenom","W","motif")})
+            ok(L+"second mot de l'intitulé déformé (« INFORMATIONS PATIEINI ») ou l lu pour I (« lNFORMATlONS PATlENT ») → même lecture",g2["nom"]=="DURAND" and g2["prenom"]=="MARIE" and g2["W"]==[] and F["g10"]["nom"]=="DURAND" and F["g10"]["prenom"]=="MARIE",{k:(g2[k],F["g10"][k]) for k in ("nom","prenom","W")})
+            ok(L+"intitulé illisible (symboles) et en-tête « CH G » : sans intitulé, le nom est la ligne en capitales la plus proche au-dessus de la date de naissance (« DURAND » / « MARIE »), jamais « CH G »",g3["nom"]=="DURAND" and g3["prenom"]=="MARIE" and "CH" not in g3["nom"] and g3["W"]==[],{k:g3[k] for k in ("nom","prenom","W")})
+            ok(L+"intitulé mal lu et ligne du nom illisible → nom vide et « nom non lu » : l'intitulé mal lu n'est jamais pris pour le nom",g4["nom"]=="" and g4["prenom"]=="" and "nom non lu" in g4["W"] and g4["ddn"]=="03/04/1939",{k:g4[k] for k in ("nom","prenom","W")})
+            g5a,g5b,g6,g7,g9=F["g5a"],F["g5b"],F["g6"],F["g7"],F["g9"]
+            ok(L+"vrais noms proches de l'intitulé (« INFANTINO PATRICK », « INFANTINO FATIMA ») lus comme noms sous un intitulé net ; « WILLIAMSON LILIAN » sans intitulé : lu, sans alerte",g5a["nom"]=="INFANTINO" and g5a["prenom"]=="PATRICK" and g5b["nom"]=="INFANTINO" and g5b["prenom"]=="FATIMA" and g6["nom"]=="WILLIAMSON" and g6["prenom"]=="LILIAN" and g5a["W"]==[] and g5b["W"]==[] and g6["W"]==[],{k:(g5a[k],g5b[k],g6[k]) for k in ("nom","prenom","W")})
+            ok(L+"nom lu avec quatre voyelles de suite (« DURAIIUIAND ») : gardé mais signalé « nom peut-être mal lu » ; intitulé mal lu et nom sur la même ligne → nom = le reste de la ligne",g7["nom"]=="DURAIIUIAND" and any("mal lu" in w for w in g7["W"]) and g9["nom"]=="DURAND" and g9["prenom"]=="MARIE" and g9["W"]==[],{k:(g7[k],g9[k]) for k in ("nom","prenom","W")})
             # ---------- 2. tournée : trois demandes successives ----------
             L="tournée 375 : "
             await page.evaluate(SET); await page.evaluate(CARD); await page.wait_for_timeout(400)

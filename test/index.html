@@ -2224,7 +2224,7 @@ body{padding-top:calc(var(--updh,0px) + var(--testh))!important}
 #updbar{top:var(--testh)!important}.printbar.top:not(.phone){top:var(--testh)!important}
 #main:has(>.drive){max-height:calc(100vh / var(--appz,1) - var(--testh))!important;max-height:calc(100dvh / var(--appz,1) - var(--testh))!important}
 @media print{#testbadge{display:none!important}body{padding-top:0!important}@page{margin:0}}</style></head>
-<body><div id="testbadge" aria-hidden="true">TEST · 42o.2 · 01/01 13:28</div><div id="webnoprint">Packs SOS : cette page ne s'imprime pas. Revenez dans Packs SOS et touchez « 🖨 Imprimer » (barre du bas) : les documents préparés s'impriment, une page A4 par feuille, sans adresse ni date du navigateur.</div>
+<body><div id="testbadge" aria-hidden="true">TEST · 42p.1 · 01/01 16:13</div><div id="webnoprint">Packs SOS : cette page ne s'imprime pas. Revenez dans Packs SOS et touchez « 🖨 Imprimer » (barre du bas) : les documents préparés s'impriment, une page A4 par feuille, sans adresse ni date du navigateur.</div>
 <div class="app">
 <aside>
   <div class="brand"><span>Packs SOS<small id="brand_sub">SOS Médecins Orléans — hors ligne</small></span></div>
@@ -16978,7 +16978,7 @@ try{PACKS.forEach(P=>{const meds=P.s.filter(sh=>sh.k==="med").flatMap(sh=>sh.l.m
 const APP_VERSION="41";
 /* 17/10/2026 : livraison affichée à l'écran (barre du haut, menu ⋯), jamais sur un document imprimé, un PDF ou le compte rendu ;
    « test » pour le dossier /test/ (tools/build_test.py), « main » pour l'outil de garde */
-const APP_BUILD={v:"42o.2",branch:"test",date:"01/01 13:28"};
+const APP_BUILD={v:"42p.1",branch:"test",date:"01/01 16:13"};
 function appVer(){return "v"+APP_BUILD.v;}
 function appVerFull(){return "v"+APP_BUILD.v+" · "+APP_BUILD.branch+" · "+APP_BUILD.date;}
 if(location.protocol.startsWith("http")&&"serviceWorker" in navigator){
@@ -20982,7 +20982,7 @@ function imageToCanvas(file,maxW){return new Promise((ok,ko)=>{const r=new FileR
   ok(cv);};img.onerror=()=>ko(new Error("image illisible"));img.src=String(r.result);};r.onerror=()=>ko(new Error("lecture impossible"));r.readAsDataURL(file);});}
 /* 16/10/2026 — lecture par zones : les intitulés (« Informations patient », « Tél patient », « Tél appelant », « Intervention », « Adresse ») sont repérés
    sur une première lecture, jamais par position fixe (iPhone, Android, toutes tailles) ; chaque zone est recadrée, contrastée et relue seule. */
-const ZONE_HEADS=[{k:"pat",re:/informations?\s+patient|identit[ée]\s+patient/i},{k:"tel",re:/t[ée]l(?:\.|[ée]phone)?\s*(?:du\s+)?(?:patient|appelant)/i},{k:"interv",re:/^\W*(intervention|motif)\b/i},{k:"adr",re:/^\W*adresse\b/i},{k:"acc",re:/^\W*(acc[eè]s|b[aâ]t(?:iment)?\b)/i}];
+const ZONE_HEADS=[{k:"pat",re:{test:l=>!!ficheHeadPat(l)||/informations?\s+patient|identit[ée]\s+patient/i.test(l)}},{k:"tel",re:/t[ée]l(?:\.|[ée]phone)?\s*(?:du\s+)?(?:patient|appelant)/i},{k:"interv",re:/^\W*(intervention|motif)\b/i},{k:"adr",re:/^\W*adresse\b/i},{k:"acc",re:/^\W*(acc[eè]s|b[aâ]t(?:iment)?\b)/i}];
 function ocrEnhance(src,crop,scale){const c=crop||{x:0,y:0,w:src.width,h:src.height};const k=scale||1;const cv=document.createElement("canvas");cv.width=Math.max(1,Math.round(c.w*k));cv.height=Math.max(1,Math.round(c.h*k));const g=cv.getContext("2d");g.imageSmoothingEnabled=true;g.drawImage(src,c.x,c.y,c.w,c.h,0,0,cv.width,cv.height);
   const im=g.getImageData(0,0,cv.width,cv.height),d=im.data,n=d.length/4;const L=new Uint8ClampedArray(n);let sum=0;for(let i=0;i<n;i++){const v=0.299*d[i*4]+0.587*d[i*4+1]+0.114*d[i*4+2];L[i]=v;sum+=v;}
   const inv=sum/n<128;const h=new Uint32Array(256);for(let i=0;i<n;i++)h[inv?255-L[i]:L[i]]++;let lo=0,hi=255,acc=0;for(let v=0;v<256;v++){acc+=h[v];if(acc>n*0.02){lo=v;break;}}acc=0;for(let v=255;v>=0;v--){acc+=h[v];if(acc>n*0.02){hi=v;break;}}if(hi-lo<20){lo=0;hi=255;}
@@ -21006,7 +21006,7 @@ function ficheCheck(f){const W=[];const cp=(String(f.addr||"").match(/\b(\d{5})\
   if(f.ddn){const m=/^(\d{2})\/(\d{2})\/(\d{4})$/.exec(f.ddn);const d=m?new Date(+m[3],+m[2]-1,+m[1]):null;if(!d||d.getMonth()!==+m[2]-1||d>new Date()||+m[3]<1900)W.push("date de naissance invalide ("+f.ddn+")");
     else if(f.ageAff!=null){const mo=ageFromDdn(f.ddn);const y=mo==null?null:Math.floor(mo/12);if(y!=null&&Math.abs(y-f.ageAff)>1)W.push("âge affiché "+f.ageAff+" ans ≠ "+y+" ans d'après la date de naissance");}}
   else W.push("date de naissance non lue");
-  if(!String(f.nom||"").trim())W.push("nom non lu");if(!String(f.motif||"").trim())W.push("motif à saisir");
+  if(!String(f.nom||"").trim())W.push("nom non lu");else if(ficheGarble(f.nom)||ficheGarble(f.prenom))W.push("nom peut-être mal lu, à vérifier sur la fiche");if(!String(f.motif||"").trim())W.push("motif à saisir");
   return W;}
 /* « Coller les fiches » : texte copié par le raccourci iOS « Fiches Packs » (reconnaissance d'Apple sur l'iPhone) ou sur Android (copie du texte d'une capture) */
 async function fichesPaste(){let t="";try{t=await navigator.clipboard.readText();}catch(e){t="";}
@@ -21022,8 +21022,18 @@ function ficheLabel(l){const c=String(l||"").replace(/[^A-Za-zÀ-ÿ0-9°º: ]/g,
    Sans cet intitulé (texte collé, ancienne présentation) : première ligne en capitales avant la date de naissance, comme avant.
    « INTERVENTION » : date et heure de l'appel puis attente (« 09/11/2026 14:32 2h7m ») → regTs de l'arrêt (alerte « attend depuis plus de 2 h », rang dans la tournée) ; « PARTICULIER » (type de lieu) n'est ni motif ni note. */
 const FICHE_HEADS={pat:/^\W*(?:informations?\s+(?:du\s+)?patient|identit[ée]\s+(?:du\s+)?patient)\b/i,interv:/^\W*(?:[A-Z0-9]{1,2}\s*)?(?:N\s*[°º]?|NO|N°)?\s*intervention\s*:?\s*[0-9 ]*$/i,adr:/^\W*adresse\b/i,tel:/^\W*t[ée]l(?:\.|[ée]phone)?\b/i,docs:/^\W*documents?\s+patient\b/i};
+/* 01/01/2027 (essai réel en garde : sur une capture, l'intitulé « INFORMATIONS PATIENT » lu « INFURIVIAIIUINOD FATIEINI » devenait le nom du patient) : l'intitulé du bloc patient est reconnu
+   même mal lu — premier mot « INF… » de 7 à 17 lettres puis « PATIENT » déformé (« FATIEINI », « PATIEN », « PAIIENT »), ou « INFORMATION(S) » exact suivi d'un mot en PA/FA de 5 à 9 lettres (« PATIEHT ») ; l, 1, | lus comme I et 0 comme O.
+   Un vrai nom (« INFANTINO PATRICK », « INFANTINO FATIMA ») ne remplit pas ces deux conditions. Retour : {rest} = ce qui suit l'intitulé sur la même ligne (nom parfois collé), sinon null. */
+const FICHE_PAT_FUZZY=/^\W*(?:[A-Z]{1,2}\s+)?(?:IN[FE][A-Z]{4,14}\s+(?:D[UE]\s+)?[PF]A[TI][IE]*[EI][NIM]+[TI]*|INFORMATIONS?\s+(?:D[UE]\s+)?[PF]A[A-Z]{3,7})(?![A-Z])\s*:?\s*/;
+function ficheHeadPat(l){const s=String(l||"");const m=FICHE_HEADS.pat.exec(s);if(m)return {rest:s.slice(m[0].length)};
+  const n=Array.from(s,ch=>{if(ch==="l"||ch==="|"||ch==="!"||ch==="1")return "I";if(ch==="0")return "O";const u=ch.toUpperCase();return u.length===ch.length?u:ch;}).join("");
+  const f=FICHE_PAT_FUZZY.exec(n);return f?{rest:s.slice(f[0].length)}:null;}
+/* lecture douteuse d'un nom : quatre voyelles de suite (« IVIAIIUI »), trois lettres identiques de suite, ou sept consonnes de suite — jamais un vrai nom, signe d'un texte mal lu */
+const FICHE_VOY="AEIOUYÀÂÄÉÈÊËÎÏÔÖÙÛÜ";const FICHE_GARB=[new RegExp("["+FICHE_VOY+"]{4,}"),/([A-ZÀ-Ý])\1\1/,new RegExp("[^"+FICHE_VOY+"]{7,}")];
+function ficheGarble(s){return String(s||"").toUpperCase().split(/[^A-ZÀ-Ý]+/).filter(Boolean).some(w=>FICHE_GARB.some(re=>re.test(w)));}
 const FICHE_MENT=/\b(reposition+[ée]e?s?|modifi[ée]e?s?|corrig[ée]e?s?|d[ée]plac[ée]e?s?|g[ée]olocalis[ée]e?s?|g[ée]ocod[ée]e?s?|valid[ée]e?s?|saisie?s?)\s+par\b/i;
-function ficheZones(lines){const heads=[];lines.forEach((l,i)=>{if(FICHE_MENT.test(l)||/reposition|modifi[ée]|corrig[ée]|d[ée]plac[ée]/i.test(l))return;for(const k in FICHE_HEADS){if(FICHE_HEADS[k].test(l)){heads.push({k,i});break;}}});
+function ficheZones(lines){const heads=[];lines.forEach((l,i)=>{if(FICHE_MENT.test(l)||/reposition|modifi[ée]|corrig[ée]|d[ée]plac[ée]/i.test(l))return;for(const k in FICHE_HEADS){if(k==="pat"?!!ficheHeadPat(l):FICHE_HEADS[k].test(l)){heads.push({k,i});break;}}});
   const z={};heads.forEach((h,n)=>{const end=n+1<heads.length?heads[n+1].i:lines.length;if(h.k==="interv"||!z[h.k])z[h.k]={start:h.i,end};});return z;} /* « N° INTERVENTION » peut être lu deux fois (étiquette du haut) : la dernière occurrence ouvre la zone du motif */
 function ficheNameLine(l){return String(l||"").replace(/[^A-Za-zÀ-ÿ' \-]/g," ").replace(/\s+/g," ").trim().split(" ").filter(x=>x.replace(/[^A-Za-zÀ-ÿ]/g,"").length>=2).join(" ").replace(/^[\-' ]+|[\-' ]+$/g,"");}
 const FICHE_CALL=/\b(\d{2})\/(\d{2})\/(\d{4})\b\s*(?:à|a|-|–|,)?\s*(\d{1,2})\s*[:h]\s*(\d{2})\b/i;
@@ -21043,12 +21053,15 @@ function parseFiche(txt){
   lines.forEach(l=>{let m;pre.lastIndex=0;while((m=pre.exec(l))){const n=m[0].replace(/\D/g,"");if(n.length===10&&!phones.includes(n))phones.push(n);}});pre.lastIndex=0;
   r.tel=phones[0]||"";r.tel2=phones[1]||"";
   const skip=/AUTO|R[EÉ]GUL|VISITE|M[EÉ]D\b|T[EÉ]L\b|ADRESSE|PATIENT|APPELANT|DOCUMENTS|INTERVENTION|BILAN|ALLERGIES|ATCD|TRAITEMENTS|TOUS|CONSULT/;
-  if(Z.pat){/* nom = la ligne qui suit l'intitulé (2 lignes au plus pour un nom long), jamais une ligne venue d'ailleurs ; icône de sexe ou caractère isolé retirés */
-    const hd=lines[Z.pat.start].replace(FICHE_HEADS.pat,"").replace(/^[\s:.\-–]+/,"");const cand=[];if(ficheNameLine(hd).length>=2)cand.push(hd);
+  if(Z.pat){/* nom = la ligne qui suit l'intitulé (2 lignes au plus pour un nom long), jamais une ligne venue d'ailleurs ; icône de sexe ou caractère isolé retirés ; 01/01/2027 : intitulé reconnu même mal lu (ficheHeadPat) */
+    const hp=ficheHeadPat(lines[Z.pat.start]);const hd=String(hp?hp.rest:"").replace(/^[\s:.\-–]+/,"");const cand=[];if(ficheNameLine(hd).length>=2)cand.push(hd);
     for(let i=Z.pat.start+1;i<Z.pat.end&&cand.length<2;i++){const l=lines[i];if(DATE.test(l)||/\bn[ée]e?\s*(?:\(\s*e\s*\))?\s*le\b/i.test(l)||/^\W*sexe\b/i.test(l))break;if(ficheLabel(l)||isTel(l))continue;if(cand.length&&/\d/.test(l))break;cand.push(l);}
     const nm=ficheNameLine(cand.join(" "));if(nm){const sp=patSplitGuess(nm);r.nom=sp.nom;r.prenom=sp.prenom;}}
-  else{const upTo=ddnIdx>0?ddnIdx:lines.length;
-    for(let i=0;i<upTo;i++){const l=lines[i].replace(/[^A-ZÀ-Ý' -]/g,"").replace(/\s+/g," ").trim();if(l.length>=4&&l.split(" ").length>=2&&!skip.test(l)&&l===l.toUpperCase()&&/[A-ZÀ-Ý]{2,}/.test(l)){const sp=patSplitGuess(l);r.nom=sp.nom;r.prenom=sp.prenom;break;}}} /* 09/11/2026 : particules gardées avec le nom (« DE LA FONTAINE JEAN-PIERRE ») */
+  else{/* sans intitulé lisible : ligne en capitales de deux mots au moins, hors étiquettes et lectures douteuses (ficheGarble) ; 01/01/2027 : la plus proche au-dessus de la date de naissance (3 lignes au plus : un en-tête « CH G » ou un intitulé illisible placés avant ne sont plus pris), à défaut la première comme avant ; caractère isolé retiré (ficheNameLine) */
+    const upTo=ddnIdx>0?ddnIdx:lines.length;const cands=[];
+    for(let i=0;i<upTo;i++){const l=lines[i].replace(/[^A-ZÀ-Ý' -]/g,"").replace(/\s+/g," ").trim();if(l.length>=4&&l.split(" ").length>=2&&!skip.test(l)&&l===l.toUpperCase()&&/[A-ZÀ-Ý]{2,}/.test(l)&&!ficheGarble(l))cands.push({i,l});}
+    const c=(ddnIdx>0?cands.filter(x=>x.i>=ddnIdx-3).pop():null)||cands[0];
+    if(c){const sp=patSplitGuess(ficheNameLine(c.l)||c.l);r.nom=sp.nom;r.prenom=sp.prenom;}} /* 09/11/2026 : particules gardées avec le nom (« DE LA FONTAINE JEAN-PIERRE ») */
   /* 16/10/2026 : mentions « ADRESSE REPOSITIONNÉE / MODIFIÉE / CORRIGÉE PAR <auteur> LE <date> » ignorées (ni adresse, ni note : elles contiennent le nom d'un tiers) */
   const MENT=FICHE_MENT;
   const ment=new Set();lines.forEach((l,i)=>{const cut=/(reposition+|modifi|corrig|d[ée]plac)[a-zéèA-ZÉÈ]*\s*$/i.test(l)&&/^par\b/i.test(lines[i+1]||"");if(!MENT.test(l)&&!cut)return;if(cut){ment.add(i);ment.add(i+1);if(lines[i+2]&&/\d{2}\/\d{2}\/\d{4}/.test(lines[i+2]))ment.add(i+2);return;}ment.add(i);if(!/\ble\s+\d{2}\/\d{2}\/\d{4}/i.test(l)){for(let j=i+1;j<=i+2&&j<lines.length;j++){ment.add(j);if(/\ble\s+\d{2}\/\d{2}\/\d{4}/i.test(lines[j])||/\d{2}\/\d{2}\/\d{4}/.test(lines[j]))break;}}});
