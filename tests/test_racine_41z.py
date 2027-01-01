@@ -117,6 +117,7 @@ async def main():
             ok("stockage : aucune clé de la v41k supprimée (sos_sess exclue : session non gardée sur ordinateur depuis le 23/11/2026)",not missing,missing)
             print("    (clés réécrites par la nouvelle version : %s ; nouvelles clés : %s)"%(changed,[k for k in Bs["ls"] if k not in A["ls"]][:10]))
             # 3. une entrée de plus dans la nouvelle version, puis le secours /v41k/ sur les mêmes données
+            # 01/01/2027 : l'ancien site comparé est la 42n, dont identSnapshot() porte rpps ; la v41k ne le connaît pas : l'identité du secours se compare sur ses propres champs
             w2=await page.evaluate("""()=>{newPatient();Object.assign(state,{patient:'ESSAI Quatrième',ddn:'04/04/1990',sexe:'f'});const i=PACKS.findIndex(p=>/^Lombalgie/.test(p.n));state.sel=i;journalUpsert(currentPack());journalSave();newPatient();return JOURNAL.length;}""")
             await page.wait_for_timeout(1500)
             op2=await reopen(page,"garde","v41k/index.html")
@@ -128,7 +129,7 @@ async def main():
             man=await page.evaluate(f"fetch('{B}v41k/manifest.webmanifest',{{cache:'no-store'}}).then(r=>r.json())")
             ok("secours /v41k/ : manifeste propre (Packs SOS v41k)",man.get("name")=="Packs SOS v41k" and man.get("short_name")=="Packs SOS 41k",man)
             C=await page.evaluate(SNAP)
-            ok("secours /v41k/ : identité, tournée et les 3 patients d'avant la bascule retrouvés",C["ident"]==A["ident"] and jd(A["tour"],C["tour"])==[] and len(C["journal"])>=3 and all(any(e.get("patient")==x.get("patient") for e in C["journal"]) for x in A["journal"]),(C["ident"],len(C["journal"])))
+            ok("secours /v41k/ : identité (champs connus de la v41k : le RPPS, ajouté en 42n, n'y existe pas), tournée et les 3 patients d'avant la bascule retrouvés",C["ident"]=={k:v for k,v in A["ident"].items() if k in C["ident"]} and jd(A["tour"],C["tour"])==[] and len(C["journal"])>=3 and all(any(e.get("patient")==x.get("patient") for e in C["journal"]) for x in A["journal"]),(C["ident"],len(C["journal"])))
             print("    (le secours voit %d entrées ; la nouvelle version en a écrit %d — %s)"%(len(C["journal"]),w2,"les écritures de la nouvelle version sont partagées" if len(C["journal"])>=w2 else "les écritures faites après la bascule restent dans la nouvelle version"))
             ok("aucune erreur JavaScript",not errors,errors[:3])
             await b.close()
